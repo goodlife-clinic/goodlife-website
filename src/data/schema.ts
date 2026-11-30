@@ -19,20 +19,20 @@ export const softwareSchema = () => {
   const s: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: brand.name,
-    alternateName: brand.nameZh,
+    name: brand.systemName,
+    alternateName: brand.name,
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: '醫美診所營運管理系統',
     operatingSystem: 'Web, iOS, Android',
     inLanguage: 'zh-Hant-TW',
-    description: brand.description,
-    url: brand.url,
+    description: brand.systemDescription,
+    url: brand.url + '/system',
     publisher: { '@id': brand.url + '/#org' },
   };
   // 金額公布後才加 offers，避免寫出不合規格的價格
   if (pricing.published) {
     s.offers = pricing.plans.filter((p) => p.price).map((p) => ({
-      '@type': 'Offer', name: p.name + '方案', price: p.price, priceCurrency: 'TWD', url: brand.url + '/pricing',
+      '@type': 'Offer', name: p.name + '方案', price: p.price, priceCurrency: 'TWD', url: brand.url + '/system#pricing',
       priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'TWD', unitCode: 'MON', valueAddedTaxIncluded: false },
     }));
   }

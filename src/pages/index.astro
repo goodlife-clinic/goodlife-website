@@ -1,326 +1,301 @@
 ---
+// 2026-11-30 架構調整：首頁改成好境行銷一條龍（品牌規劃、場域裝修、營運系統、行銷），本業是裝修。
+// 主標語是草稿，待業主確認；圖片素材到了把 ImgSlot 換成 <Image>
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
-import ShotTabs from '../components/ShotTabs.astro';
-import { brand, moneyFlow, features, roles, faqs, custom } from '../data/site';
-import { faqSchema, softwareSchema } from '../data/schema';
-import { clinicTypes } from '../data/details';
+import ImgSlot from '../components/ImgSlot.astro';
+import { brand, services, processSteps, companyFaqs, proofStats } from '../data/site';
+import { faqSchema } from '../data/schema';
 import perfDesktop from '../assets/shots/perf-desktop.png';
-import boardMobile from '../assets/shots/board-mobile.png';
-import receptionMobile from '../assets/shots/reception-mobile.png';
-import clientsMobile from '../assets/shots/clients-mobile.png';
 
-const homeFaqs = faqs.slice(0, 5);
-// 和 site.ts 的 roles 同順序：老闆、櫃台、諮詢師、醫師、護理師、美容師、會計、店長
-const roleSlugs = ['owner', 'reception', 'consultant', 'doctor', 'nurse', 'beautician', 'accountant', 'manager'];
-const pains = [
-  ['月底對帳', '三份 Excel 對三天，數字還兜不起來', '結帳當下就做好傳票，月結直接出報表'],
-  ['套票剩幾堂', '翻紙本、問諮詢師、客人說的不一樣', '每位客人的剩餘堂數與殘值即時查得到'],
-  ['抽成怎麼算', '月底人工拆單，常有人覺得被算少', '開單時就分好業績，每人隨時看得到自己的'],
-  ['兩個統編', '同一筆收入要手動拆到兩本帳', '商品預設歸哪個法人，結帳時可調整'],
-  ['耗材用量', '盤點才發現少，不知道用在哪', '療程配方自動扣耗材，記批號與效期'],
-];
+// 系統相關的問答（價格等）留在 /system，首頁只放公司層級的，免得被讀成四項服務的價格
+const homeFaqs = companyFaqs;
 ---
-<Base title={brand.tagline} description={brand.description} jsonld={[softwareSchema(), faqSchema(homeFaqs)]}>
+<Base title={brand.tagline} description={brand.description} jsonld={[faqSchema(homeFaqs)]}>
 
-  <!-- 2 主視覺 -->
   <section class="hero">
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <div class="eyebrow">醫美診所營運管理系統</div>
+      <div class="eyebrow hero-brand">GoodLife 好境</div>
       <h1 class="hero-title">
-        <span class="line">從預約到月結，</span>
-        <span class="line">一套系統跑完<em>整間醫美診所</em></span>
+        <span class="line">醫美診所<em>品牌顧問</em></span>
       </h1>
-      <p class="lead hero-lead">預約、結帳、電子發票、套票儲值金、傳票、抽成薪資、庫存與老闆報表，全部在同一套系統裡，彼此自動連動。員工用手機就能上手。</p>
+      <p class="lead hero-lead">品牌規劃、場域裝修、營運系統、行銷，交給同一個團隊。</p>
       <div class="btn-row hero-cta">
-        <a class="btn btn-primary" href="/demo">預約 30 分鐘展示</a>
-        <a class="btn btn-ghost" href="#screens">看真實畫面</a>
-      </div>
-      <p class="muted hero-note"><span>已在台灣醫美診所每天實際使用</span><span>員工帳號不限人數</span></p>
-    </div>
-  </section>
-
-  <!-- 3 系統畫面：捲動時從傾斜放平 -->
-  <section class="shot-stage" aria-label="系統畫面">
-    <div class="wrap">
-      <figure class="tilt" data-tilt>
-        <Image src={perfDesktop} alt="GoodLife 業績總表：一個月的業績合計與每位人員的個人業績、產品業績，示範資料" quality={92} widths={[720, 1280, 1920, 2496, 2880]} sizes="(min-width: 1280px) 1248px, 100vw" loading="eager" />
-      </figure>
-      <p class="muted center caption">畫面為示範診所，資料皆為虛構。</p>
-    </div>
-  </section>
-
-  <!-- 4 痛點對照 -->
-  <section class="section">
-    <div class="wrap">
-      <div class="eyebrow">換掉 Excel 和紙本之後</div>
-      <h2>每個月最花時間的五件事</h2>
-      <div class="table-wrap reveal">
-        <table>
-          <thead><tr><th scope="col">事情</th><th scope="col">以前</th><th scope="col">用 GoodLife</th></tr></thead>
-          <tbody>
-            {pains.map(([k, a, b]) => <tr><th scope="row">{k}</th><td class="muted">{a}</td><td>{b}</td></tr>)}
-          </tbody>
-        </table>
+        <a class="btn btn-primary" href="/contact">預約諮詢</a>
+        <a class="btn btn-ghost" href="/process">看一條龍流程</a>
       </div>
     </div>
   </section>
 
-  <!-- 4.5 真實畫面：點分頁切換 -->
-  <section class="section alt" id="screens">
-    <div class="wrap">
-      <div class="eyebrow center">看真實畫面</div>
-      <h2 class="center">不是設計稿，是每天在用的系統</h2>
-      <p class="lead center" style="margin:0 auto 28px">以下都是示範診所的實際畫面，點上方分頁切換。</p>
-      <ShotTabs tabs={[
-        { label: '結帳', file: 'checkout', caption: '結帳中心：待結帳的單、金額、開單人' },
-        { label: '客戶與套票', file: 'customer360', caption: '客戶資料：累積消費、未消耗療程、儲值金、套票' },
-        { label: '業績', file: 'perf-desktop', caption: '業績總表：每位人員的個人業績、產品業績與佔比' },
-        { label: '庫存', file: 'stock', caption: '庫存狀況：低於安全量、快到期的品項' },
-        { label: '排班', file: 'schedule', caption: '排班中心：每天各角色的班表與人數' },
-        { label: '薪資', file: 'payroll', caption: '薪資作業：本薪、加項、扣項、實發' },
-        { label: '權限', file: 'perm', caption: '權限設定：每個角色能用哪些功能，逐項設定' },
-        { label: '稽核', file: 'audit', caption: '稽核軌跡：誰在什麼時間改了什麼' },
-      ]} />
+  <section class="section tight">
+    <div class="wrap"><ImgSlot label="首頁主視覺：完工的醫美診所空間" ratio="21 / 9" /></div>
+  </section>
+
+  <!-- 2026-11-30 Kelly：一條龍可以做哪些事 -->
+  <section class="section svc-intro">
+    <div class="wrap manifesto">
+      <h2 class="center">我們可以做什麼</h2>
+      <p class="lead center">開一間醫美診所需要的事，從品牌、空間、系統到行銷，都可以交給好境。</p>
     </div>
   </section>
 
-  <!-- 5 錢怎麼流：招牌段落 -->
-  <section class="section alt flow-sec">
-    <div class="wrap flow">
-      <div class="flow-sticky">
-        <div class="eyebrow">錢怎麼流</div>
-        <h2>結帳一次，<br />六件事同時更新</h2>
-        <p class="lead">櫃台按下結帳的那一刻，發票、傳票、套票堂數、每個人的業績、耗材庫存、老闆報表都已經處理好。月底不用再對帳。</p>
-        <div class="receipt" aria-hidden="true">
-          <div class="r-head"><span>結帳單</span><span class="mono">示範</span></div>
-          <div class="r-row"><span>皮秒雷射（全臉）× 1</span><span class="mono">8,800</span></div>
-          <div class="r-row"><span>保濕導入 5 堂套票</span><span class="mono">12,000</span></div>
-          <div class="r-row muted"><span>儲值金折抵</span><span class="mono">−3,000</span></div>
-          <div class="r-total"><span>實收</span><span class="mono">17,800</span></div>
+  <!-- 四大服務整頁式呈現（2026-11-30 Kelly，參考整頁專案展示）：每項一整頁，電腦版往下捲時下一頁疊上來；
+       進場時英文大字、數字、標題、圖片依序滑入。內容來自 site.ts 的 services -->
+  <div class="svc-stage">
+    {services.map((s, i) => (
+      <section class={`svc-panel sp${i + 1}`} aria-labelledby={`svc-${i}`}>
+        <div class="sp-bg" aria-hidden="true"><span class="sp-word">{s.en}</span></div>
+        <div class="sp-inner">
+          <div class="sp-text">
+            <span class="sp-num" aria-hidden="true" data-n={String(i + 1).padStart(2, '0')}>{String(i + 1).padStart(2, '0')}</span>
+            <h3 id={`svc-${i}`}>{s.title}</h3>
+            <p class="sp-sub">{s.headline}</p>
+            <p class="sp-story">{s.story}</p>
+            <a class="sp-btn" href={s.href}>了解{s.title}</a>
+          </div>
+          <div class="sp-media"><ImgSlot label={s.title + '代表圖'} ratio="4 / 3" /></div>
         </div>
-      </div>
-      <ol class="flow-steps">
-        {moneyFlow.map((m, i) => (
-          <li class="step" data-step>
-            <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
-            <div><h3>{m.title}</h3><p>{m.body}</p></div>
-          </li>
+      </section>
+    ))}
+  </div>
+
+  <!-- 數字牆：只用業主同意公開的琢藝數字（site.ts 的 proofStats） -->
+  <section class="section proof-sec">
+    <div class="wrap">
+      <h2 class="center">一步步累積</h2>
+      <p class="lead center proof-lead">從第一間醫美診所開始，每天都在累積信任。</p>
+      <div class="proof">
+        {proofStats.map((p, i) => (
+          <div class={`proof-card p${i + 1} reveal`}>
+            <div class="proof-title">{p.title}</div>
+            <div class="proof-circle">
+              <div class="proof-num"><span data-count={p.num}>{p.num.toLocaleString('en-US')}</span><small>{p.unit}</small></div>
+              <div class="proof-label">{p.label.split('\n').map((l, j) => <>{j > 0 && <br />}{l}</>)}</div>
+            </div>
+            <p>{p.body}</p>
+          </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>四大服務</h2><p class="lead">點進去看每一項的細節。</p></div>
+      <div class="grid c4">
+        {services.map((s) => (
+          <a class="card svc reveal" href={s.href}>
+            <ImgSlot label={s.title + '代表圖'} ratio="4 / 3" />
+            <span class="tag">{s.title}</span>
+            <h3>{s.headline}</h3>
+            <p>{s.question}</p>
+            <span class="more">看{s.title} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><h2>六個步驟</h2><p class="lead">從第一次諮詢到開幕，一步一步來。</p></div>
+      <ol class="steps">
+        {processSteps.map((s, i) => <li class="reveal"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
       </ol>
+      <p class="center" style="margin-top:28px"><a href="/process">看完整流程 →</a></p>
     </div>
   </section>
 
-  <!-- 5.5 客製化導入 -->
-  <section class="section">
-    <div class="wrap">
-      <div class="fit reveal">
-        <div class="eyebrow">客製化導入</div>
-        <h2>{custom.title}</h2>
-        <p class="lead">{custom.lead}</p>
-        <ol class="fit-steps">
-          {custom.steps.map((s, i) => <li><span class="num mono">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
-        </ol>
-        <p class="fit-scope">{custom.scope}</p>
-        <a href="/switch">看導入怎麼進行 →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 角色 -->
-  <section class="section">
-    <div class="wrap">
-      <div class="eyebrow">每個人打開手機，看到的是自己的工作</div>
-      <h2>八種角色，各有自己的畫面</h2>
-      <div class="roles">
-        <div class="phones reveal">
-          <Image src={receptionMobile} alt="櫃台手機畫面：今日預約、到店、結帳捷徑，示範資料" quality={92} widths={[260, 520, 780]} sizes="260px" />
-          <Image src={boardMobile} alt="手機上的預約表，示範資料" quality={92} widths={[260, 520, 780]} sizes="260px" />
-          <Image src={clientsMobile} alt="諮詢師手機畫面：我的客戶清單，示範資料" quality={92} widths={[260, 520, 780]} sizes="260px" />
-        </div>
-        <div class="grid c2">
-          {roles.map((r, i) => <a class="card reveal fcard" href={`/roles/${roleSlugs[i]}`}><h3>{r.title}</h3><p>{r.body}</p></a>)}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7 真實診所 -->
   <section class="section alt">
-    <div class="wrap proof reveal">
+    <div class="wrap"><div class="sec-head"><h2>自有工廠</h2><p class="lead">本業是系統櫃工廠，從設計、加工到安裝自己來。</p></div></div>
+    <div class="wrap split">
       <div>
-        <div class="eyebrow">客戶故事</div>
-        <h2>從一間醫美診所的日常長出來</h2>
-        <p class="lead">GoodLife 不是先寫好再找診所試用。它是在琢藝美學診所每天的營運裡一項一項做出來的：櫃台怎麼結帳、諮詢師怎麼算業績、會計怎麼月結，都是真實的人在真實的現場提出的需求。</p>
-        <a class="btn btn-ghost" href="/stories/zhuoyi">讀完整故事</a>
+        <p class="lead">經營好境的{brand.company}是一間系統櫃工廠：桃園龜山自有工廠，全自動設備加上木工技術；進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝在工廠統一製作。</p>
+        <div class="btn-row"><a class="btn btn-ghost" href="/interior">看場域裝修</a><a class="btn btn-ghost" href="/about">關於我們</a></div>
       </div>
-      <div class="quote">
-        <p>琢藝美學診所每天在用</p>
-        <ul class="muted">
-          <li>1 個月導入，已穩定使用 6 個月</li>
-          <li>10 位員工每天在用</li>
-          <li>櫃台、諮詢師、醫師、護理師</li>
-          <li>美容師、會計、店長、老闆</li>
-          <li>兩個統編分開記帳</li>
-        </ul>
-      </div>
+      <ImgSlot label="桃園龜山工廠" ratio="4 / 3" />
     </div>
   </section>
 
-  <!-- 8 功能 -->
   <section class="section">
-    <div class="wrap">
-      <div class="eyebrow">功能</div>
-      <h2>一套系統，八大模組</h2>
-      <div class="grid c4">
-        {features.map((f) => <a class="card reveal fcard" href={`/features/${f.slug}`}><h3>{f.title}</h3><p>{f.body}</p></a>)}
-      </div>
-      <p style="margin-top:24px"><a href="/features">看完整功能說明 →</a></p>
-
-      <!-- 業主 2026-11-06：首頁也連到各診所類型頁 -->
-      <div class="eyebrow" style="margin-top:56px">診所類型</div>
-      <h2>適合哪些診所</h2>
-      <div class="grid c3">
-        {clinicTypes.map((c) => <a class="card reveal fcard" href={`/clinics/${c.slug}`}><h3>{c.short}</h3><p>{c.description}</p></a>)}
-      </div>
-      <p style="margin-top:24px"><a href="/clinics">看全部診所類型 →</a></p>
-    </div>
-  </section>
-
-  <!-- 9 資安 -->
-  <section class="section alt">
-    <div class="wrap">
-      <div class="eyebrow">資安與個資</div>
-      <h2>病患資料，只屬於你的診所</h2>
-      <div class="grid c4">
-        <div class="card reveal"><h3>獨立資料庫</h3><p>每家診所一套自己的資料庫，不和其他診所混放。</p></div>
-        <div class="card reveal"><h3>角色權限</h3><p>每個角色能用哪些功能，可以逐項設定。</p></div>
-        <div class="card reveal"><h3>稽核紀錄</h3><p>退費、改價、改金額等重要操作，都留下是誰在何時做的。</p></div>
-        <div class="card reveal"><h3>加密連線</h3><p>瀏覽器到系統全程 HTTPS 加密，資料庫儲存也加密。</p></div>
-      </div>
-      <p style="margin-top:24px"><a href="/security">看資安做法 →</a></p>
-    </div>
-  </section>
-
-  <!-- 10 價格 -->
-  <section class="section">
-    <div class="wrap price-teaser reveal">
+    <div class="wrap"><div class="sec-head"><h2>營運系統</h2><p class="lead">開幕之後，一套系統跑完整間診所。</p></div></div>
+    <div class="wrap split">
+      <figure class="shot">
+        <Image src={perfDesktop} alt="好境營運系統的業績總表：一個月的業績合計與每位人員的個人業績、產品業績，示範資料" quality={90} widths={[720, 1280]} sizes="(min-width: 1080px) 600px, 100vw" />
+        <figcaption class="muted">畫面為示範診所，資料皆為虛構。</figcaption>
+      </figure>
       <div>
-        <div class="eyebrow">價格</div>
-        <h2>按診所計價，不按人頭</h2>
-        <p class="lead">櫃台、諮詢師、美容師再多也不加價。價格、導入費、資料搬家怎麼收，全部寫在價格頁。</p>
+        <p class="lead">預約、結帳、電子發票、套票儲值金、傳票、抽成薪資、庫存與老闆報表，彼此自動連動。這套系統是在琢藝美學診所每天的營運裡做出來的：1 個月導入，已穩定使用 6 個月，現在有 50 位以上員工每天在用。</p>
+        <div class="btn-row"><a class="btn btn-ghost" href="/system">看營運系統</a><a class="btn btn-ghost" href="/system#story">讀客戶故事</a></div>
       </div>
-      <a class="btn btn-primary" href="/pricing">看價格方案</a>
     </div>
   </section>
 
-  <!-- 11 常見問答 -->
-  <section class="section alt">
+  <section class="section alt" id="faq">
     <div class="wrap">
-      <div class="eyebrow">常見問答</div>
-      <h2>診所老闆最常問的事</h2>
+      <div class="sec-head"><h2>常見問答</h2><p class="lead">診所老闆最常問的事。</p></div>
       <Faq items={homeFaqs} />
-      <p style="margin-top:20px"><a href="/faq">看全部問答 →</a></p>
+      <p style="margin-top:20px"><a href="/system#faq">看營運系統的問答 →</a></p>
     </div>
   </section>
 
-  <!-- 12 行動呼籲 -->
   <Cta />
 </Base>
 
 <style>
-  .hero { position: relative; padding: 96px 0 40px; overflow: hidden; }
+  .hero { position: relative; padding: 96px 0 24px; overflow: hidden; }
   .glow { position: absolute; inset: -30% -10% auto; height: 120%; background: radial-gradient(40% 50% at 30% 30%, var(--brand-glow), transparent 70%), radial-gradient(35% 45% at 75% 20%, rgba(25, 199, 190, .16), transparent 70%); filter: blur(20px); animation: drift 22s ease-in-out infinite alternate; pointer-events: none; }
   @keyframes drift { to { transform: translate3d(4%, 6%, 0) scale(1.08); } }
   .hero-inner { position: relative; text-align: center; }
   .hero-inner .eyebrow::before { margin: 0 auto 12px; }
-  .hero-title { max-width: 16em; margin: 0 auto 20px; }
+  .hero-brand { font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: .08em; margin-bottom: 18px; }
+  .hero-title { max-width: 18em; margin: 0 auto 20px; font-size: clamp(1.55rem, 5.2vw, 3.6rem); }
   .hero-title .line { display: block; }
   .hero-title em { font-style: normal; color: var(--brand); background: linear-gradient(90deg, var(--brand), var(--teal-ink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .hero-lead { margin: 0 auto 28px; }
   .hero-cta { justify-content: center; }
-  .hero-note { margin-top: 20px; font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
-  .hero-note span { white-space: nowrap; }
-  /* 標題逐行模糊淡入 */
   :global(.js) .hero-title .line, :global(.js) .hero-lead, :global(.js) .hero-cta { opacity: 0; filter: blur(10px); transform: translateY(14px); animation: blurIn 1s cubic-bezier(.2,.7,.2,1) forwards; }
   :global(.js) .hero-title .line:nth-child(2) { animation-delay: .15s; }
   :global(.js) .hero-lead { animation-delay: .35s; }
   :global(.js) .hero-cta { animation-delay: .5s; }
   @keyframes blurIn { to { opacity: 1; filter: none; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .hero-title .line, :global(.js) .hero-lead, :global(.js) .hero-cta { opacity: 1; filter: none; transform: none; animation: none; } }
 
-  .shot-stage { padding: 8px 0 40px; perspective: 1400px; }
-  .tilt { margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); transform-origin: 50% 0; transform: rotateX(var(--rx, 0deg)) scale(var(--sc, 1)); will-change: transform; background: var(--surface); }
-  .caption { font-size: .85rem; margin-top: 14px; }
+  .svc { display: flex; flex-direction: column; gap: 10px; text-decoration: none; transition: border-color .2s; }
+  .svc:hover { border-color: var(--brand); }
+  .svc h3 { margin: 2px 0 0; }
+  .svc .tag { align-self: flex-start; margin-top: 6px; }
+  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips li { font-size: .82rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); background: var(--bg); }
+  .manifesto .lead { max-width: 44em; margin-left: auto; margin-right: auto; }
+  /* 四大服務整頁式：深色底、細直格線、內框、英文外框大字、外框數字。
+     外框字用 Geologica（Kelly 2026-11-30 選的）；字母內部填底色、描邊畫在底下（paint-order），只露出外框，看不到字母內部的接縫線，Inter 是可變字型，描邊時字母內部會看到交錯的線 */
+  .svc-intro { padding-bottom: 48px; }
+  .svc-stage { position: relative; }
+  .svc-panel { --bg: var(--heading); --hair: color-mix(in srgb, var(--surface) 14%, transparent); position: relative; display: grid; align-items: center; overflow: hidden; color: var(--surface);
+    /* 漸層：上半部維持純色（英文大字與數字的內部填的是 --bg，要對得上），下半部漸到 --bg2，再加兩團品牌色光暈，跟首頁上方的風格一致 */
+    background:
+      radial-gradient(55% 45% at 92% 105%, color-mix(in srgb, var(--teal) 38%, transparent), transparent 70%),
+      radial-gradient(45% 40% at 0% 105%, color-mix(in srgb, var(--green) 20%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg) 48%, var(--bg2) 100%); }
+  .sp1 { --bg: var(--heading); --bg2: var(--brand-deep); }
+  .sp2 { --bg: var(--brand-deep); --bg2: color-mix(in srgb, var(--brand-deep) 55%, var(--teal-ink)); }
+  .sp3 { --bg: var(--teal-ink); --bg2: color-mix(in srgb, var(--teal-ink) 60%, var(--brand-deep)); }
+  .sp4 { --bg: var(--brand); --bg2: color-mix(in srgb, var(--brand) 55%, var(--teal-ink)); }
+  .svc-panel::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(90deg, var(--hair) 1px, transparent 1px); background-size: calc(100% / 6) 100%; pointer-events: none; }
+  .svc-panel::after { content: ''; position: absolute; inset: 16px; border: 1px solid var(--hair); pointer-events: none; }
+  .sp-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 96px; pointer-events: none; }
+  .sp-word { font: 600 clamp(3.6rem, 15vw, 14rem)/1 'Geologica', var(--sans); letter-spacing: .02em; color: var(--bg); -webkit-text-stroke: 3px color-mix(in srgb, var(--surface) 45%, transparent); paint-order: stroke fill; white-space: nowrap; transform: translateX(6%); }
+  .sp-inner { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 140px 28px 72px; display: grid; gap: 36px; align-items: end; }
+  .sp-num { display: block; font: 600 clamp(4.5rem, 10vw, 8.5rem)/1 'Geologica', var(--sans); color: var(--bg); -webkit-text-stroke: 3px var(--surface); paint-order: stroke fill; }
+  /* 數字填色動畫：平常是外框，滑鼠移到數字上時白色由下往上填滿，移開再退回外框。
+     手機等沒有滑鼠的裝置，改成捲到該頁時自動填滿 */
+  .sp-num { position: relative; display: inline-block; cursor: default; }
+  .sp-num::after { content: attr(data-n); position: absolute; inset: 0; color: var(--surface); -webkit-text-stroke: 0; clip-path: inset(100% 0 0 0); transition: clip-path .9s cubic-bezier(.65, 0, .35, 1); }
+  .sp-num:hover::after { clip-path: inset(0 0 0 0); }
+  @media (hover: none) { .sp-num::after { transition-delay: .45s; transition-duration: 1.3s; } .svc-panel.on .sp-num::after { clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .sp-num::after { transition: none; } }
+  .sp-text h3 { color: var(--surface); font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin: 14px 0 4px; letter-spacing: .04em; }
+  .sp-sub { margin: 0 0 16px; font-size: 1.1rem; letter-spacing: .1em; color: color-mix(in srgb, var(--surface) 85%, transparent); }
+  .sp-story { margin: 0 0 28px; max-width: 30em; line-height: 1.9; color: color-mix(in srgb, var(--surface) 80%, transparent); }
+  .sp-btn { display: inline-flex; align-items: center; gap: 18px; padding: 14px 32px 14px 0; border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent); color: var(--surface); text-decoration: none; font-weight: 600; letter-spacing: .1em; }
+  .sp-btn::before { content: ''; width: 48px; height: 1px; background: currentColor; transition: width .3s; }
+  .sp-btn:hover::before { width: 76px; }
+  .sp-media :global(.img-slot) { background: color-mix(in srgb, var(--surface) 10%, transparent); border-color: color-mix(in srgb, var(--surface) 35%, transparent); color: color-mix(in srgb, var(--surface) 75%, transparent); }
+  .sp-media :global(.img-slot b) { color: var(--surface); }
+  @media (min-width: 900px) {
+    .sp-inner { grid-template-columns: 5fr 6fr; gap: 56px; padding: 22vh 48px 10vh; }
+  }
+  /* 電腦版：每頁佔滿一個畫面，往下捲時下一頁疊上來 */
+  @media (min-width: 900px) and (min-height: 640px) {
+    .svc-panel { position: sticky; top: 0; height: 100vh; }
+  }
+  /* 進場動畫：有 JS 才先藏起來，捲到該頁時依序滑入 */
+  :global(.js) .sp-word { opacity: 0; transform: translateX(18%); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+  :global(.js) .sp-text > *, :global(.js) .sp-media { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+  :global(.js) .sp-text > :nth-child(2) { transition-delay: .1s; }
+  :global(.js) .sp-text > :nth-child(3) { transition-delay: .18s; }
+  :global(.js) .sp-text > :nth-child(4) { transition-delay: .26s; }
+  :global(.js) .sp-text > :nth-child(5) { transition-delay: .34s; }
+  :global(.js) .sp-media { transition-delay: .2s; }
+  :global(.js) .svc-panel.on .sp-word { opacity: 1; transform: translateX(6%); }
+  :global(.js) .svc-panel.on .sp-text > *, :global(.js) .svc-panel.on .sp-media { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .sp-word, :global(.js) .sp-text > *, :global(.js) .sp-media { opacity: 1; transform: none; transition: none; }
+    :global(.js) .sp-word { transform: translateX(6%); }
+  }
 
-  .flow { display: grid; gap: 40px; }
-  @media (min-width: 900px) { .flow { grid-template-columns: 1fr 1fr; align-items: start; } .flow-sticky { position: sticky; top: 110px; } }
-  .receipt { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); max-width: 420px; font-size: .95rem; }
-  .r-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 10px; }
-  .r-head .mono { font-size: .75rem; color: var(--ink-3); font-weight: 500; }
-  .r-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--line); }
-  .r-total { display: flex; justify-content: space-between; padding-top: 10px; font-weight: 700; color: var(--brand-deep); }
-  .mono { font-family: var(--mono); }
-  .flow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .step { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); opacity: .45; transform: scale(.98); transition: opacity .5s, transform .5s, border-color .5s, box-shadow .5s; }
-  .step.lit { opacity: 1; transform: none; border-color: var(--brand); box-shadow: 0 10px 30px -14px var(--brand-glow); }
-  .step .num { color: var(--brand); font-size: .9rem; font-weight: 700; padding-top: 3px; }
-  .step.lit .num { color: var(--teal-ink); }
-  .step h3 { margin-bottom: 4px; }
-  .step p { margin: 0; color: var(--ink-2); font-size: .97rem; }
-  @media (min-width: 900px) { .flow-steps { padding: 18vh 0 12vh; gap: 10vh; } }
-  @media (prefers-reduced-motion: reduce) { .step { opacity: 1; transform: none; } }
+  /* 各區標題：比照「一步步累積」，置中加一句小副標 */
+  .sec-head { text-align: center; margin-bottom: 40px; }
+  .sec-head h2 { margin-bottom: .4em; }
+  .sec-head .lead { margin: 0 auto; }
 
-  .fit { padding: 48px 40px; border-radius: 28px; background: linear-gradient(135deg, var(--brand-soft), rgba(25, 199, 190, .1)); border: 1px solid var(--line); }
-  .fit .lead { max-width: 46em; }
-  .fit-steps { list-style: none; padding: 0; margin: 28px 0 20px; display: grid; gap: 16px; }
-  @media (min-width: 760px) { .fit-steps { grid-template-columns: repeat(3, 1fr); } }
-  .fit-steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .fit-steps .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
-  .fit-steps h3 { margin: 6px 0 4px; }
-  .fit-steps p { margin: 0; color: var(--ink-2); font-size: .97rem; }
-  .fit-scope { color: var(--ink-2); font-size: .95rem; margin: 0 0 12px; }
-  @media (max-width: 640px) { .fit { padding: 32px 20px; border-radius: 20px; } }
-  .roles { display: grid; gap: 32px; }
-  .phones { display: flex; gap: 14px; justify-content: center; }
-  .phones :global(img) { width: 31%; max-width: 230px; border-radius: 22px; border: 6px solid var(--ink); box-shadow: var(--shadow); }
-  .phones :global(img:nth-child(2)) { transform: translateY(-18px); }
-  @media (min-width: 980px) { .roles { grid-template-columns: 5fr 6fr; align-items: center; } }
+  /* 數字牆 */
+  .proof-sec { padding: 128px 0 136px; }
+  .proof-lead { margin: 0 auto; }
+  @media (max-width: 719px) { .proof-sec { padding: 88px 0 96px; } }
+  .proof { display: grid; gap: 16px; margin-top: 32px; }
+  @media (min-width: 900px) { .proof { grid-template-columns: repeat(3, 1fr); } }
+  .proof-card { text-align: center; padding: 32px 24px 28px; border-radius: 24px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .p1 { background: linear-gradient(180deg, var(--brand-soft), var(--surface)); --num: var(--brand-deep); }
+  .p2 { background: linear-gradient(180deg, var(--teal-soft), var(--surface)); --num: var(--teal-ink); }
+  .p3 { background: linear-gradient(180deg, color-mix(in srgb, var(--green) 16%, var(--surface)), var(--surface)); --num: var(--heading); }  .proof-title { font-size: 1.25rem; font-weight: 700; color: var(--heading); letter-spacing: .08em; }
+  .proof-circle { width: 184px; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--surface); background: color-mix(in srgb, var(--surface) 55%, transparent); box-shadow: 0 10px 30px -18px rgba(11, 43, 87, .35); display: grid; place-content: center; gap: 6px; }
+  .proof-num { color: var(--num); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .proof-num span { font-size: 3rem; letter-spacing: -.02em; }
+  .proof-num small { font-size: 1rem; margin-left: 4px; font-weight: 600; }  .proof-label { font-size: .92rem; color: var(--ink-2); line-height: 1.5; }
+  .proof-card p { margin: 0; color: var(--ink-2); font-size: .97rem; text-align: left; }
+  .proof-note { font-size: .88rem; margin-top: 20px; }
+  .svc p { flex: 1; }
+  .more { font-size: .95rem; color: var(--brand-deep); }
 
-  .proof { display: grid; gap: 32px; align-items: center; }
-  @media (min-width: 900px) { .proof { grid-template-columns: 3fr 2fr; } }
-  .quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-  .quote p { font-size: 1.3rem; font-weight: 700; line-height: 1.6; color: var(--heading); }
+  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1080px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .steps .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
+  .steps h3 { margin: 6px 0 4px; }
+  .steps p { margin: 0; color: var(--ink-2); font-size: .97rem; }
 
-  .fcard { text-decoration: none; transition: border-color .2s, transform .2s; }
-  .fcard:hover { border-color: var(--brand); }
-  .price-teaser { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 40px; border-radius: 28px; border: 1px solid var(--line); background: var(--surface); }
-  .price-teaser h2 { margin-bottom: .3em; }
-  .price-teaser .lead { margin: 0; }
+  .split { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
+  .shot { margin: 0; }
+  .shot :global(img) { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .shot figcaption { font-size: .85rem; margin-top: 10px; }
 </style>
 
 <script>
+
+
+
+  // 數字牆：捲到時從 0 數到目標值；關掉動態或沒有 IntersectionObserver 就直接顯示
+  const nums = document.querySelectorAll<HTMLElement>('[data-count]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 系統畫面：捲進來時從傾斜縮小放平
-  const tilt = document.querySelector<HTMLElement>('[data-tilt]');
-  if (tilt && !reduce && innerWidth >= 720) {
-    const update = () => {
-      const r = tilt.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75)));
-      tilt.style.setProperty('--rx', (18 * (1 - p)).toFixed(2) + 'deg');
-      tilt.style.setProperty('--sc', (0.9 + 0.1 * p).toFixed(3));
-    };
-    update();
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
+  if (!reduce && 'IntersectionObserver' in window) {
+    const fmt = (n: number) => n.toLocaleString('en-US');
+    nums.forEach((el) => { el.textContent = '0'; });
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target as HTMLElement, to = Number(el.dataset.count), t0 = performance.now(), dur = 1200;
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { rootMargin: '0px 0px -10% 0px' });
+    nums.forEach((el) => io.observe(el));
   }
-  // 錢怎麼流：捲到哪一步就亮哪一步（亮過不再熄，手機上一次亮起）
-  const steps = document.querySelectorAll<HTMLElement>('[data-step]');
-  if (reduce || !('IntersectionObserver' in window)) steps.forEach((s) => s.classList.add('lit'));
+
+  // 四大服務整頁式：該頁有三成進到畫面就播進場動畫（播過不再收回）
+  const panels = document.querySelectorAll<HTMLElement>('.svc-panel');
+  if (reduce || !('IntersectionObserver' in window)) panels.forEach((p) => p.classList.add('on'));
   else {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('lit'); }), { rootMargin: '-35% 0px -35% 0px' });
-    steps.forEach((s) => io.observe(s));
+    const pio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); pio.unobserve(e.target); } }), { threshold: .3 });
+    panels.forEach((p) => pio.observe(p));
   }
 </script>

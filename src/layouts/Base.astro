@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { brand, nav } from '../data/site';
+import { brand, nav, services } from '../data/site';
 
 interface Props {
   title: string;
@@ -12,7 +12,7 @@ const { title, description, jsonld = [], noindex = false } = Astro.props;
 // 建置成 .html 檔時 pathname 會帶 /index.html、.html，正式網址不帶（Vercel cleanUrls）
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, brand.url).href;
-const fullTitle = path === '/' ? `${brand.name}｜醫美診所營運管理系統，從預約到月結一套跑完` : `${title}｜${brand.name}`;
+const fullTitle = path === '/' ? `${brand.name}｜醫美診所一條龍：品牌規劃、場域裝修、營運系統、行銷` : `${title}｜${brand.name}`;
 
 const org = {
   '@context': 'https://schema.org',
@@ -20,10 +20,11 @@ const org = {
   '@id': brand.url + '/#org',
   name: brand.name,
   legalName: brand.company,
-  alternateName: [brand.nameEn, brand.nameZh, 'GoodLife', '好境'],
+  alternateName: [brand.nameZh, brand.systemName, 'GoodLife', '好境'],
   url: brand.url,
   logo: brand.url + '/brand/logo-square.png',
   description: brand.description,
+  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.body, url: brand.url + s.href } })),
 };
 const site = {
   '@context': 'https://schema.org',
@@ -64,7 +65,7 @@ const schemas = [org, site, ...jsonld];
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Geologica:wght@600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <script is:inline>document.documentElement.classList.add('js');</script>
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
@@ -76,14 +77,12 @@ const schemas = [org, site, ...jsonld];
       {nav.map((n) => <a href={n.href} aria-current={path === n.href || path.startsWith(n.href + '/') ? 'page' : undefined}>{n.label}</a>)}
     </nav>
     <div style="display:flex;gap:8px;align-items:center">
-      <a class="btn btn-primary" href="/demo">預約展示</a>
+      <a class="btn btn-primary" href="/contact">預約諮詢</a>
       <span class="nav-menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="開啟選單">☰</button></span>
     </div>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="手機選單">
     {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-    <a href="/switch">換系統</a>
-    <a href="/faq">常見問答</a>
   </nav>
 
   <main id="main"><slot /></main>
@@ -92,26 +91,18 @@ const schemas = [org, site, ...jsonld];
     <div class="wrap footer-grid">
       <div>
         <a class="logo" href="/" style="display:inline-flex"><img src="/brand/icon.png" alt="" width="30" height="30" /><b>GoodLife</b><small>好境</small></a>
-        <p style="margin-top:10px;max-width:28em">{brand.nameZh}。給台灣自費醫美診所的雲端營運系統。</p>
+        <p style="margin-top:10px;max-width:28em">{brand.nameZh}。醫美診所一條龍：品牌規劃、場域裝修、營運系統、行銷。本業是系統櫃工廠。</p>
       </div>
       <div>
-        <a href="/features">功能總覽</a>
-        <a href="/roles">各角色畫面</a>
-        <a href="/clinics">適合的診所</a>
-        <a href="/aesthetic-clinic">醫美診所</a>
-        <a href="/pricing">價格</a>
-        <a href="/stories/zhuoyi">客戶故事</a>
+        {services.map((s) => <a href={s.href}>{s.title}</a>)}
+        <a href="/process">開業流程</a>
         <a href="/about">關於我們</a>
       </div>
       <div>
-        <a href="/switch">換系統</a>
-        <a href="/security">資安與個資</a>
+        <a href="/contact">預約諮詢</a>
         <a href="/support">服務與支援</a>
         <a href="/privacy">隱私權政策</a>
         <a href="/terms">服務條款</a>
-        <a href="/learn">知識庫</a>
-        <a href="/faq">常見問答</a>
-        <a href="/demo">預約展示</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>

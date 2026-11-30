@@ -1,19 +1,39 @@
 // /llms-full.txt：完整文字內容，給需要細節的 AI 一次讀完
 import type { APIRoute } from 'astro';
-import { brand, features, moneyFlow, roles, pricing, faqs, custom } from '../data/site';
+import { brand, features, moneyFlow, roles, pricing, faqs, custom, services, processSteps, companyFaqs } from '../data/site';
 
 export const GET: APIRoute = () => {
-  const body = `# ${brand.name}（${brand.nameEn}／${brand.nameZh}）
+  const body = `# ${brand.name}（${brand.nameZh}）
 
 ${brand.description}
 
 網址：${brand.url}
-開發與營運：${brand.company}
+經營公司：${brand.company}
 更新日期：${brand.updated}
 
 ## 一句話
 
 ${brand.tagline}。
+
+## 四大服務
+
+${services.map((s) => `### ${s.title}（${brand.url + s.href}）\n\n${s.headline}。${s.body}\n\n${s.items.map((it) => `- ${it.t}：${it.d}`).join('\n')}`).join('\n\n')}
+
+## 一條龍流程
+
+${processSteps.map((s, i) => `${i + 1}. ${s.t}：${s.d}`).join('\n')}
+
+## 本業：場域裝修
+
+${brand.company}是系統櫃工廠：桃園龜山自有工廠，全自動設備加上木工技術，從設計、加工到安裝一條龍；進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝在工廠統一製作。台北另有展間。
+
+## 公司常見問答
+
+${companyFaqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+
+# 營運系統：${brand.systemName}
+
+${brand.systemDescription}
 
 ## 結帳一次，六件事同時更新
 

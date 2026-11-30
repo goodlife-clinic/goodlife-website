@@ -1,6 +1,6 @@
 ---
 interface Props { title?: string; body?: string }
-const { title = '30 分鐘，看完一整天的診所流程', body = '用示範診所走一次：預約、報到、結帳、開發票、月底報表。你可以帶自己的問題來問。' } = Astro.props;
+const { title = '聊聊你的診所', body = '說說你的診所想做到哪一步：品牌、裝修、系統還是行銷。我們會在一個工作天內聯絡你。' } = Astro.props;
 ---
 <section class="section">
   <div class="wrap">
@@ -8,8 +8,8 @@ const { title = '30 分鐘，看完一整天的診所流程', body = '用示範�
       <h2>{title}</h2>
       <p class="lead">{body}</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-primary" href="/demo">預約展示</a>
-        <a class="btn btn-ghost" href="/pricing">看價格</a>
+        <a class="btn btn-primary" href="/contact">預約諮詢</a>
+        <a class="btn btn-ghost" href="/process">看一條龍流程</a>
       </div>
     </div>
   </div>

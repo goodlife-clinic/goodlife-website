@@ -26,7 +26,8 @@ a { color: var(--brand-deep); text-underline-offset: 3px; }
 h1, h2, h3 { line-height: 1.3; margin: 0 0 .5em; letter-spacing: .02em; }
 h1, h2 { font-family: var(--serif); font-weight: 700; color: var(--heading); letter-spacing: .01em; }
 h1 { font-size: clamp(1.75rem, 5.2vw, 3.6rem); }
-h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+/* 2026-11-30 Kelly：標題改短後，每區塊標題放大 */
+h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
 h3 { font-size: 1.15rem; font-weight: 600; }
 p { margin: 0 0 1em; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
@@ -71,7 +72,9 @@ p { margin: 0 0 1em; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { background: var(--brand-soft); color: var(--brand-deep); }
 .nav .btn { padding: 9px 18px; font-size: .92rem; }
 .nav-menu { display: inline-flex; }
-@media (min-width: 900px) { .nav-links { display: flex; } .nav-menu { display: none; } }
+/* 導覽六項，900px 會擠到按鈕，1080px 以上才攤開 */
+/* 選單六項都是四個字、間距相同，並且置中在整條導覽列（不受左邊 Logo、右邊按鈕寬度影響） */
+@media (min-width: 1080px) { .nav-links { display: flex; position: absolute; left: 50%; transform: translateX(-50%); } .nav-menu { display: none; } }
 .menu-btn { background: none; border: 1px solid var(--line); border-radius: 999px; width: 40px; height: 40px; color: var(--ink); cursor: pointer; font-size: 1.1rem; }
 .mobile-menu { display: none; position: fixed; inset: 76px 12px auto; z-index: 49; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
 .mobile-menu.open { display: grid; }
@@ -115,6 +118,13 @@ tr:last-child td { border-bottom: 0; }
   .js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+/* 2026-11-30 架構調整：圖片素材與文案還沒到之前的占位框，素材到了就換掉 */
+.img-slot { display: grid; place-content: center; gap: 4px; text-align: center; width: 100%; aspect-ratio: 16 / 9; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--bg-2); color: var(--ink-3); padding: 16px; }
+.img-slot b { font-size: .95rem; color: var(--ink-2); }
+.img-slot small { font-size: .85rem; }
+.todo { border: 1px dashed var(--teal-ink); border-radius: var(--radius-sm); background: var(--teal-soft); padding: 16px 20px; color: var(--ink-2); font-size: .95rem; }
+.todo b { display: block; color: var(--teal-ink); font-size: .85rem; letter-spacing: .08em; margin-bottom: 4px; }
+.todo ul { margin: 4px 0 0; padding-left: 1.2em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: -999px; top: 8px; }
 .skip:focus { left: 16px; z-index: 100; background: var(--surface); padding: 8px 14px; border-radius: 8px; }

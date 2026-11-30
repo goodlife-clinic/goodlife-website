@@ -1,0 +1,47 @@
+---
+// 2026-11-30 架構調整：一條龍流程。參考樂衍的開業整合模式先寫抽象版，步驟在 site.ts 的 processSteps
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { brand, processSteps } from '../data/site';
+import { breadcrumb } from '../data/schema';
+
+const title = '一條龍流程';
+const description = '開一間醫美診所，好境把品牌規劃、場域裝修、營運系統、行銷放在同一個團隊：從第一次諮詢到開幕的進行順序。';
+---
+<Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/process' }])]}>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>一條龍流程</h1>
+      <p class="updated">更新：{brand.updated}</p>
+      <p class="answer">開一間醫美診所，好境把品牌規劃、場域裝修、營運系統、行銷放在同一個團隊。以下是一般的進行順序。</p>
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="wrap">
+      <ol class="steps">
+        {processSteps.map((s, i) => (
+          <li class="card reveal">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="h3">{s.t}</h2>
+            <p>{s.d}</p>
+            <a href={s.href}>{i === 0 ? '預約諮詢 →' : `看${s.t} →`}</a>
+          </li>
+        ))}
+      </ol>
+      <p class="muted" style="margin-top:24px">每間診所的起點不同，實際的順序與時程，會在第一次諮詢時依你的情況一起排出來。</p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: s; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1080px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { display: flex; flex-direction: column; gap: 4px; }
+  .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
+  .h3 { font-family: var(--sans); font-size: 1.15rem; margin: 4px 0; color: var(--heading); }
+  .steps p { flex: 1; }
+  .steps a { margin-top: 12px; font-size: .95rem; }
+</style>

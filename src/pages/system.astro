@@ -1,0 +1,184 @@
+---
+// 2026-11-30 架構調整：原本的功能、角色、價格、資安、換系統、客戶故事、常見問答濃縮成這一頁。
+// 文案取自原頁面，沒有新增系統功能的說法；舊網址在 vercel.json 轉到這頁的錨點
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import ShotTabs from '../components/ShotTabs.astro';
+import { brand, moneyFlow, features, roles, faqs, custom, pricing } from '../data/site';
+import { faqSchema, softwareSchema, breadcrumb } from '../data/schema';
+
+const title = '營運系統';
+const description = brand.systemDescription;
+const fmt = (n: number) => 'NT$ ' + n.toLocaleString('zh-TW');
+const security = [
+  { t: '每家診所獨立資料庫', d: '每家診所使用自己的資料庫與網址，資料不和其他診所放在一起。' },
+  { t: '連線與儲存都加密', d: '瀏覽器到系統全程 HTTPS 加密，資料庫的儲存也經過加密。' },
+  { t: '角色權限逐項設定', d: '每個功能哪些角色能用，可以在權限表逐項打開或關掉。' },
+  { t: '資料庫層級的存取控制', d: '資料庫本身會檢查登入者的角色，不該看到的資料直接讀不到。' },
+  { t: '重要操作留稽核紀錄', d: '退費、改價、改金額、作廢等操作，都記下是誰、什麼時間、改了什麼，紀錄只能新增、不能修改。' },
+  { t: '病歷只開給醫事人員', d: '病歷類的功能只能開給醫師、護理師；其他角色的病歷格子是鎖住的。' },
+];
+// 琢藝的數字：業主 2026-11-06 同意公開，不要自己加新數字（統計期間與計算方式見原客戶故事頁的註解）
+const stats = [
+  { n: '1 個月', d: '完成導入' },
+  { n: '6 個月', d: '穩定使用' },
+  { n: '50 位', d: '醫護人員每天在用' },  // 2026-11-30 Kelly：琢藝現在有 50 位以上員工
+];
+const impact = [
+  { n: '4,152 張', t: '少印的紙', src: '依系統紀錄計算' },
+  { n: '約 50 公斤', t: '少排放的二氧化碳', src: '依 PaperCut 係數估算' },
+  { n: '約 37 小時', t: '每個月省下的工時', src: '依琢藝現場流程估算' },
+];
+const localFaqs = [
+  { q: '誰看得到病歷？', a: '病歷類的功能只能開給醫師、護理師。其他角色在權限表上無法打開病歷功能。' },
+];
+const allFaqs = [...faqs, ...localFaqs];
+---
+<Base title={title} description={description} jsonld={[softwareSchema(), faqSchema(allFaqs), breadcrumb([{ name: title, path: '/system' }])]}>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>營運系統</h1>
+      <p class="updated">更新：{brand.updated}</p>
+      <p class="answer">從預約到月結，一套系統跑完整間醫美診所：預約、報到、結帳、電子發票、套票儲值金、傳票、抽成薪資、庫存與老闆報表，彼此自動連動。每家診所使用獨立的資料庫，員工用手機就能上手。</p>
+      <nav class="toc" aria-label="本頁段落">
+        <a href="#features">功能</a><a href="#roles">角色</a><a href="#onboarding">導入</a><a href="#pricing">價格</a><a href="#security">資安</a><a href="#story">客戶故事</a><a href="#faq">常見問答</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section tight" id="screens">
+    <div class="wrap">
+      <ShotTabs tabs={[
+        { label: '結帳', file: 'checkout', caption: '結帳中心：待結帳的單、金額、開單人' },
+        { label: '客戶與套票', file: 'customer360', caption: '客戶資料：累積消費、未消耗療程、儲值金、套票' },
+        { label: '業績', file: 'perf-desktop', caption: '業績總表：每位人員的個人業績、產品業績與佔比' },
+        { label: '庫存', file: 'stock', caption: '庫存狀況：低於安全量、快到期的品項' },
+        { label: '排班', file: 'schedule', caption: '排班中心：每天各角色的班表與人數' },
+        { label: '薪資', file: 'payroll', caption: '薪資作業：本薪、加項、扣項、實發' },
+        { label: '權限', file: 'perm', caption: '權限設定：每個角色能用哪些功能，逐項設定' },
+        { label: '稽核', file: 'audit', caption: '稽核軌跡：誰在什麼時間改了什麼' },
+      ]} />
+      <p class="muted center caption">畫面為示範診所，資料皆為虛構。</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>錢怎麼流</h2>
+      <p class="lead">結帳一次，六件事同時更新。</p>
+      <ol class="grid c3 flow">
+        {moneyFlow.map((m, i) => <li class="card reveal"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{m.title}</h3><p>{m.body}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <h2>八大模組</h2>
+      <div class="grid c4">
+        {features.map((f) => <div class="card reveal"><h3>{f.title}</h3><p>{f.body}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="roles">
+    <div class="wrap">
+      <h2>八種角色</h2>
+      <div class="grid c4">
+        {roles.map((r) => <div class="card reveal"><h3>{r.title}</h3><p>{r.body}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="onboarding">
+    <div class="wrap">
+      <h2>{custom.title}</h2>
+      <p class="lead">{custom.lead}</p>
+      <ol class="grid c3 flow">
+        {custom.steps.map((s, i) => <li class="card"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+      <p class="muted" style="margin-top:16px">{custom.scope}</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="pricing">
+    <div class="wrap">
+      <h2>價格方案</h2>
+      <p class="lead">按診所計價，不按人頭。{pricing.unit}。{pricing.pilot}</p>
+      <div class="grid c3 plans">
+        {pricing.plans.map((p) => (
+          <article class={'card plan' + (p.popular ? ' popular' : '')}>
+            {p.popular && <span class="tag">推薦</span>}
+            <h3 class="plan-name">{p.name}</h3>
+            <p class="muted">{p.for}</p>
+            <p class="price">{pricing.published && p.price ? <>{fmt(p.price)}<small>／月{p.from ? '起' : ''}</small></> : <span class="muted">金額即將公布</span>}</p>
+            {pricing.published && p.setup && <p class="setup">導入費 {fmt(p.setup)}{p.from ? ' 起' : ''}（一次，含依流程調整）</p>}
+            <ul>{p.items.map((it) => <li>{it}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <ul class="notes">{pricing.notes.map((n) => <li>{n}</li>)}</ul>
+      <p class="muted">有多家分店（每家分店各用一套獨立系統）請預約諮詢另外報價。</p>
+    </div>
+  </section>
+
+  <section class="section" id="security">
+    <div class="wrap">
+      <h2>資安與個資</h2>
+      <div class="grid c3">
+        {security.map((s) => <div class="card reveal"><h3>{s.t}</h3><p>{s.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="story">
+    <div class="wrap">
+      <h2>客戶故事</h2>
+      <p class="lead">這套系統不是先寫好再找診所試用，而是在琢藝美學診所每天的營運裡，由櫃台、諮詢師、醫師、護理師、美容師、會計、店長與老闆一起用出來的。</p>
+      <div class="stats">
+        {stats.map((s) => <div class="stat"><b>{s.n}</b><span>{s.d}</span></div>)}
+      </div>
+      <h3 style="margin-top:32px">6 個月下來的改變（2026-05-06 到 11-06）</h3>
+      <div class="grid c3">
+        {impact.map((m) => <div class="card"><b class="big">{m.n}</b><p>{m.t}</p><span class="src">{m.src}</span></div>)}
+      </div>
+      <p class="note">紙張為原本要印的單據，收據與發票不算；碳排以每張 12 公克估算（<a href="https://www.papercut.com/kb/Main/AdjustingEnvironmentalImpactCalculationValues/" target="_blank" rel="noopener">PaperCut 環境影響計算預設值</a>）；工時為現場流程的估算，各診所會因人數、客量不同。</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>常見問答</h2>
+      <Faq items={allFaqs} />
+    </div>
+  </section>
+
+  <Cta title="看系統展示" body="預約諮詢時註明想看營運系統，我們會用示範診所走一次：預約、報到、結帳、開發票、月底報表。" />
+</Base>
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .toc a { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-size: .92rem; color: var(--ink-2); }
+  .toc a:hover { border-color: var(--brand); color: var(--brand-deep); }
+  section[id] { scroll-margin-top: 90px; }
+  .caption { font-size: .85rem; margin-top: 14px; }
+  .flow { list-style: none; padding: 0; margin: 0; }
+  .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
+  .plans { margin-top: 24px; }
+  .plan { position: relative; display: flex; flex-direction: column; gap: 4px; }
+  .plan.popular { border: 2px solid var(--brand); box-shadow: 0 16px 40px -20px var(--brand-glow); }
+  .plan .tag { position: absolute; top: -13px; left: 24px; background: var(--brand); color: var(--surface); }
+  .plan-name { font-size: 1.5rem; margin: 8px 0 0; color: var(--heading); }
+  .price { font-size: 1.7rem; font-weight: 700; margin: 12px 0 0; color: var(--heading); }
+  .price small { font-size: .9rem; font-weight: 500; color: var(--ink-3); }
+  .setup { color: var(--ink-3); font-size: .92rem; margin: 2px 0 16px; }
+  .plan ul { padding-left: 1.2em; margin: 0; color: var(--ink-2); }
+  .notes { padding-left: 1.2em; color: var(--ink-2); display: grid; gap: 6px; margin: 28px 0 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 12px; text-align: center; }
+  .stat b { display: block; font-size: 1.7rem; color: var(--brand-deep); }
+  .stat span { font-size: .9rem; color: var(--ink-3); }
+  .big { display: block; font-size: 1.7rem; color: var(--brand-deep); line-height: 1.3; }
+  .src { display: inline-block; margin-top: 8px; font-size: .82rem; color: var(--ink-3); background: var(--brand-soft); padding: 3px 10px; border-radius: 999px; }
+  .note { margin-top: 18px; font-size: .88rem; color: var(--ink-3); }
+</style>

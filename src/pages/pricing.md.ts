@@ -3,12 +3,13 @@ import type { APIRoute } from 'astro';
 import { brand, pricing } from '../data/site';
 
 export const GET: APIRoute = () => {
-  const body = `# 價格：${brand.name}
+  const body = `# 價格：${brand.systemName}
 
+- 這份只有營運系統的價格；品牌規劃、場域裝修、行銷請預約諮詢：${brand.url}/contact
 - 計價單位：${pricing.unit}
 - 幣別：新台幣（TWD）
 - 更新日期：${brand.updated}
-${pricing.published ? '' : '- 狀態：各方案金額即將公布，現在可預約展示取得報價：' + brand.url + '/demo\n'}
+${pricing.published ? '' : '- 狀態：各方案金額即將公布，現在可預約諮詢取得報價：' + brand.url + '/contact\n'}
 ${pricing.plans.map((p) => `## ${p.name}${p.popular ? '（推薦）' : ''}
 
 - 月費：${pricing.published && p.price ? 'NT$ ' + p.price.toLocaleString('en-US') + (p.from ? ' 起' : '') + '／月（未稅）' : '即將公布'}

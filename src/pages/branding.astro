@@ -1,0 +1,56 @@
+---
+// 2026-11-30 架構調整：品牌規劃。內容參考樂衍的開業整合模式先寫抽象版，細項在 site.ts 的 services
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import ImgSlot from '../components/ImgSlot.astro';
+import ServiceItems from '../components/ServiceItems.astro';
+import { brand, services } from '../data/site';
+import { breadcrumb } from '../data/schema';
+
+const s = services.find((x) => x.href === '/branding')!;
+const title = s.title;
+const description = '品牌規劃是好境一條龍的第一步：釐清醫美診所的定位、命名與視覺識別，後面的場域裝修與行銷都照同一套走。';
+---
+<Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/branding' }])]}>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>{s.headline}</h1>
+      <p class="updated">更新：{brand.updated}</p>
+      <p class="answer">品牌規劃是好境一條龍的第一步。診所的名字、樣子和說話的方式先定下來，後面的空間、系統、行銷才有共同的方向，開幕那天，客人看到的會是同一間診所。</p>
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="wrap"><ImgSlot label="品牌規劃代表圖" ratio="21 / 9" /></div>
+  </section>
+
+  <ServiceItems href="/branding" />
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>下一步</h2>
+      <div class="grid c2">
+        <a class="card fcard" href="/interior"><h3>場域裝修</h3><p>空間的材質、色彩與招牌，照品牌規劃的視覺來做。</p></a>
+        <a class="card fcard" href="/marketing"><h3>行銷</h3><p>社群與宣傳內容沿用同一套品牌語言。</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>品牌規劃案例</h2>
+      <p class="lead">作品需客戶同意後公開。</p>
+      <div class="grid c3">
+        <ImgSlot label="品牌規劃案例一" ratio="4 / 3" />
+        <ImgSlot label="品牌規劃案例二" ratio="4 / 3" />
+        <ImgSlot label="品牌規劃案例三" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+<style>
+  .fcard { text-decoration: none; transition: border-color .2s; }
+  .fcard:hover { border-color: var(--brand); }
+</style>

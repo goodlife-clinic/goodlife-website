@@ -1,32 +1,36 @@
 ---
+// 2026-11-30 架構調整：原「預約展示」(/demo) 改成「預約諮詢」，加上「想諮詢的服務」複選；表單仍送到 /api/demo
 import Base from '../layouts/Base.astro';
 import { breadcrumb } from '../data/schema';
 import { brand } from '../data/site';
 
-const title = '預約展示';
-const description = '預約 30 分鐘線上展示，用示範診所走一次預約、結帳、發票、月底報表的完整流程。';
+const title = '預約諮詢';
+const description = '留下聯絡方式與想諮詢的服務：品牌規劃、場域裝修、營運系統、行銷。我們會在一個工作天內聯絡你。';
+const options = ['品牌規劃', '場域裝修', '營運系統', '行銷', '一條龍全部'];
 ---
-<Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/demo' }])]}>
+<Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/contact' }])]}>
   <section class="section">
     <div class="wrap demo">
       <div>
-        <div class="eyebrow">預約展示</div>
-        <h1>30 分鐘，看完一整天的診所流程</h1>
-        <p class="lead">留下聯絡方式，我們會在一個工作天內聯絡你，約一個方便的時間線上展示。</p>
+        <h1>預約諮詢</h1>
+        <p class="lead">留下聯絡方式，我們會在一個工作天內聯絡你。</p>
         <ul class="muted what">
-          <li>用示範診所走一次：預約 → 報到 → 結帳 → 發票 → 月底報表</li>
-          <li>看你最在意的部分：套票、抽成、兩個統編、庫存</li>
-          <li>現場報價，說明導入與資料搬家怎麼做</li>
+          <li>籌備中或已開業的診所都可以</li>
+          <li>想看營運系統，我們會用示範診所走一次：預約 → 報到 → 結帳 → 發票 → 月底報表</li>
         </ul>
       </div>
       <form class="card form" id="demo-form" novalidate>
         <label>姓名<input name="name" autocomplete="name" required maxlength="40" /></label>
-        <label>診所名稱<input name="clinic" autocomplete="organization" required maxlength="80" /></label>
+        <label>診所名稱（籌備中可填暫定名稱）<input name="clinic" autocomplete="organization" required maxlength="80" /></label>
         <label>手機或 LINE ID<input name="contact" required maxlength="80" /></label>
+        <fieldset class="services">
+          <legend>想諮詢的服務（可複選）</legend>
+          {options.map((o) => <label class="check"><input type="checkbox" name="services" value={o} /> {o}</label>)}
+        </fieldset>
         <label>想先了解什麼（選填）<textarea name="note" rows="3" maxlength="1000"></textarea></label>
         <label class="hp" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off" /></label>
-        <label class="consent"><input type="checkbox" name="consent" required /> 我同意{brand.company}（GoodLife 好境）使用以上資料聯絡我、安排展示，不會用在其他用途（<a href="/privacy" target="_blank" rel="noopener">隱私權政策</a>）。</label>
-        <button class="btn btn-primary" type="submit">送出預約</button>
+        <label class="consent"><input type="checkbox" name="consent" required /> <span>我同意{brand.company}（GoodLife 好境）使用以上資料聯絡我、安排諮詢，不會用在其他用途（<a href="/privacy" target="_blank" rel="noopener">隱私權政策</a>）。</span></label>
+        <button class="btn btn-primary" type="submit">送出</button>
         <p class="msg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -41,6 +45,9 @@ const description = '預約 30 分鐘線上展示，用示範診所走一次預�
   .form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
   .form input:not([type="checkbox"]), .form textarea { font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
   .form input:focus, .form textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .services { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .services legend { font-weight: 500; font-size: .95rem; margin-bottom: 8px; padding: 0; width: 100%; }
+  .form .check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
   .consent { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; color: var(--ink-2); font-size: .9rem !important; }
   .consent input { margin-top: 5px; }
   .hp { position: absolute; left: -9999px; }
@@ -61,6 +68,9 @@ const description = '預約 30 分鐘線上展示，用示範診所走一次預�
       msg.textContent = '請填姓名、診所名稱、聯絡方式，並勾選同意。';
       return;
     }
+    // 複選欄位 Object.fromEntries 只會留最後一個，另外合併
+    const data: Record<string, unknown> = Object.fromEntries(fd);
+    data.services = fd.getAll('services').join('、');
     const btn = form.querySelector('button') as HTMLButtonElement;
     btn.disabled = true;
     msg.className = 'msg';
@@ -69,7 +79,7 @@ const description = '預約 30 分鐘線上展示，用示範診所走一次預�
       const res = await fetch('/api/demo', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(fd)),
+        body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();

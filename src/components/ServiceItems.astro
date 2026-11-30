@@ -1,0 +1,29 @@
+---
+// 服務頁共用：問題式引言 + 服務細項卡片 + 費用與時程說明（內容在 site.ts 的 services）
+import { services } from '../data/site';
+interface Props { href: string; alt?: boolean }
+const { href, alt = false } = Astro.props;
+const s = services.find((x) => x.href === href)!;
+---
+<section class={'section' + (alt ? ' alt' : '')}>
+  <div class="wrap">
+    <h2>服務內容</h2>
+    <p class="lead">{s.question}</p>
+    <ol class="grid c2 items">
+      {s.items.map((it, i) => (
+        <li class="card reveal">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{it.t}</h3>
+          <p>{it.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="muted fee">費用與時程依診所的規模與範圍而定，諮詢時會一起確認。</p>
+  </div>
+</section>
+<style>
+  .items { list-style: none; padding: 0; margin: 24px 0 0; }
+  .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
+  .items h3 { margin: 6px 0 4px; }
+  .fee { margin: 20px 0 0; font-size: .95rem; }
+</style>

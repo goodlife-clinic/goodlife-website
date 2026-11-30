@@ -1,6 +1,23 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/features", "destination": "/system#features", "permanent": true },
+    { "source": "/features/:path*", "destination": "/system#features", "permanent": true },
+    { "source": "/roles", "destination": "/system#roles", "permanent": true },
+    { "source": "/roles/:path*", "destination": "/system#roles", "permanent": true },
+    { "source": "/pricing", "destination": "/system#pricing", "permanent": true },
+    { "source": "/security", "destination": "/system#security", "permanent": true },
+    { "source": "/stories/:path*", "destination": "/system#story", "permanent": true },
+    { "source": "/switch", "destination": "/system#onboarding", "permanent": true },
+    { "source": "/clinics", "destination": "/system", "permanent": true },
+    { "source": "/clinics/:path*", "destination": "/system", "permanent": true },
+    { "source": "/aesthetic-clinic", "destination": "/system", "permanent": true },
+    { "source": "/learn", "destination": "/system", "permanent": true },
+    { "source": "/learn/:path*", "destination": "/system", "permanent": true },
+    { "source": "/faq", "destination": "/#faq", "permanent": true },
+    { "source": "/demo", "destination": "/contact", "permanent": true }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },

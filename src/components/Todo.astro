@@ -1,0 +1,10 @@
+---
+// 文案待業主提供的占位框（2026-11-30 架構調整）。內容確認後整塊換成正式文案，不要上線前留著
+interface Props { title?: string; items?: string[] }
+const { title = '待業主提供', items = [] } = Astro.props;
+---
+<div class="todo">
+  <b>{title}</b>
+  <slot />
+  {items.length > 0 && <ul>{items.map((i) => <li>{i}</li>)}</ul>}
+</div>
