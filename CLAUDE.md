@@ -1,13 +1,13 @@
 # GoodLife 好境 官網（goodlife-website）
 
-GoodLife 好境行銷的官網 https://goodlife-clinic.tw 。Astro 靜態網站，部署在 Vercel。
+GoodLife 好境品牌顧問的官網 https://goodlife-clinic.tw 。Astro 靜態網站，部署在 Vercel。
 系統本體在另一個 repo `clinic-system`；這裡只有官網。
 
 ## 品牌（不要自己改）
 
-- 2026-11-30 架構調整：從單純販售系統，改為**好境行銷一條龍**：品牌規劃、場域裝修、營運系統、行銷。
-  導覽：品牌規劃 /branding、場域裝修 /interior、營運系統 /system、行銷 /marketing、一條龍流程 /process、關於我們 /about；按鈕「預約諮詢」/contact。
-- 品牌名：**GoodLife 好境**；對外中文：**好境行銷**；營運系統全名：**好境醫美診所營運系統**。標語、英文名待業主確認。
+- 2026-11-30 架構調整：從單純販售系統，改為**好境一條龍**：品牌規劃、場域裝修、營運系統、行銷整合。
+  導覽（2026-12-01 起）：顧問流程 /（回首頁最上方；流程內容在首頁 #process，原 /process 頁已移除並 301 轉到 /#process）、營運系統 /system、品牌規劃 /branding、場域裝修 /interior、行銷整合 /marketing、關於我們 /about；按鈕「預約諮詢」/contact。
+- 品牌名：**GoodLife 好境**；對外中文：**好境品牌顧問**（2026-12-01 Kelly 由「好境行銷」改名）；營運系統全名：**好境醫美診所營運系統**。標語、英文名待業主確認。
 - 公司：**格霖永續科技有限公司**（頁尾版權、表單個資同意、結構化標記 legalName）。統編先不放。
 - **本業是裝修**：格霖的系統櫃工廠（桃園龜山自有工廠、台北展間），全站要強調。
 - 定位：**自費醫美診所**為主，不要改成「全方位」「所有診所」「所有店面」。
@@ -23,6 +23,7 @@ GoodLife 好境行銷的官網 https://goodlife-clinic.tw 。Astro 靜態網站�
 - 營運系統原本的功能、角色、診所類型、價格、資安、換系統、客戶故事、知識庫頁，2026-11-30 濃縮成 `/system` 一頁；
   舊網址在 `vercel.json` 的 redirects 轉過去。`src/data/details.ts`、`src/content/learn/*.md` 暫時保留沒用到（知識庫要不要恢復待業主決定）。
 - 圖片素材還沒到的地方用 `ImgSlot`（灰色虛線框），文案待業主提供的用 `Todo`（湖水藍虛線框）。**正式上線前要全部換掉**。
+- 圖片到了用 `Photo`（`src/components/Photo.astro`），圖檔放 `src/assets/photos/`。2026-12-01 Kelly 決定示意圖**不加**「示意圖」標籤（`note` 預設關）。但「案例」區（診所空間案例、品牌／行銷案例、琢藝）和工廠、展間只能放**真實照片**，不能拿示意圖冒充。圖片清單與規格見 `docs/圖片需求.md`。
 - 系統截圖：`src/assets/shots/`。**只能用示範診所的虛構資料**，不能放任何真實診所的畫面或病患資料。
 - 分享預覽圖 `public/og.png`：改品牌字樣後要重做（`scripts/og.html` → `scripts/make-og.cjs`，要有 Playwright）。
 
