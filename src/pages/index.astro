@@ -1,5 +1,5 @@
 ---
-// 2026-11-30 架構調整：首頁改成好境行銷一條龍（品牌規劃、場域裝修、營運系統、行銷），本業是裝修。
+// 2026-11-30 架構調整：首頁改成好境品牌顧問一條龍（品牌規劃、場域裝修、營運系統、行銷整合），本業是裝修。
 // 主標語是草稿，待業主確認；圖片素材到了把 ImgSlot 換成 <Image>
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -9,6 +9,21 @@ import ImgSlot from '../components/ImgSlot.astro';
 import { brand, services, processSteps, companyFaqs, proofStats } from '../data/site';
 import { faqSchema } from '../data/schema';
 import perfDesktop from '../assets/shots/perf-desktop.png';
+import Laptop from '../components/Laptop.astro';
+import type { ImageMetadata } from 'astro';
+import Photo from '../components/Photo.astro';
+import heroHome from '../assets/photos/hero-home.jpg';
+import svcSystem from '../assets/photos/svc-system.jpg';
+import svcBranding from '../assets/photos/svc-branding.jpg';
+import svcInterior from '../assets/photos/svc-interior.jpg';
+import svcMarketing from '../assets/photos/svc-marketing.jpg';
+// 四大服務代表圖（2026-12-01 Kelly 提供的示意圖，圖片需求 #18–21）
+const svcPhoto: Record<string, { src: ImageMetadata; alt: string }> = {
+  '/system': { src: svcSystem, alt: '櫃台人員在電腦上操作預約排程畫面的示意圖' },
+  '/branding': { src: svcBranding, alt: '品牌色票、名片與 Logo 草稿攤在桌上的示意圖' },
+  '/interior': { src: svcInterior, alt: '木質格柵與間接照明的診所櫃台空間示意圖' },
+  '/marketing': { src: svcMarketing, alt: '手機上的診所社群版面與拍攝器材示意圖' },
+};
 
 // 系統相關的問答（價格等）留在 /system，首頁只放公司層級的，免得被讀成四項服務的價格
 const homeFaqs = companyFaqs;
@@ -22,23 +37,23 @@ const homeFaqs = companyFaqs;
       <h1 class="hero-title">
         <span class="line">醫美診所<em>品牌顧問</em></span>
       </h1>
-      <p class="lead hero-lead">品牌規劃、場域裝修、營運系統、行銷，交給同一個團隊。</p>
+      <p class="lead hero-lead">品牌規劃、場域裝修、營運系統與行銷整合，由同一團隊統籌執行</p>
       <div class="btn-row hero-cta">
         <a class="btn btn-primary" href="/contact">預約諮詢</a>
-        <a class="btn btn-ghost" href="/process">看一條龍流程</a>
+        <a class="btn btn-ghost" href="#process">顧問流程</a>
       </div>
     </div>
   </section>
 
   <section class="section tight">
-    <div class="wrap"><ImgSlot label="首頁主視覺：完工的醫美診所空間" ratio="21 / 9" /></div>
+    <div class="wrap"><Photo src={heroHome} alt="明亮的醫美診所櫃台與候診區示意圖，木作牆面與間接照明" ratio="21 / 9" sizes="(min-width: 1280px) 1248px, 100vw" eager /></div>
   </section>
 
   <!-- 2026-11-30 Kelly：一條龍可以做哪些事 -->
   <section class="section svc-intro">
     <div class="wrap manifesto">
-      <h2 class="center">我們可以做什麼</h2>
-      <p class="lead center">開一間醫美診所需要的事，從品牌、空間、系統到行銷，都可以交給好境。</p>
+      <h2 class="center">服務範疇</h2>
+      <p class="lead center">開設醫美診所所需的品牌、空間、系統與行銷，皆可由好境統籌執行</p>
     </div>
   </section>
 
@@ -56,7 +71,7 @@ const homeFaqs = companyFaqs;
             <p class="sp-story">{s.story}</p>
             <a class="sp-btn" href={s.href}>了解{s.title}</a>
           </div>
-          <div class="sp-media"><ImgSlot label={s.title + '代表圖'} ratio="4 / 3" /></div>
+          <div class="sp-media"><Photo src={svcPhoto[s.href].src} alt={svcPhoto[s.href].alt} /></div>
         </div>
       </section>
     ))}
@@ -65,8 +80,8 @@ const homeFaqs = companyFaqs;
   <!-- 數字牆：只用業主同意公開的琢藝數字（site.ts 的 proofStats） -->
   <section class="section proof-sec">
     <div class="wrap">
-      <h2 class="center">一步步累積</h2>
-      <p class="lead center proof-lead">從第一間醫美診所開始，每天都在累積信任。</p>
+      <h2 class="center">實績累積</h2>
+      <p class="lead center proof-lead">自首間合作醫美診所起，持續累積實際營運經驗</p>
       <div class="proof">
         {proofStats.map((p, i) => (
           <div class={`proof-card p${i + 1} reveal`}>
@@ -84,61 +99,69 @@ const homeFaqs = companyFaqs;
 
   <section class="section alt">
     <div class="wrap">
-      <div class="sec-head"><h2>四大服務</h2><p class="lead">點進去看每一項的細節。</p></div>
+      <div class="sec-head"><h2>四大服務</h2><p class="lead">各項服務內容詳見專頁</p></div>
       <div class="grid c4">
         {services.map((s) => (
           <a class="card svc reveal" href={s.href}>
-            <ImgSlot label={s.title + '代表圖'} ratio="4 / 3" />
+            <Photo src={svcPhoto[s.href].src} alt={svcPhoto[s.href].alt} sizes="(min-width: 1080px) 300px, 100vw" />
             <span class="tag">{s.title}</span>
             <h3>{s.headline}</h3>
             <p>{s.question}</p>
-            <span class="more">看{s.title} →</span>
+            <span class="more btn btn-ghost btn-sm">{s.title}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <!-- 顧問流程：2026-12-01 Kelly 要求把原本的 /process 頁併到首頁這一區（導覽「顧問流程」連到 /#process），/process 已 301 轉來這裡 -->
+  <section class="section" id="process">
     <div class="wrap">
-      <div class="sec-head"><h2>六個步驟</h2><p class="lead">從第一次諮詢到開幕，一步一步來。</p></div>
+      <div class="sec-head"><h2>從 0 到 100</h2><p class="lead">自初次諮詢至正式開業，循序推進</p></div>
       <ol class="steps">
-        {processSteps.map((s, i) => <li class="reveal"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+        {processSteps.map((s, i) => (
+          <li class="reveal">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            <a class="btn btn-ghost btn-sm" href={s.href}>{i === 0 ? '預約諮詢' : s.t}</a>
+          </li>
+        ))}
       </ol>
-      <p class="center" style="margin-top:28px"><a href="/process">看完整流程 →</a></p>
+      <p class="center muted" style="margin-top:28px">各院所的起點不同，實際順序與時程將於初次諮詢時依院所狀況共同規劃。</p>
     </div>
   </section>
 
   <section class="section alt">
-    <div class="wrap"><div class="sec-head"><h2>自有工廠</h2><p class="lead">本業是系統櫃工廠，從設計、加工到安裝自己來。</p></div></div>
+    <div class="wrap"><div class="sec-head"><h2>自有工廠</h2><p class="lead">本業為系統櫃工廠，自設計、加工至安裝皆自行完成</p></div></div>
     <div class="wrap split">
       <div>
-        <p class="lead">經營好境的{brand.company}是一間系統櫃工廠：桃園龜山自有工廠，全自動設備加上木工技術；進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝在工廠統一製作。</p>
-        <div class="btn-row"><a class="btn btn-ghost" href="/interior">看場域裝修</a><a class="btn btn-ghost" href="/about">關於我們</a></div>
+        <p class="lead">經營好境的{brand.company}為系統櫃工廠：於桃園龜山設有自有工廠，結合全自動設備與木工技術；進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝於工廠統一製作。</p>
+        <div class="btn-row"><a class="btn btn-ghost" href="/interior">場域裝修</a><a class="btn btn-ghost" href="/about">關於我們</a></div>
       </div>
       <ImgSlot label="桃園龜山工廠" ratio="4 / 3" />
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap"><div class="sec-head"><h2>營運系統</h2><p class="lead">開幕之後，一套系統跑完整間診所。</p></div></div>
+    <div class="wrap"><div class="sec-head"><h2>營運系統</h2><p class="lead">開業後，以單一系統整合全院營運</p></div></div>
     <div class="wrap split">
       <figure class="shot">
-        <Image src={perfDesktop} alt="好境營運系統的業績總表：一個月的業績合計與每位人員的個人業績、產品業績，示範資料" quality={90} widths={[720, 1280]} sizes="(min-width: 1080px) 600px, 100vw" />
-        <figcaption class="muted">畫面為示範診所，資料皆為虛構。</figcaption>
+        <Laptop><Image src={perfDesktop} alt="好境營運系統的業績總表：一個月的業績合計與每位人員的個人業績、產品業績，示範資料" quality={90} widths={[720, 1280]} sizes="(min-width: 1080px) 540px, 88vw" /></Laptop>
+        <figcaption class="muted">資料為模擬數據。</figcaption>
       </figure>
       <div>
-        <p class="lead">預約、結帳、電子發票、套票儲值金、傳票、抽成薪資、庫存與老闆報表，彼此自動連動。這套系統是在琢藝美學診所每天的營運裡做出來的：1 個月導入，已穩定使用 6 個月，現在有 50 位以上員工每天在用。</p>
-        <div class="btn-row"><a class="btn btn-ghost" href="/system">看營運系統</a><a class="btn btn-ghost" href="/system#story">讀客戶故事</a></div>
+        <p class="lead">預約、結帳、電子發票、套票儲值金、會計傳票、抽成薪資、庫存與經營報表，彼此自動連動。本系統於琢藝美學診所的日常營運中開發完成：1 個月完成導入，已穩定運作 6 個月，目前有 50 位以上員工每日使用。</p>
+        <div class="btn-row"><a class="btn btn-ghost" href="/system">系統介紹</a><a class="btn btn-ghost" href="/system#story">案例分享</a></div>
       </div>
     </div>
   </section>
 
   <section class="section alt" id="faq">
     <div class="wrap">
-      <div class="sec-head"><h2>常見問答</h2><p class="lead">診所老闆最常問的事。</p></div>
+      <div class="sec-head"><h2>常見問答</h2><p class="lead">院長最常提出的問題</p></div>
       <Faq items={homeFaqs} />
-      <p style="margin-top:20px"><a href="/system#faq">看營運系統的問答 →</a></p>
+      <p style="margin-top:24px"><a class="btn btn-ghost btn-sm" href="/faq">全部常見問答</a></p>
     </div>
   </section>
 
@@ -185,8 +208,8 @@ const homeFaqs = companyFaqs;
   .sp2 { --bg: var(--brand-deep); --bg2: color-mix(in srgb, var(--brand-deep) 55%, var(--teal-ink)); }
   .sp3 { --bg: var(--teal-ink); --bg2: color-mix(in srgb, var(--teal-ink) 60%, var(--brand-deep)); }
   .sp4 { --bg: var(--brand); --bg2: color-mix(in srgb, var(--brand) 55%, var(--teal-ink)); }
-  .svc-panel::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(90deg, var(--hair) 1px, transparent 1px); background-size: calc(100% / 6) 100%; pointer-events: none; }
-  .svc-panel::after { content: ''; position: absolute; inset: 16px; border: 1px solid var(--hair); pointer-events: none; }
+  /* 背景直線格線 2026-12-01 Kelly 要求刪除 */
+  /* 內框細線也一起刪（同上） */
   .sp-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 96px; pointer-events: none; }
   .sp-word { font: 600 clamp(3.6rem, 15vw, 14rem)/1 'Geologica', var(--sans); letter-spacing: .02em; color: var(--bg); -webkit-text-stroke: 3px color-mix(in srgb, var(--surface) 45%, transparent); paint-order: stroke fill; white-space: nowrap; transform: translateX(6%); }
   .sp-inner { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 140px 28px 72px; display: grid; gap: 36px; align-items: end; }
@@ -234,15 +257,21 @@ const homeFaqs = companyFaqs;
   .sec-head .lead { margin: 0 auto; }
 
   /* 數字牆 */
-  .proof-sec { padding: 128px 0 136px; }
+  .proof-sec { padding: 128px 0 136px;
+    /* 2026-12-01 Kelly：加漸層。左上亮藍、右下湖水藍的柔光，底色由淺到淡藍 */
+    background:
+      radial-gradient(55% 70% at 8% 0%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%),
+      var(--bg); }  /* 2026-12-01 Kelly：底下不要漸層（拿掉右下湖水藍柔光與往下變色），只留左上柔光 */
   .proof-lead { margin: 0 auto; }
   @media (max-width: 719px) { .proof-sec { padding: 88px 0 96px; } }
   .proof { display: grid; gap: 16px; margin-top: 32px; }
   @media (min-width: 900px) { .proof { grid-template-columns: repeat(3, 1fr); } }
-  .proof-card { text-align: center; padding: 32px 24px 28px; border-radius: 24px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 20px; }
-  .p1 { background: linear-gradient(180deg, var(--brand-soft), var(--surface)); --num: var(--brand-deep); }
-  .p2 { background: linear-gradient(180deg, var(--teal-soft), var(--surface)); --num: var(--teal-ink); }
-  .p3 { background: linear-gradient(180deg, color-mix(in srgb, var(--green) 16%, var(--surface)), var(--surface)); --num: var(--heading); }  .proof-title { font-size: 1.25rem; font-weight: 700; color: var(--heading); letter-spacing: .08em; }
+  .proof-card { position: relative; overflow: hidden; text-align: center; padding: 32px 24px 28px; border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .p1 { background: linear-gradient(165deg, color-mix(in srgb, var(--brand) 22%, var(--surface)), var(--surface) 68%); --num: var(--brand-deep); }
+  .p2 { background: linear-gradient(165deg, color-mix(in srgb, var(--teal) 26%, var(--surface)), var(--surface) 68%); --num: var(--teal-ink); }
+  .p3 { background: linear-gradient(165deg, color-mix(in srgb, var(--green) 28%, var(--surface)), var(--surface) 68%); --num: color-mix(in srgb, var(--green) 55%, var(--heading)); }  /* 2026-12-01 Kelly：原本深藍太深，改成跟卡片同色系的深綠 */
+  /* 卡片頂端一條品牌漸層線 */
+  .proof-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--grad); }  .proof-title { font-size: 1.25rem; font-weight: 700; color: var(--heading); letter-spacing: .08em; }
   .proof-circle { width: 184px; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--surface); background: color-mix(in srgb, var(--surface) 55%, transparent); box-shadow: 0 10px 30px -18px rgba(11, 43, 87, .35); display: grid; place-content: center; gap: 6px; }
   .proof-num { color: var(--num); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
   .proof-num span { font-size: 3rem; letter-spacing: -.02em; }
@@ -250,46 +279,31 @@ const homeFaqs = companyFaqs;
   .proof-card p { margin: 0; color: var(--ink-2); font-size: .97rem; text-align: left; }
   .proof-note { font-size: .88rem; margin-top: 20px; }
   .svc p { flex: 1; }
-  .more { font-size: .95rem; color: var(--brand-deep); }
+  .more { align-self: flex-start; color: var(--brand-deep); }
 
   .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
   @media (min-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1080px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
+  .steps li a { margin-top: 12px; align-self: flex-start; }
+  #process { scroll-margin-top: 80px; }
   .steps .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
   .steps h3 { margin: 6px 0 4px; }
-  .steps p { margin: 0; color: var(--ink-2); font-size: .97rem; }
+  .steps p { margin: 0; color: var(--ink-2); font-size: .97rem; flex: 1; }
 
   .split { display: grid; gap: 32px; align-items: center; }
   @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
   .shot { margin: 0; }
-  .shot :global(img) { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
-  .shot figcaption { font-size: .85rem; margin-top: 10px; }
+  /* 2026-12-01 起截圖包在筆電樣機（Laptop.astro）裡 */
+  .shot figcaption { font-size: .85rem; margin-top: 14px; text-align: center; }
 </style>
 
 <script>
 
 
 
-  // 數字牆：捲到時從 0 數到目標值；關掉動態或沒有 IntersectionObserver 就直接顯示
-  const nums = document.querySelectorAll<HTMLElement>('[data-count]');
+  // 數字牆的跳動動畫已搬到 Base.astro（全站共用 data-count）
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && 'IntersectionObserver' in window) {
-    const fmt = (n: number) => n.toLocaleString('en-US');
-    nums.forEach((el) => { el.textContent = '0'; });
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      const el = e.target as HTMLElement, to = Number(el.dataset.count), t0 = performance.now(), dur = 1200;
-      const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / dur);
-        el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }), { rootMargin: '0px 0px -10% 0px' });
-    nums.forEach((el) => io.observe(el));
-  }
 
   // 四大服務整頁式：該頁有三成進到畫面就播進場動畫（播過不再收回）
   const panels = document.querySelectorAll<HTMLElement>('.svc-panel');

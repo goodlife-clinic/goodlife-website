@@ -1,0 +1,34 @@
+---
+// 2026-12-01 Kelly：營運系統頁價格方案下方的說明搬到這一頁，內容一樣讀 site.ts 的 pricing.notes（改說明改那裡）
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { brand, pricing } from '../data/site';
+import { breadcrumb } from '../data/schema';
+
+const title = '計費說明';
+const description = '好境醫美診所營運系統的計費方式：員工帳號不限人數、導入費包含哪些、年繳月繳、第三方服務費用怎麼付。';
+---
+<Base title={title} description={description} jsonld={[breadcrumb([{ name: '營運系統', path: '/system' }, { name: title, path: '/billing' }])]}>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>{title}</h1>
+      {/* 更新日期 2026-12-01 Kelly 要求全站刪除 */}
+      <p class="answer">{brand.systemName}的計費方式與費用包含的內容。各方案價格請參閱<a href="/system#pricing">營運系統頁</a>。</p>
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="wrap">
+      <ul class="notes">
+        {pricing.notes.map((n) => <li>{n}</li>)}
+        <li>如有多家分院（各分院分別使用獨立系統），請預約諮詢另行報價。</li>
+      </ul>
+      <p style="margin-top:28px"><a class="btn btn-ghost btn-sm" href="/system#pricing">回到價格方案</a></p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+<style>
+  .notes { padding-left: 1.2em; color: var(--ink-2); display: grid; gap: 10px; margin: 0; max-width: 960px; }
+</style>

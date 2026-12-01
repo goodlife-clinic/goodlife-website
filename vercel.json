@@ -15,8 +15,8 @@
     { "source": "/aesthetic-clinic", "destination": "/system", "permanent": true },
     { "source": "/learn", "destination": "/system", "permanent": true },
     { "source": "/learn/:path*", "destination": "/system", "permanent": true },
-    { "source": "/faq", "destination": "/#faq", "permanent": true },
-    { "source": "/demo", "destination": "/contact", "permanent": true }
+    { "source": "/demo", "destination": "/contact", "permanent": true },
+    { "source": "/process", "destination": "/#process", "permanent": true }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [

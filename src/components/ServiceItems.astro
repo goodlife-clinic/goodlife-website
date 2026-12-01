@@ -18,12 +18,14 @@ const s = services.find((x) => x.href === href)!;
         </li>
       ))}
     </ol>
-    <p class="muted fee">費用與時程依診所的規模與範圍而定，諮詢時會一起確認。</p>
+    <p class="muted fee">費用與時程依院所規模與範圍而定，將於諮詢時一併確認。</p>
   </div>
 </section>
 <style>
   .items { list-style: none; padding: 0; margin: 24px 0 0; }
   .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
   .items h3 { margin: 6px 0 4px; }
+  /* 細項是單數時，最後一張占滿整排，不留半邊空位 */
+  .items li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .fee { margin: 20px 0 0; font-size: .95rem; }
 </style>

@@ -1,0 +1,36 @@
+---
+// 2026-12-01 Kelly：常見問答獨立一頁。營運系統頁只放六題（site.ts 的 topFaqQuestions），這裡放全部；內容都讀 site.ts
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { brand, faqs, companyFaqs } from '../data/site';
+import { faqSchema, breadcrumb } from '../data/schema';
+
+const title = '常見問答';
+const description = '好境品牌顧問與好境醫美診所營運系統的常見問答：服務範圍、收費、導入、資料與資安、設備與更新。';
+---
+<Base title={title} description={description} jsonld={[faqSchema([...companyFaqs, ...faqs]), breadcrumb([{ name: title, path: '/faq' }])]}>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>{title}</h1>
+      {/* 更新日期 2026-12-01 Kelly 要求全站刪除 */}
+      {/* 頁首說明 2026-12-01 Kelly 要求刪除 */}
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="wrap">
+      <h2>關於好境</h2>
+      <Faq items={companyFaqs} />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>營運系統</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <Cta />
+</Base>

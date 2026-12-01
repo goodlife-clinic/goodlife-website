@@ -1,5 +1,5 @@
 // /llms.txt：給 AI 讀的站台摘要（格式見 llmstxt.org），內容從 site.ts 產生，和網頁保持一致
-// 2026-11-30 架構調整：改成好境行銷一條龍；系統細節集中在 /system
+// 2026-11-30 架構調整：改成好境品牌顧問一條龍；系統細節集中在 /system
 import type { APIRoute } from 'astro';
 import { brand, services, processSteps, companyFaqs, faqs, custom } from '../data/site';
 
@@ -27,12 +27,12 @@ ${processSteps.map((s, i) => `${i + 1}. ${s.t}：${s.d}`).join('\n')}
 - [首頁](${u('/')})
 - [品牌規劃](${u('/branding')})
 - [場域裝修](${u('/interior')})：本業，自有工廠從設計、加工到安裝
-- [營運系統](${u('/system')})：${brand.systemName}的功能、角色、導入、價格、資安、客戶故事與常見問答（價格純文字版：${u('/pricing.md')}）
-- [行銷](${u('/marketing')})
-- [一條龍流程](${u('/process')})
+- [營運系統](${u('/system')})：${brand.systemName}的功能、角色、導入、價格、資安、案例分享與常見問答（價格純文字版：${u('/pricing.md')}）
+- [行銷整合](${u('/marketing')})
+- [顧問流程](${u('/#process')})
 - [關於我們](${u('/about')})：經營公司${brand.company}
 - [預約諮詢](${u('/contact')})
-- [服務與支援](${u('/support')})、[服務條款](${u('/terms')})、[隱私權政策](${u('/privacy')})
+- [常見問答](${u('/faq')})、[計費說明](${u('/billing')})、[服務與支援](${u('/support')})、[服務條款](${u('/terms')})、[隱私權政策](${u('/privacy')})
 
 ## 營運系統
 

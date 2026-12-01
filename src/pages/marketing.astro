@@ -3,25 +3,27 @@
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import ImgSlot from '../components/ImgSlot.astro';
+import Photo from '../components/Photo.astro';
+import heroMarketing from '../assets/photos/hero-marketing.jpg';
 import ServiceItems from '../components/ServiceItems.astro';
 import { brand, services } from '../data/site';
 import { breadcrumb } from '../data/schema';
 
 const s = services.find((x) => x.href === '/marketing')!;
 const title = s.title;
-const description = '好境的行銷接在品牌規劃與場域裝修之後：開幕規劃、社群經營、內容製作、官網與搜尋，說法和品牌一致，不寫療效、不保證效果。';
+const description = '好境的行銷整合接在品牌規劃與場域裝修之後：開幕規劃、社群經營、內容製作、官網與搜尋，訊息與品牌一致，不宣稱療效、不保證效果。';
 ---
 <Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/marketing' }])]}>
   <header class="page-head">
     <div class="wrap">
       <h1>{s.headline}</h1>
-      <p class="updated">更新：{brand.updated}</p>
-      <p class="answer">好境的行銷接在品牌規劃與場域裝修之後。品牌怎麼說、空間長什麼樣子，我們從頭就參與，宣傳時說的就是同一個故事，不用再從頭解釋一次。</p>
+      {/* 更新日期 2026-12-01 Kelly 要求全站刪除 */}
+      <p class="answer">好境的行銷整合延續品牌規劃與場域裝修。我們自初期即參與品牌定位與空間規劃，宣傳時傳達一致的品牌故事，無須重新說明。</p>
     </div>
   </header>
 
   <section class="section tight">
-    <div class="wrap"><ImgSlot label="行銷代表圖" ratio="21 / 9" /></div>
+    <div class="wrap"><Photo src={heroMarketing} alt="手機上的診所社群畫面與拍攝器材示意圖" ratio="21 / 9" sizes="(min-width: 1280px) 1248px, 100vw" eager /></div>
   </section>
 
   <ServiceItems href="/marketing" />
@@ -30,19 +32,19 @@ const description = '好境的行銷接在品牌規劃與場域裝修之後：�
     <div class="wrap">
       <div class="card">
         <h2 class="h3">廣告界線</h2>
-        <p>醫療廣告受醫療法規範。好境的行銷說的是診所的品牌、空間與服務方式，不寫療效、不保證效果。</p>
+        <p>醫療廣告受醫療法規範。好境的行銷整合著重呈現院所的品牌、空間與服務方式，不宣稱療效、不保證效果。</p>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>行銷案例</h2>
-      <p class="lead">作品需客戶同意後公開。</p>
+      <h2>行銷整合案例</h2>
+      <p class="lead">案例經客戶同意後公開</p>
       <div class="grid c3">
-        <ImgSlot label="行銷案例一" ratio="4 / 3" />
-        <ImgSlot label="行銷案例二" ratio="4 / 3" />
-        <ImgSlot label="行銷案例三" ratio="4 / 3" />
+        <ImgSlot label="行銷整合案例一" ratio="4 / 3" />
+        <ImgSlot label="行銷整合案例二" ratio="4 / 3" />
+        <ImgSlot label="行銷整合案例三" ratio="4 / 3" />
       </div>
     </div>
   </section>

@@ -5,42 +5,62 @@ import { breadcrumb } from '../data/schema';
 import { brand } from '../data/site';
 
 const title = '預約諮詢';
-const description = '留下聯絡方式與想諮詢的服務：品牌規劃、場域裝修、營運系統、行銷。我們會在一個工作天內聯絡你。';
-const options = ['品牌規劃', '場域裝修', '營運系統', '行銷', '一條龍全部'];
+const description = '留下聯絡方式與想諮詢的服務：品牌規劃、場域裝修、營運系統、行銷整合。我們將於一個工作天內與您聯繫。';
+const options = ['品牌規劃', '場域裝修', '營運系統', '行銷整合', '一條龍服務'];  // 2026-12-01 Kelly：「一條龍全部」改名
+import { pricing } from '../data/site';
+// 2026-12-01 Kelly：營運系統頁的方案卡點下去會帶 ?plan=方案名稱 過來，自動勾好；送出時併進「想諮詢的服務」（API 不用改）
+const plans = pricing.plans.map((p) => ({ name: p.name, price: p.price, from: p.from, popular: p.popular }));
 ---
 <Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/contact' }])]}>
   <section class="section">
     <div class="wrap demo">
       <div>
         <h1>預約諮詢</h1>
-        <p class="lead">留下聯絡方式，我們會在一個工作天內聯絡你。</p>
-        <ul class="muted what">
-          <li>籌備中或已開業的診所都可以</li>
-          <li>想看營運系統，我們會用示範診所走一次：預約 → 報到 → 結帳 → 發票 → 月底報表</li>
-        </ul>
+        <p class="lead">請留下聯絡方式，我們將於一個工作天內與您聯繫</p>
+        {/* 說明條列 2026-12-01 Kelly 要求刪除 */}
       </div>
       <form class="card form" id="demo-form" novalidate>
         <label>姓名<input name="name" autocomplete="name" required maxlength="40" /></label>
         <label>診所名稱（籌備中可填暫定名稱）<input name="clinic" autocomplete="organization" required maxlength="80" /></label>
         <label>手機或 LINE ID<input name="contact" required maxlength="80" /></label>
-        <fieldset class="services">
+        {/* 2026-12-01 Kelly：服務也改成跟方案一樣的卡片，選中時漸層外框（可複選） */}
+        <fieldset class="plans">
           <legend>想諮詢的服務（可複選）</legend>
-          {options.map((o) => <label class="check"><input type="checkbox" name="services" value={o} /> {o}</label>)}
+          <div class="plan-pills svc-pills">
+            {options.map((o) => <label class="pill"><input type="checkbox" name="services" value={o} /><span class="pill-box"><b>{o}</b></span></label>)}
+          </div>
         </fieldset>
-        <label>想先了解什麼（選填）<textarea name="note" rows="3" maxlength="1000"></textarea></label>
+        {/* 2026-12-01 Kelly：方案改成可愛一點的膠囊卡片（只寫名稱，2026-12-01 拿掉月費），選中加漸層外框；多一個「還沒決定」可以取消選擇 */}
+        <fieldset class="plans plan-group" data-plan-group>
+          <legend>營運系統方案（選填）</legend>
+          <div class="plan-pills">
+            {plans.map((p) => (
+              <label class="pill">
+                <input type="radio" name="plan" value={p.name} />
+                <span class="pill-box"><b>{p.name}</b></span>
+              </label>
+            ))}
+            <label class="pill">
+              <input type="radio" name="plan" value="" />
+              <span class="pill-box"><b>還沒決定</b></span>
+            </label>
+          </div>
+        </fieldset>
+        <label>欲諮詢事項（選填）<textarea name="note" rows="3" maxlength="1000"></textarea></label>
         <label class="hp" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off" /></label>
-        <label class="consent"><input type="checkbox" name="consent" required /> <span>我同意{brand.company}（GoodLife 好境）使用以上資料聯絡我、安排諮詢，不會用在其他用途（<a href="/privacy" target="_blank" rel="noopener">隱私權政策</a>）。</span></label>
         <button class="btn btn-primary" type="submit">送出</button>
+        {/* 2026-12-01 Kelly：拿掉同意勾選框，改成送出鈕下方一行告知；送出時程式自動帶 consent，後端 api/demo.js 不用改 */}
+        <p class="consent-note">送出即表示同意{brand.company}使用以上資料與您聯繫並安排諮詢（<a href="/privacy" target="_blank" rel="noopener">隱私權政策</a>）</p>
         <p class="msg" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 </Base>
 <style>
-  .demo { display: grid; gap: 32px; }
-  @media (min-width: 900px) { .demo { grid-template-columns: 1fr 1fr; align-items: start; } }
+  /* 2026-12-01 Kelly：表單置中（原本左文右表單兩欄），標題與說明置中在表單上方 */
+  .demo { display: grid; gap: 28px; max-width: 640px; margin: 0 auto; text-align: center; }
+  .demo .form { text-align: left; }
   .demo h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
-  .what { padding-left: 1.2em; display: grid; gap: 6px; }
   .form { display: grid; gap: 16px; padding: 28px; }
   .form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
   .form input:not([type="checkbox"]), .form textarea { font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
@@ -48,29 +68,77 @@ const options = ['品牌規劃', '場域裝修', '營運系統', '行銷', '一�
   .services { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .services legend { font-weight: 500; font-size: .95rem; margin-bottom: 8px; padding: 0; width: 100%; }
   .form .check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
-  .consent { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; color: var(--ink-2); font-size: .9rem !important; }
-  .consent input { margin-top: 5px; }
+  .consent-note { margin: -4px 0 0; text-align: center; font-size: .85rem; color: var(--ink-3); }
   .hp { position: absolute; left: -9999px; }
-  .form .btn { justify-content: center; }
+  .form .btn { justify-content: center; box-shadow: none; }  /* 2026-12-01 Kelly：送出按鈕不要發光（拿掉光暈與滑過的光線） */
+  .form .btn::after { display: none; }
   .msg { margin: 0; min-height: 1.5em; }
   .msg.ok { color: var(--brand-deep); font-weight: 600; }
   .msg.err { color: #B4442F; }
+  /* 方案膠囊卡片 */
+  .plans { border: 0; padding: 0; margin: 0; }
+  .plans legend { font-weight: 500; font-size: .95rem; margin-bottom: 8px; padding: 0; }
+  .plan-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 560px) { .plan-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .svc-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 2026-12-01 Kelly：選項按鈕高度、圓角跟上面的輸入框一致（52px） */
+  .svc-pills .pill-box b { font-size: .98rem; }
+  .pill { position: relative; display: block !important; cursor: pointer; }
+  .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill-box { position: relative; display: grid; justify-items: center; gap: 2px; box-sizing: border-box; height: 52px; align-content: center; padding: 0 6px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); text-align: center; transition: background .2s, border-color .2s, transform .15s, box-shadow .2s; }
+  .pill-box b { font-size: 1.05rem; color: var(--heading); }
+  .pill-box small { font-size: .78rem; color: var(--ink-3); font-weight: 400; white-space: nowrap; }
+  .pill:hover .pill-box { border-color: color-mix(in srgb, var(--brand) 50%, var(--line)); }
+  .pill input:focus-visible + .pill-box { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .pill input:checked + .pill-box { border: 2px solid var(--brand); padding: 0 5px; box-shadow: none; }  /* 2026-12-01 Kelly：選中只要藍色框（不要漸層框、不改底色、不要陰影） */
+  .pill input:checked + .pill-box b { color: var(--brand-deep); }
+  .pill-hot { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: .68rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: var(--surface); background: linear-gradient(120deg, var(--brand), var(--teal)); white-space: nowrap; }
+  /* 2026-12-01 Kelly：勾選「營運系統」後才跳出方案選項（沒有 JS 時一律顯示） */
+  :global(.js) .plan-group { display: none; }
+  :global(.js) .plan-group.open { display: block; animation: planIn .3s ease; }
+  @keyframes planIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 </style>
 <script>
   const form = document.getElementById('demo-form') as HTMLFormElement;
   const msg = form.querySelector('.msg') as HTMLElement;
+  // 勾選「營運系統」才顯示方案；取消勾選時一併清掉已選的方案
+  const sysBox = form.querySelector<HTMLInputElement>('input[name="services"][value="營運系統"]');
+  const planGroup = form.querySelector<HTMLElement>('[data-plan-group]');
+  const syncPlan = () => {
+    const on = !!sysBox?.checked;
+    planGroup?.classList.toggle('open', on);
+    if (!on) form.querySelectorAll<HTMLInputElement>('input[name="plan"]').forEach((r) => { r.checked = false; });
+  };
+  sysBox?.addEventListener('change', syncPlan);
+  // 從方案卡過來：勾好營運系統與方案，捲到表單
+  const want = new URLSearchParams(location.search).get('plan');
+  if (want) {
+    const r = form.querySelector<HTMLInputElement>(`input[name="plan"][value="${CSS.escape(want)}"]`);
+    if (r) {
+      r.checked = true;
+      const sys = form.querySelector<HTMLInputElement>('input[name="services"][value="營運系統"]');
+      if (sys) sys.checked = true;
+      if (innerWidth < 900) form.scrollIntoView({ block: 'start' });
+    }
+  }
+  syncPlan();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(form);
     const need = ['name', 'clinic', 'contact'].filter((k) => !String(fd.get(k) || '').trim());
-    if (need.length || !fd.get('consent')) {
+    if (need.length) {
       msg.className = 'msg err';
-      msg.textContent = '請填姓名、診所名稱、聯絡方式，並勾選同意。';
+      msg.textContent = '請填姓名、診所名稱與聯絡方式。';
       return;
     }
     // 複選欄位 Object.fromEntries 只會留最後一個，另外合併
     const data: Record<string, unknown> = Object.fromEntries(fd);
-    data.services = fd.getAll('services').join('、');
+    data.consent = 'on';  // 送出即同意（畫面上有告知），後端仍會檢查這個欄位
+    const plan = String(fd.get('plan') || '');
+    const svc = fd.getAll('services').map(String);
+    if (plan && !svc.includes('營運系統')) svc.push('營運系統');
+    data.services = svc.map((v) => (v === '營運系統' && plan ? `營運系統（${plan}方案）` : v)).join('、');
+    delete data.plan;
     const btn = form.querySelector('button') as HTMLButtonElement;
     btn.disabled = true;
     msg.className = 'msg';
@@ -83,8 +151,9 @@ const options = ['品牌規劃', '場域裝修', '營運系統', '行銷', '一�
       });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
+      syncPlan();
       msg.className = 'msg ok';
-      msg.textContent = '收到了，我們會在一個工作天內聯絡你。';
+      msg.textContent = '收到了，我們將於一個工作天內與您聯繫。';
     } catch {
       msg.className = 'msg err';
       msg.textContent = '送出失敗，請稍後再試一次。';

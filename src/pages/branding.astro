@@ -3,25 +3,27 @@
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import ImgSlot from '../components/ImgSlot.astro';
+import Photo from '../components/Photo.astro';
+import heroBranding from '../assets/photos/hero-branding.jpg';
 import ServiceItems from '../components/ServiceItems.astro';
 import { brand, services } from '../data/site';
 import { breadcrumb } from '../data/schema';
 
 const s = services.find((x) => x.href === '/branding')!;
 const title = s.title;
-const description = '品牌規劃是好境一條龍的第一步：釐清醫美診所的定位、命名與視覺識別，後面的場域裝修與行銷都照同一套走。';
+const description = '品牌規劃是好境一條龍的第一步：釐清醫美診所的定位、命名與視覺識別，後續場域裝修與行銷整合皆依循同一標準。';
 ---
 <Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/branding' }])]}>
   <header class="page-head">
     <div class="wrap">
       <h1>{s.headline}</h1>
-      <p class="updated">更新：{brand.updated}</p>
-      <p class="answer">品牌規劃是好境一條龍的第一步。診所的名字、樣子和說話的方式先定下來，後面的空間、系統、行銷才有共同的方向，開幕那天，客人看到的會是同一間診所。</p>
+      {/* 更新日期 2026-12-01 Kelly 要求全站刪除 */}
+      <p class="answer">品牌規劃是好境一條龍服務的第一步。先確立院所的名稱、視覺形象與溝通語調，後續空間、系統與行銷才有共同方向；開業當日，顧客所見即為一致的院所形象。</p>
     </div>
   </header>
 
   <section class="section tight">
-    <div class="wrap"><ImgSlot label="品牌規劃代表圖" ratio="21 / 9" /></div>
+    <div class="wrap"><Photo src={heroBranding} alt="品牌色票、Logo 草稿與名片的示意圖" ratio="21 / 9" sizes="(min-width: 1280px) 1248px, 100vw" eager /></div>
   </section>
 
   <ServiceItems href="/branding" />
@@ -30,8 +32,8 @@ const description = '品牌規劃是好境一條龍的第一步：釐清醫美�
     <div class="wrap">
       <h2>下一步</h2>
       <div class="grid c2">
-        <a class="card fcard" href="/interior"><h3>場域裝修</h3><p>空間的材質、色彩與招牌，照品牌規劃的視覺來做。</p></a>
-        <a class="card fcard" href="/marketing"><h3>行銷</h3><p>社群與宣傳內容沿用同一套品牌語言。</p></a>
+        <a class="card fcard" href="/interior"><h3>場域裝修</h3><p>空間材質、色彩與招牌，依品牌規劃的視覺識別執行。</p></a>
+        <a class="card fcard" href="/marketing"><h3>行銷整合</h3><p>社群與宣傳內容延續一致的品牌語言。</p></a>
       </div>
     </div>
   </section>
@@ -39,7 +41,7 @@ const description = '品牌規劃是好境一條龍的第一步：釐清醫美�
   <section class="section">
     <div class="wrap">
       <h2>品牌規劃案例</h2>
-      <p class="lead">作品需客戶同意後公開。</p>
+      <p class="lead">案例經客戶同意後公開</p>
       <div class="grid c3">
         <ImgSlot label="品牌規劃案例一" ratio="4 / 3" />
         <ImgSlot label="品牌規劃案例二" ratio="4 / 3" />

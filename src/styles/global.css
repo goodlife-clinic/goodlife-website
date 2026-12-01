@@ -5,7 +5,9 @@
   --bg: #F4F8FC; --bg-2: #EAF2FA; --surface: #FFFFFF;
   --ink: #142238; --ink-2: #3D4B5F; --ink-3: #6F7B8C; --heading: #0B2B57;
   --line: #DDE8F2;
-  --brand: #0F6FD6; --brand-deep: #0B57B0; --brand-soft: #E9F4FF; --brand-glow: rgba(22, 139, 255, .22);
+  --brand: #0F6FD6; --brand-deep: #0B57B0; --brand-bright: #168BFF;
+  /* 訊息管道平台色（只用在 ChannelLogo，2026-12-01） */
+  --c-line: #06C755; --c-fb: #1877F2; --c-ig-1: #FEDA75; --c-ig-2: #D62976; --c-ig-3: #4F5BD5; --brand-soft: #E9F4FF; --brand-glow: rgba(22, 139, 255, .22);
   --teal: #19C7BE; --teal-ink: #0B8C86; --teal-soft: #E4F9F7; --green: #76D54E;
   --shadow: 0 1px 2px rgba(11, 43, 87, .05), 0 12px 32px -12px rgba(11, 43, 87, .18);
   --grad: linear-gradient(90deg, #168BFF, #19C7BE 60%, #76D54E);
@@ -45,10 +47,21 @@ p { margin: 0 0 1em; }
 
 /* 按鈕 */
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; font-family: inherit; }
-.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 24px -8px var(--brand-glow); }
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -8px var(--brand-glow); }
+/* 2026-12-01 Kelly：主要按鈕加漸層（深藍→亮藍） */
+.btn-primary { background: linear-gradient(120deg, var(--brand-deep), var(--brand) 45%, var(--brand-bright)); color: #fff; box-shadow: 0 6px 18px -8px var(--brand-glow); }
+/* 2026-12-01 Kelly：滑過時不往上移，改成一道光掃過 */
+.btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after { content: ''; position: absolute; inset: -2px auto -2px -60%; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--surface) 55%, transparent), transparent);
+  transform: skewX(-20deg); opacity: 0; }
+.btn-primary:hover { transform: none; box-shadow: 0 8px 24px -8px var(--brand-glow); }
+.btn-primary:hover::after { animation: btn-shine .8s ease-out; }
+@keyframes btn-shine { 0% { left: -60%; opacity: 0; } 15% { opacity: 1; } 100% { left: 120%; opacity: 0; } }
+/* 滑過才觸發的小光線，不受「減少動態效果」設定影響 */
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--brand); color: var(--brand-deep); }
+/* 2026-12-01 Kelly：跳轉連結統一用這種外框按鈕，不用底線、不加箭頭；卡片裡用小一號 */
+.btn-sm { padding: 8px 16px; font-size: .92rem; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* 卡片與格線 */
@@ -56,6 +69,9 @@ p { margin: 0 0 1em; }
 @media (min-width: 720px) { .grid.c2 { grid-template-columns: repeat(2, 1fr); } .grid.c3 { grid-template-columns: repeat(3, 1fr); } .grid.c4 { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 720px) and (max-width: 979px) { .grid.c4 { grid-template-columns: repeat(2, 1fr); } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+/* 2026-12-01 Kelly：全站框框加小小的互動。原本有框線變色＋光線掃過，嫌太浮誇，改成滑鼠移上去只出現微微陰影 */
+.card { transition: box-shadow .25s; }
+.card:hover { box-shadow: 0 8px 22px -14px rgba(11, 43, 87, .22); }
 .card h3 { margin-bottom: .35em; }
 .card p { color: var(--ink-2); margin: 0; font-size: .97rem; }
 .tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-deep); }
@@ -69,8 +85,12 @@ p { margin: 0 0 1em; }
 .logo small { font-size: .82rem; color: var(--ink-3); font-weight: 500; }
 .nav-links { display: none; gap: 4px; }
 .nav-links a { padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--ink-2); font-size: .95rem; }
-.nav-links a:hover, .nav-links a[aria-current="page"] { background: var(--brand-soft); color: var(--brand-deep); }
-.nav .btn { padding: 9px 18px; font-size: .92rem; }
+/* 2026-12-01 Kelly：滑過與所在頁只變字色，不留底色 */
+.nav-links a { transition: color .2s; }
+.nav-links a:hover { color: var(--brand-deep); }
+.nav-links a[aria-current="page"] { color: var(--brand); font-weight: 600; }
+/* 頁首「預約諮詢」按鈕跟左邊選單項目同字級、同內距、同高（2026-12-01 Kelly） */
+.nav .btn { padding: 6px 16px; font-size: .95rem; font-weight: 500; line-height: 1.75; border: 0; letter-spacing: .04em; }  /* 2026-12-01 Kelly：太胖，改細一點 */
 .nav-menu { display: inline-flex; }
 /* 導覽六項，900px 會擠到按鈕，1080px 以上才攤開 */
 /* 選單六項都是四個字、間距相同，並且置中在整條導覽列（不受左邊 Logo、右邊按鈕寬度影響） */
@@ -91,10 +111,22 @@ p { margin: 0 0 1em; }
 /* 頁面標題區 */
 .page-head { padding: 64px 0 16px; }
 .page-head h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+/* 2026-12-01 Kelly：各分頁頁首統一成首頁主視覺的樣式——置中、上方品牌漸層短線＋「GoodLife 好境」、
+   大標題由深藍漸變到品牌藍、湖水藍，背景淡淡的光暈 */
+.page-head { position: relative; isolation: isolate; overflow: hidden; padding: 96px 0 28px; text-align: center; }
+.page-head::before { content: ''; position: absolute; z-index: -1; inset: -30% -10% auto; height: 130%; pointer-events: none; filter: blur(20px);
+  background: radial-gradient(40% 50% at 30% 30%, var(--brand-glow), transparent 70%), radial-gradient(35% 45% at 75% 20%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%); }
+.page-head .wrap::before { content: 'GoodLife 好境'; display: block; padding-top: 17px; margin-bottom: 18px;
+  background: var(--grad) top center / 44px 5px no-repeat; background-clip: border-box;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 700; letter-spacing: .08em; color: var(--brand); }
+.page-head h1 { max-width: 18em; margin: 0 auto 14px; font-size: clamp(1.9rem, 5.2vw, 3.6rem);
+  background: linear-gradient(90deg, var(--heading) 30%, var(--brand) 70%, var(--teal-ink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.page-head .updated { margin: 0 0 4px; }
+.page-head .answer { margin-left: auto; margin-right: auto; }
 .updated { font-size: .85rem; color: var(--ink-3); font-family: var(--mono); }
 
 /* 一段話答案區塊（AI 最容易擷取的 40–60 字定義） */
-.answer { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--radius-sm); padding: 20px 24px; font-size: 1.05rem; color: var(--ink); }
+.answer { max-width: 46em; margin: 18px 0 0; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.85; color: var(--ink-2); }  /* 2026-12-01 Kelly：拿掉白框與藍色邊線，改成乾淨的引言 */
 
 /* 表格 */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }

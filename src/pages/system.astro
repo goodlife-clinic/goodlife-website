@@ -5,47 +5,86 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import ShotTabs from '../components/ShotTabs.astro';
-import { brand, moneyFlow, features, roles, faqs, custom, pricing } from '../data/site';
+import ImgSlot from '../components/ImgSlot.astro';
+import Todo from '../components/Todo.astro';
+import RoleIcon from '../components/RoleIcon.astro';
+import ChannelLogo from '../components/ChannelLogo.astro';
+import { brand, moneyFlow, features, roles, faqs, custom, pricing, moreFeatures, messageCenter, topFaqQuestions } from '../data/site';
 import { faqSchema, softwareSchema, breadcrumb } from '../data/schema';
 
 const title = '營運系統';
 const description = brand.systemDescription;
 const fmt = (n: number) => 'NT$ ' + n.toLocaleString('zh-TW');
 const security = [
-  { t: '每家診所獨立資料庫', d: '每家診所使用自己的資料庫與網址，資料不和其他診所放在一起。' },
-  { t: '連線與儲存都加密', d: '瀏覽器到系統全程 HTTPS 加密，資料庫的儲存也經過加密。' },
-  { t: '角色權限逐項設定', d: '每個功能哪些角色能用，可以在權限表逐項打開或關掉。' },
-  { t: '資料庫層級的存取控制', d: '資料庫本身會檢查登入者的角色，不該看到的資料直接讀不到。' },
-  { t: '重要操作留稽核紀錄', d: '退費、改價、改金額、作廢等操作，都記下是誰、什麼時間、改了什麼，紀錄只能新增、不能修改。' },
-  { t: '病歷只開給醫事人員', d: '病歷類的功能只能開給醫師、護理師；其他角色的病歷格子是鎖住的。' },
+  { t: '各院所獨立資料庫', d: '各院所使用專屬的資料庫與網址，資料不與其他院所共用。' },
+  { t: '連線與儲存全程加密', d: '瀏覽器至系統全程採 HTTPS 加密，資料庫儲存亦經加密處理。' },
+  { t: '角色權限逐項設定', d: '各功能可使用的職務，可於權限表逐項開啟或關閉。' },
+  { t: '資料庫層級的存取控制', d: '資料庫本身即驗證登入者職務，未經授權的資料無法讀取。' },
+  { t: '重要操作留存稽核紀錄', d: '退費、改價、改金額、作廢等操作，均記錄操作人員、時間與修改內容，紀錄僅能新增、不可修改。' },
+  { t: '病歷僅開放醫事人員', d: '病歷相關功能僅能開放予醫師與護理師，其他職務的病歷權限為鎖定狀態。' },
 ];
 // 琢藝的數字：業主 2026-11-06 同意公開，不要自己加新數字（統計期間與計算方式見原客戶故事頁的註解）
-const stats = [
-  { n: '1 個月', d: '完成導入' },
-  { n: '6 個月', d: '穩定使用' },
-  { n: '50 位', d: '醫護人員每天在用' },  // 2026-11-30 Kelly：琢藝現在有 50 位以上員工
+// 導入 1 個月／使用 6 個月／50 位員工三張數字卡已在首頁數字牆，2026-12-01 Kelly 要求從本頁拿掉
+// src＝每個數字的計算依據，2026-12-01 Kelly 要求卡片上不顯示，留在這裡備查；頁面下方的說明文字仍保留
+// 琢藝美學診所簡介（2026-12-01 Kelly 要求在客戶故事上方介紹琢藝）。只用已核准公開的事實：
+// 自費醫美診所、50 位以上員工（Kelly 2026-11-30）、診所與公司兩個統編、導入 1 個月／使用 6 個月；
+// 「導入前後的主要差異」沿用 2026-11-06 業主核准的原客戶故事頁內容。地點、特色、療程項目待業主提供，不要自己寫
+const zhuoyiFacts = [
+  { k: '類型', v: '自費醫美診所' },
+  { k: '團隊', v: '50 位以上員工' },
+  // 帳務（診所與公司兩個統編）2026-12-01 Kelly 要求刪除
+  // 導入（2026 年 5 月，1 個月上線）2026-12-01 Kelly 要求刪除
 ];
+const zhuoyiChange = [
+  { t: '所有資料數位化', d: '顧客、套票與儲值金、業績、薪資、庫存皆於同一系統管理，無須再翻閱紙本或比對多份 Excel。' },
+  { t: '依現場作業方式調整', d: '系統配合櫃台、諮詢師與會計的實際作業方式；現場提出的需求，逐項調整為最符合琢藝的流程。' },
+];
+// 使用者回饋：q 留空時顯示「待提供」框；拿到琢藝同仁本人同意公開的原話再填（只寫職稱，不寫姓名）
+// 背景圖：2026-12-01 Kelly 提供的 5 張情境圖（AI 生成，不是琢藝實景），所以每張標「示意圖」，不能當真實照片
+// 心得文字：2026-12-01 Kelly 提供。上線前須確認是琢藝同仁本人的話、本人同意公開（只寫職稱，不寫姓名）
+const feedback: { role: string; topic: string; q: string; img: ImageMetadata; alt: string }[] = [
+  { role: '護理師', topic: '療程耗材', q: '以前忙完一輪才想到耗材還沒登記。現在常用的耗材可以照療程設定扣庫存，平常要看剩多少、哪一批快到期，也比較好找。', img: voice1, alt: '護理師在診所走廊用平板查看預約排程的示意圖' },
+  { role: '諮詢師', topic: '套票與儲值', q: '客人最常問我『我上次買的還剩幾堂？』現在打開他的資料就能看到剩餘堂數跟儲值餘額，當場就能跟他說清楚，談下一次安排也比較順。', img: voice2, alt: '諮詢師在諮詢區用筆電查看排程的示意圖' },
+  { role: '櫃台', topic: '訊息與預約', q: '忙的時候，LINE、IG、FB 一起跳訊息，回完一邊很容易忘了另一邊。現在先看訊息中心還有哪些沒回。客人要改時間，我也能一起看人員、診間跟儀器哪個時段有空。', img: voice3, alt: '櫃台人員在接待櫃台用平板操作預約的示意圖' },
+  { role: '會計', topic: '結帳與月結', q: '客人結帳有時會先扣一點儲值，剩下再刷卡。現在同一筆就能看到各付多少，月底對帳時，遇到金額有調整，也查得到是誰在什麼時候改的。', img: voice4, alt: '員工在櫃台電腦前查看系統畫面的示意圖' },
+  { role: '店長', topic: '排班與營運報表', q: '我早上到店前，會先用手機看一下今天誰上班、預約排得滿不滿。月底要跟院長討論營運，也可以先從報表看營收跟毛利，再針對有變動的地方一起看。', img: voice5, alt: '員工用手機查看當日預約的示意圖' },
+];
+const showMoneyFlow = false;
 const impact = [
-  { n: '4,152 張', t: '少印的紙', src: '依系統紀錄計算' },
-  { n: '約 50 公斤', t: '少排放的二氧化碳', src: '依 PaperCut 係數估算' },
-  { n: '約 37 小時', t: '每個月省下的工時', src: '依琢藝現場流程估算' },
+  { n: '4,152 張', t: '減少列印紙張', src: '依系統紀錄計算' },
+  { n: '約 50 公斤', t: '減少碳排放', src: '依 PaperCut 係數估算' },
+  // 2026-12-01 Kelly：改成 6 個月累積，與紙張、碳排同一期間（每月約 37 小時 × 6 個月 = 約 222 小時）
+  { n: '約 222 小時', t: '累積節省工時', src: '依琢藝現場流程估算，每月約 37 小時 × 6 個月' },
 ];
-const localFaqs = [
-  { q: '誰看得到病歷？', a: '病歷類的功能只能開給醫師、護理師。其他角色在權限表上無法打開病歷功能。' },
-];
-const allFaqs = [...faqs, ...localFaqs];
+// 本頁只放五題，其餘在 /faq（「誰看得到病歷」2026-12-01 已搬進 site.ts 的 faqs）
+const topFaqs = topFaqQuestions.map((q) => faqs.find((f) => f.q === q)!).filter(Boolean);
+import Photo from '../components/Photo.astro';
+import zhuoyiLobby from '../assets/photos/zhuoyi-lobby.jpg';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import voice1 from '../assets/photos/voice-1.webp';
+import voice2 from '../assets/photos/voice-2.webp';
+import voice3 from '../assets/photos/voice-3.webp';
+import voice4 from '../assets/photos/voice-4.webp';
+import voice5 from '../assets/photos/voice-5.webp';
 ---
-<Base title={title} description={description} jsonld={[softwareSchema(), faqSchema(allFaqs), breadcrumb([{ name: title, path: '/system' }])]}>
+<Base title={title} description={description} jsonld={[softwareSchema(), faqSchema(topFaqs), breadcrumb([{ name: title, path: '/system' }])]}>
   <header class="page-head">
     <div class="wrap">
-      <h1>營運系統</h1>
-      <p class="updated">更新：{brand.updated}</p>
-      <p class="answer">從預約到月結，一套系統跑完整間醫美診所：預約、報到、結帳、電子發票、套票儲值金、傳票、抽成薪資、庫存與老闆報表，彼此自動連動。每家診所使用獨立的資料庫，員工用手機就能上手。</p>
+      <h1>營運管理系統</h1>
+      {/* 更新日期 2026-12-01 Kelly 要求刪除 */}
+      {/* 2026-12-01 Kelly：原本的長段說明刪掉，改放幾個系統特色（說法都取自本頁已寫的內容） */}
+      <ul class="highlights">
+        {['金流同步', '高度客製化', '員工帳號不限人數', '獨立資料庫'].map((t) => (
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>
+        ))}
+      </ul>
       <nav class="toc" aria-label="本頁段落">
-        <a href="#features">功能</a><a href="#roles">角色</a><a href="#onboarding">導入</a><a href="#pricing">價格</a><a href="#security">資安</a><a href="#story">客戶故事</a><a href="#faq">常見問答</a>
+        <a href="#roles">多種角色</a><a href="#features">八大模組</a><a href="#more">進階功能</a><a href="#onboarding">客製導入</a><a href="#pricing">價格方案</a><a href="#security">資安個資</a><a href="#story">案例分享</a><a href="#faq">常見問答</a>
       </nav>
     </div>
   </header>
+
 
   <section class="section tight" id="screens">
     <div class="wrap">
@@ -59,67 +98,136 @@ const allFaqs = [...faqs, ...localFaqs];
         { label: '權限', file: 'perm', caption: '權限設定：每個角色能用哪些功能，逐項設定' },
         { label: '稽核', file: 'audit', caption: '稽核軌跡：誰在什麼時間改了什麼' },
       ]} />
-      <p class="muted center caption">畫面為示範診所，資料皆為虛構。</p>
+      <p class="muted center caption">資料為模擬數據。</p>
     </div>
   </section>
 
+  {/* 2026-12-01 Kelly：多種角色放在系統畫面（筆電）下面 */}
+  <section class="section" id="roles">
+    <div class="wrap">
+      <h2>可設定多種角色</h2>
+      {/* 2026-12-01 Kelly：改成中間一個立體半身人像，8 個角色圍成一圈，只寫角色名稱（說明文字仍在 site.ts 給 llms 用） */}
+      <div class="role-ring">
+        <div class="ring-orbit" aria-hidden="true"></div>
+        <div class="ring-center" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <radialGradient id="rbHead" cx="36%" cy="30%" r="72%"><stop offset="0" style="stop-color:var(--surface)" /><stop offset=".28" style="stop-color:var(--brand-bright)" /><stop offset="1" style="stop-color:var(--brand-deep)" /></radialGradient>
+              <linearGradient id="rbBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--teal)" /><stop offset=".55" style="stop-color:var(--brand)" /><stop offset="1" style="stop-color:var(--brand-deep)" /></linearGradient>
+              <radialGradient id="rbShine" cx="50%" cy="0%" r="80%"><stop offset="0" style="stop-color:var(--surface);stop-opacity:.55" /><stop offset="1" style="stop-color:var(--surface);stop-opacity:0" /></radialGradient>
+            </defs>
+            <ellipse cx="60" cy="106" rx="36" ry="5" style="fill:var(--heading);opacity:.14" />
+            <path d="M22 104c0-21 17-35 38-35s38 14 38 35Z" fill="url(#rbBody)" />
+            <path d="M22 104c0-21 17-35 38-35s38 14 38 35Z" fill="url(#rbShine)" />
+            <circle cx="60" cy="40" r="21" fill="url(#rbHead)" />
+            <ellipse cx="52" cy="31" rx="7" ry="4.5" style="fill:var(--surface);opacity:.45" transform="rotate(-25 52 31)" />
+          </svg>
+        </div>
+        <ul aria-label="可設定的角色">
+          {roles.map((r, i) => <li class={r.title === '客製化角色權限' ? 'is-key' : undefined} style={`--a:${i * 45 - 90}deg`}><RoleIcon role={r.title} /><span>{r.title}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* 2026-12-01 Kelly：「會計區塊」（結帳一次六項同步）先隱藏，內容保留；要恢復把 showMoneyFlow 改成 true */}
+  {showMoneyFlow && (
   <section class="section alt">
     <div class="wrap">
-      <h2>錢怎麼流</h2>
-      <p class="lead">結帳一次，六件事同時更新。</p>
+      <h2>會計區塊</h2>  {/* 2026-12-01 Kelly：原「錢怎麼流」 */}
+      <p class="lead">單次結帳，六項帳務同步更新</p>
       <ol class="grid c3 flow">
         {moneyFlow.map((m, i) => <li class="card reveal"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{m.title}</h3><p>{m.body}</p></li>)}
       </ol>
     </div>
   </section>
+  )}
 
   <section class="section" id="features">
     <div class="wrap">
       <h2>八大模組</h2>
-      <div class="grid c4">
-        {features.map((f) => <div class="card reveal"><h3>{f.title}</h3><p>{f.body}</p></div>)}
+      <div class="grid c4 feat-grid">
+        {features.map((f, i) => <div class="card reveal fcard-num"><span class="bg-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{f.title}</h3><p>{f.body}</p></div>)}
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="roles">
+  <!-- 更多功能（2026-12-01 Kelly）：內容在 site.ts 的 moreFeatures -->
+  <section class="section alt" id="more">
     <div class="wrap">
-      <h2>八種角色</h2>
-      <div class="grid c4">
-        {roles.map((r) => <div class="card reveal"><h3>{r.title}</h3><p>{r.body}</p></div>)}
+      <h2>進階功能</h2>
+      <p class="lead">除八大模組外，以下功能亦整合於同一系統</p>
+      <div class="mc reveal">
+        <div class="mc-text">
+          <h3>{messageCenter.title}</h3>
+          <p class="mc-lead">{messageCenter.lead}</p>
+          <ul class="mc-points">
+            {/* 2026-12-01 Kelly：手機版折疊（點標題展開說明）；電腦版一律展開。開關跟價格方案共用 .m-fold */}
+            {messageCenter.points.map((p) => <li><details class="m-fold" open><summary><b>{p.t}</b></summary><span>{p.d}</span></details></li>)}
+          </ul>
+        </div>
+        <div class="mc-visual" aria-hidden="true">
+          {/* LINE／Facebook／Instagram 標籤與箭頭 2026-12-01 Kelly 要求刪除（收件匣裡已有平台 logo） */}
+          <div class="mc-inbox">
+            <div class="mc-inbox-head">訊息中心</div>
+            <div class="mc-row"><ChannelLogo name="line" /><div><b>王小姐</b><small>請問週六下午還有空檔嗎？</small></div></div>
+            <div class="mc-row"><ChannelLogo name="fb" /><div><b>陳先生</b><small>想了解療程的價格</small></div></div>
+            <div class="mc-row"><ChannelLogo name="ig" /><div><b>林小姐</b><small>已幫您預約 12/6 14:00</small></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid more">
+        {/* 2026-12-01 Kelly：其他功能只留標題（細項仍在 site.ts，給 llms 用） */}
+        {moreFeatures.map((m) => <div class="card reveal"><h3>{m.t}</h3></div>)}
       </div>
     </div>
   </section>
+
 
   <section class="section" id="onboarding">
     <div class="wrap">
       <h2>{custom.title}</h2>
       <p class="lead">{custom.lead}</p>
-      <ol class="grid c3 flow">
-        {custom.steps.map((s, i) => <li class="card"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      {/* 2026-12-01 Kelly：客製化導入改成流程圖（圓形節點＋箭頭） */}
+      <ol class="onb-flow" data-onb>
+        {custom.steps.map((s, i) => (
+          <li>
+            <span class="onb-node">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
       </ol>
-      <p class="muted" style="margin-top:16px">{custom.scope}</p>
+      {/* custom.scope（導入費說明）2026-12-01 Kelly 要求從本段刪除；計費說明頁、常見問答仍有 */}
     </div>
   </section>
 
   <section class="section alt" id="pricing">
     <div class="wrap">
       <h2>價格方案</h2>
-      <p class="lead">按診所計價，不按人頭。{pricing.unit}。{pricing.pilot}</p>
+      {/* 標題下的說明（按診所計價、創始診所試點）2026-12-01 Kelly 要求刪除；試點說法仍在常見問答與 pricing.md */}
       <div class="grid c3 plans">
+        {/* 2026-12-01 Kelly：整張方案卡可點，跳到預約諮詢並自動勾好「營運系統」與這個方案 */}
         {pricing.plans.map((p) => (
-          <article class={'card plan' + (p.popular ? ' popular' : '')}>
+          <article class={'card plan' + (p.popular ? ' popular' : '')} data-plan-href={`/contact?plan=${encodeURIComponent(p.name)}`} tabindex="0" role="link" aria-label={`選擇${p.name}方案，前往預約諮詢`}>
             {p.popular && <span class="tag">推薦</span>}
             <h3 class="plan-name">{p.name}</h3>
             <p class="muted">{p.for}</p>
             <p class="price">{pricing.published && p.price ? <>{fmt(p.price)}<small>／月{p.from ? '起' : ''}</small></> : <span class="muted">金額即將公布</span>}</p>
-            {pricing.published && p.setup && <p class="setup">導入費 {fmt(p.setup)}{p.from ? ' 起' : ''}（一次，含依流程調整）</p>}
-            <ul>{p.items.map((it) => <li>{it}</li>)}</ul>
+            {pricing.published && p.setup && <p class="setup">一次性導入費 {fmt(p.setup)}{p.from ? ' 起' : ''}</p>}
+            {/* 「X 的全部功能」加框、後面接 PLUS（2026-12-01 Kelly），其餘照一般清單 */}
+            {/* 2026-12-01 Kelly：手機版功能條列改折疊（預設收起，點「方案內容」展開）；電腦版一律展開、不顯示折疊標題 */}
+            <details class="plan-feat" open>
+              <summary>方案內容</summary>
+              <ul>{p.items.map((it) => it.endsWith('的全部功能')
+                ? <li class="inherit"><span class="inherit-box">{it}</span><span class="plus">PLUS</span></li>
+                : <li>{it}</li>)}</ul>
+            </details>
           </article>
         ))}
       </div>
-      <ul class="notes">{pricing.notes.map((n) => <li>{n}</li>)}</ul>
-      <p class="muted">有多家分店（每家分店各用一套獨立系統）請預約諮詢另外報價。</p>
+      {/* 方案下方的說明 2026-12-01 Kelly 要求搬到 /billing 計費說明頁 */}
+      <p class="billing-link"><a class="btn btn-ghost btn-sm" href="/billing">計費說明</a></p>
     </div>
   </section>
 
@@ -127,58 +235,436 @@ const allFaqs = [...faqs, ...localFaqs];
     <div class="wrap">
       <h2>資安與個資</h2>
       <div class="grid c3">
-        {security.map((s) => <div class="card reveal"><h3>{s.t}</h3><p>{s.d}</p></div>)}
+        {/* 2026-12-01 Kelly：第一張「各院所獨立資料庫」加強調（漸層框、淡藍底；盾牌圖示 2026-12-01 Kelly 要求拿掉）；其他五張在手機折疊（.m-fold，點標題展開） */}
+        {security.map((s, i) => <div class={`card reveal${i === 0 ? ' sec-key' : ''}`}>
+          {i === 0 ? <><h3>{s.t}</h3><p>{s.d}</p></> : <details class="m-fold sec-fold" open><summary><h3>{s.t}</h3></summary><p>{s.d}</p></details>}</div>)}
       </div>
     </div>
   </section>
 
   <section class="section alt" id="story">
     <div class="wrap">
-      <h2>客戶故事</h2>
-      <p class="lead">這套系統不是先寫好再找診所試用，而是在琢藝美學診所每天的營運裡，由櫃台、諮詢師、醫師、護理師、美容師、會計、店長與老闆一起用出來的。</p>
-      <div class="stats">
-        {stats.map((s) => <div class="stat"><b>{s.n}</b><span>{s.d}</span></div>)}
+      <h2>案例分享</h2>
+      <div class="zy">
+        <div>
+          <h3 class="zy-name">琢藝美學診所</h3>
+          {/* 類型、團隊兩格 2026-12-01 Kelly 要求刪除（zhuoyiFacts 資料保留） */}
+          <p class="lead">琢藝美學診所位於桃園市桃園區，是一間五層樓的自費醫美診所。本系統即於其日常營運中，與全院同仁共同打磨而成。</p>  {/* 地點與樓層：2026-12-01 Kelly 提供 */}
+          {/* 琢藝介紹待提供框：2026-12-01 Kelly 說先不用（地點、特色、服務項目之後要寫再補） */}
+        </div>
+        {/* 琢藝環境照：2026-12-01 Kelly 提供的真實照片（候診區） */}
+        <div class="zy-photo"><Photo src={zhuoyiLobby} alt="琢藝美學診所候診區：弧形落地窗旁的長沙發、單人沙發與圓形茶几" ratio="16 / 9" sizes="(min-width: 1280px) 680px, 100vw" /></div>
       </div>
-      <h3 style="margin-top:32px">6 個月下來的改變（2026-05-06 到 11-06）</h3>
-      <div class="grid c3">
-        {impact.map((m) => <div class="card"><b class="big">{m.n}</b><p>{m.t}</p><span class="src">{m.src}</span></div>)}
+      {/* 「導入前後的主要差異」2026-12-01 Kelly 要求刪除，六個月成效移到這裡 */}
+      <h3 style="margin-top:40px">導入 6 個月的成效</h3>  {/* 統計期間 2026-05-06 至 11-06，2026-12-01 Kelly 要求標題不寫日期 */}
+      <div class="grid c3 impact">
+        {impact.map((m) => <div class="card"><b class="big">{m.n}</b><p>{m.t}</p></div>)}
       </div>
-      <p class="note">紙張為原本要印的單據，收據與發票不算；碳排以每張 12 公克估算（<a href="https://www.papercut.com/kb/Main/AdjustingEnvironmentalImpactCalculationValues/" target="_blank" rel="noopener">PaperCut 環境影響計算預設值</a>）；工時為現場流程的估算，各診所會因人數、客量不同。</p>
+      {/* 計算說明（紙張不含收據發票；碳排每張 12 公克，PaperCut 預設值；工時依現場流程估算）2026-12-01 Kelly 要求從頁面刪除 */}
+      {/* 使用者回饋（2026-12-01 Kelly 要求）。文案鐵則：不可捏造推薦語，內容要琢藝同仁本人提供、同意公開後才填 q */}
+      <div class="voices-head">
+        <h3>使用者心得</h3>
+      </div>
+      {/* 2026-12-01 Kelly：參考 Glide 官網的動畫形式（不照抄）：卡片一排，被選中那張放大並顯示心得，其他縮小只顯示署名；自動一直循環播放（滑鼠移上去暫停），也可點卡片或手機左右滑。2026-12-01 拿掉左右箭頭。
+          沒有 JS 時退回成可左右滑動的一排。背景用 Kelly 提供的情境示意圖（標「示意圖」） */}
+      <div class="voices-viewport">
+        <div class="voices" data-voices aria-roledescription="輪播" aria-label="使用者心得">
+          {/* 五張複製成三組（前後兩組只給視覺用、螢幕閱讀器略過），自動往下一張播放，播到第三組就無縫跳回中間那組，看起來一直循環 */}
+          {[0, 1, 2].flatMap((set) => feedback.map((f, i) => (
+            <figure class={`voice${f.q ? '' : ' pending'}`} data-active={set === 1 && i === 0 ? 'true' : 'false'} aria-hidden={set === 1 ? undefined : 'true'} aria-roledescription="投影片" aria-label={`${i + 1} / ${feedback.length}：${f.role}`}>
+              <Image class="voice-bg" src={f.img} alt={f.alt} widths={[480, 840, 1040]} sizes="(min-width: 600px) 480px, 80vw" quality={80} loading="lazy" />
+              {/* 「示意圖」標籤 2026-12-01 Kelly 決定拿掉（背景為 AI 情境圖，非琢藝實景） */}
+              <blockquote>{f.q || '待琢藝同仁提供真實使用心得'}</blockquote>
+              <figcaption><b>琢藝美學診所　{f.role}</b></figcaption>
+            </figure>
+          )))}
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap">
       <h2>常見問答</h2>
-      <Faq items={allFaqs} />
+      <Faq items={topFaqs} />
+      <p class="faq-more"><a class="btn btn-ghost btn-sm" href="/faq">全部常見問答</a></p>
     </div>
   </section>
 
-  <Cta title="看系統展示" body="預約諮詢時註明想看營運系統，我們會用示範診所走一次：預約、報到、結帳、開發票、月底報表。" />
+  <Cta title="預約系統展示" body="預約時註明營運系統，即安排示範診所完整演示" />
 </Base>
+<script>
+  // 方案卡：點卡片（折疊標題除外）或按 Enter 就前往預約諮詢，帶入方案
+  document.querySelectorAll<HTMLElement>('[data-plan-href]').forEach((card) => {
+    const go = () => { location.href = card.dataset.planHref!; };
+    card.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('summary')) go(); });
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  });
+
+  // 客製化導入流程圖：捲到畫面中才播放（2026-12-01 Kelly）
+  const onb = document.querySelector<HTMLElement>('[data-onb]');
+  if (onb) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { onb.classList.add('play'); io.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' });
+      io.observe(onb);
+    } else onb.classList.add('play');
+  }
+
+  // 方案功能：手機預設收起，電腦一律展開（2026-12-01 Kelly）
+  const planMq = matchMedia('(max-width: 600px)');
+  const syncPlans = () => document.querySelectorAll<HTMLDetailsElement>('.plan-feat, .m-fold').forEach((d) => { d.open = !planMq.matches; });
+  syncPlans(); planMq.addEventListener('change', syncPlans);
+
+  // 使用者心得輪播（2026-12-01 Kelly）：五張一直循環。DOM 裡有三組（0–4、5–9、10–14），從中間那組開始，
+  // 每 4.5 秒往下一張；走到第三組就關掉動畫、瞬間跳回中間那組同一張，所以看起來沒有盡頭
+  const vRoot = document.querySelector<HTMLElement>('[data-voices]');
+  if (vRoot) {
+    const cards = Array.from(vRoot.querySelectorAll<HTMLElement>('.voice'));
+    const n = cards.length / 3;
+    const viewport = vRoot.parentElement as HTMLElement;
+    let cur = n;
+    const step = () => { const cs = getComputedStyle(viewport); return parseFloat(cs.getPropertyValue('--s')) + parseFloat(cs.getPropertyValue('--g')); };
+    // 手機版（≤600px）讓選中那張置中（2026-12-01 Kelly），電腦版對齊左邊；選中卡片寬度跟 CSS 的 --L 一致：min(260px, 70vw)
+    const offset = () => innerWidth <= 600 ? (viewport.clientWidth - Math.min(260, innerWidth * 0.7)) / 2 : 0;
+    const base = () => -cur * step() + offset();
+    const apply = () => {
+      cards.forEach((c, k) => c.dataset.active = k === cur ? 'true' : 'false');
+      vRoot.style.transform = `translateX(${base()}px)`;
+    };
+    const jump = (to: number) => { vRoot.classList.add('no-anim'); cur = to; apply(); void vRoot.offsetWidth; vRoot.classList.remove('no-anim'); };
+    let settle = 0;
+    const go = (to: number) => {
+      cur = to; apply();
+      clearTimeout(settle);
+      settle = window.setTimeout(() => { if (cur < n || cur >= 2 * n) jump((cur % n) + n); }, 650);
+    };
+    let paused = false;
+    setInterval(() => { if (!paused && !document.hidden) go(cur + 1); }, 4500);
+    vRoot.addEventListener('mouseenter', () => { paused = true; });
+    vRoot.addEventListener('mouseleave', () => { paused = false; });
+    // 左右滑動（2026-12-01 Kelly：手機可以滑）：用 pointer 事件，手指和滑鼠拖曳都能用；拖的時候卡片跟著手指走，放開超過 40px 就換張
+    let sx = 0, dx = 0, dragging = false, moved = false;
+    vRoot.addEventListener('pointerdown', (e) => { dragging = true; moved = false; sx = e.clientX; dx = 0; paused = true; vRoot.classList.add('dragging'); });
+    addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      dx = e.clientX - sx;
+      if (Math.abs(dx) > 6) moved = true;
+      vRoot.style.transform = `translateX(${base() + dx}px)`;
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; vRoot.classList.remove('dragging'); paused = false;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); else apply();
+    };
+    addEventListener('pointerup', end);
+    addEventListener('pointercancel', end);
+    cards.forEach((c, k) => c.addEventListener('click', () => { if (!moved && k !== cur) go(k); }));
+    addEventListener('resize', () => jump(cur));
+    jump(cur);
+  }
+
+  // 段落書籤：頁首還在畫面上時隱藏，捲過頁首才出現（2026-12-01）
+  const tocEl = document.querySelector<HTMLElement>('.toc');
+  const headEl = document.querySelector<HTMLElement>('.page-head');
+  if (tocEl && headEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => tocEl.classList.toggle('is-shown', !e.isIntersecting)).observe(headEl);
+  } else if (tocEl) tocEl.classList.add('is-shown');
+  // 段落書籤：捲到哪一段，對應的書籤就亮起來（2026-12-01）
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
+  const targets = tocLinks.map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!)).filter(Boolean) as HTMLElement[];
+  if ('IntersectionObserver' in window && targets.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        tocLinks.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
 <style>
-  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  /* 頁首的系統特色（2026-12-01 Kelly） */
+  .highlights { list-style: none; padding: 0; margin: 22px auto 0; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+  .highlights li { display: inline-flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .highlights svg { width: 20px; height: 20px; flex: none; padding: 3px; border-radius: 50%; color: var(--surface); background: linear-gradient(135deg, var(--brand), var(--teal)); }
+  @media (max-width: 600px) { .highlights { gap: 10px 16px; } .highlights li { font-size: .95rem; } }
+  /* 系統畫面分頁往上移，靠近上方的快速連結（2026-12-01 Kelly） */
+  #screens { padding-top: 4px; overflow-x: clip; }  /* 筆電後方半圓超出內容寬時，只在畫面邊緣裁切 */
+  .toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+  /* 2026-12-01 Kelly：手機（含平板，未達 1100px 浮動書籤的寬度）不顯示書籤 */
+  @media (max-width: 1099px) { .toc { display: none; } }
   .toc a { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-size: .92rem; color: var(--ink-2); }
   .toc a:hover { border-color: var(--brand); color: var(--brand-deep); }
+  /* 2026-12-01 Kelly：段落目錄放左側。第三版：平常收起來只顯示一排小點，滑鼠移過去（或鍵盤聚焦）才展開成卡片顯示文字；
+     所在段落的點會變成品牌色、比較大。手機維持標題下方橫排 */
+  @media (min-width: 1100px) {
+    .toc { position: fixed; z-index: 40; right: 6px; top: 50%;  /* 2026-12-01 Kelly：書籤改到右邊 */ transform: translateY(-50%); margin: 0;
+      flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 8px 4px; width: 26px; overflow: hidden;  /* 左右間距一致：卡片 4px＋連結 4px＝點到兩邊各 8px */
+      border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--surface) 62%, transparent); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); box-shadow: var(--shadow);  /* 半透明底（2026-12-01 Kelly） */  /* 收起時也有底卡片（2026-12-01 Kelly） */
+      transition: width .25s ease, background .25s, box-shadow .25s, border-color .25s; }
+    .toc:hover, .toc:focus-within { width: 112px;  /* 展開後左邊多留一點（2026-12-01 Kelly） */ background: color-mix(in srgb, var(--surface) 78%, transparent);
+      border-color: var(--line); box-shadow: var(--shadow); }
+    /* 每列固定 30px 高、列與列之間不留縫：每條線落在同樣的像素位置，粗細看起來才會一致（Windows 130% 縮放時 30px＝39 實體像素） */
+    .toc a { height: 30px; display: flex; flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: 10px; border: 0; background: none; border-radius: 8px; padding: 0 4px;
+      font-size: .84rem; white-space: nowrap; color: transparent; transition: color .2s, background .2s; }
+    .toc a::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--ink-3) 55%, var(--surface)); transition: background .2s; }  /* 2026-12-01 Kelly：不要白色外圈（點已在白色底卡片上） */
+    .toc:hover a, .toc:focus-within a { color: var(--ink-3); padding-left: 16px; }  /* 左側留白只在展開時加，收起時點維持置中 */
+    .toc a:hover { color: var(--brand-deep) !important; background: var(--bg); }
+    /* 展開時點點變成短線（2026-12-01 Kelly），所在段落的線比較長 */
+    .toc a::before { transition: width .25s ease, height .25s ease, border-radius .25s, background .2s; }
+    .toc:hover a::before, .toc:focus-within a::before { width: 12px; height: 2px; border-radius: 2px; }
+    .toc:hover a[aria-current="true"]::before, .toc:focus-within a[aria-current="true"]::before { width: 18px; height: 3px; }
+    /* 2026-12-01 Kelly：最上方頁首還看得到時先藏起來，往下捲過頁首才出現（沒有 JS 時一律顯示） */
+    :global(.js) .toc { opacity: 0; pointer-events: none; transform: translate(14px, -50%); transition: opacity .3s ease, transform .3s ease, width .25s ease, background .25s, box-shadow .25s, border-color .25s; }
+    :global(.js) .toc.is-shown { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
+    .toc a[aria-current="true"]::before { background: linear-gradient(135deg, var(--brand), var(--teal)); }  /* 所在段落只變色，不放大（2026-12-01 Kelly） */
+    .toc:hover a[aria-current="true"], .toc:focus-within a[aria-current="true"] { color: var(--brand-deep); font-weight: 600; }
+  }
   section[id] { scroll-margin-top: 90px; }
   .caption { font-size: .85rem; margin-top: 14px; }
   .flow { list-style: none; padding: 0; margin: 0; }
   .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
   .plans { margin-top: 24px; }
-  .plan { position: relative; display: flex; flex-direction: column; gap: 4px; }
-  .plan.popular { border: 2px solid var(--brand); box-shadow: 0 16px 40px -20px var(--brand-glow); }
-  .plan .tag { position: absolute; top: -13px; left: 24px; background: var(--brand); color: var(--surface); }
+  .plan { position: relative; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+  /* 推薦方案的框與標籤改成品牌漸層（2026-12-01 Kelly：彩色一點） */
+  .plan.popular { border: 2px solid transparent; box-shadow: 0 16px 40px -20px var(--brand-glow);
+    background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--brand), var(--brand-bright) 35%, var(--teal) 70%, var(--green)) border-box; }
+  .plan .tag { position: absolute; top: -13px; left: 24px; background: linear-gradient(120deg, var(--brand), var(--brand-bright) 45%, var(--teal)); color: var(--surface); display: inline-flex; align-items: center; gap: 4px; }
+  /* 推薦標籤原本的小皇冠 2026-12-01 Kelly 決定拿掉，只留文字 */
   .plan-name { font-size: 1.5rem; margin: 8px 0 0; color: var(--heading); }
   .price { font-size: 1.7rem; font-weight: 700; margin: 12px 0 0; color: var(--heading); }
   .price small { font-size: .9rem; font-weight: 500; color: var(--ink-3); }
   .setup { color: var(--ink-3); font-size: .92rem; margin: 2px 0 16px; }
   .plan ul { padding-left: 1.2em; margin: 0; color: var(--ink-2); }
-  .notes { padding-left: 1.2em; color: var(--ink-2); display: grid; gap: 6px; margin: 28px 0 12px; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 12px; text-align: center; }
-  .stat b { display: block; font-size: 1.7rem; color: var(--brand-deep); }
-  .stat span { font-size: .9rem; color: var(--ink-3); }
+  .plan li.inherit { list-style: none; margin: 0 0 10px -1.2em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .inherit-box { border: 1px solid var(--brand); border-radius: 999px; padding: 2px 12px; font-size: .88rem; line-height: 1.6; color: var(--brand-deep); font-weight: 600; background: var(--brand-soft); }
+  .plus { font-family: var(--sans); font-weight: 800; letter-spacing: .12em; color: var(--brand); font-size: .85rem; }
+  .billing-link { margin: 28px 0 0; }
+  .faq-more { margin: 24px 0 0; }
+  .more { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .more .card { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 84px; padding: 18px 16px; }
+  .more h3 { margin: 0; font-size: 1.02rem; }
+  @media (max-width: 600px) { .more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .more .card { min-height: 72px; padding: 14px 10px; } .more h3 { font-size: .92rem; } }
+  /* 訊息中心重點區（2026-12-01） */
+  .mc { display: grid; gap: 32px; align-items: center; margin: 28px 0 24px; padding: clamp(24px, 4vw, 48px); border-radius: 24px; color: var(--surface);
+    background: linear-gradient(135deg, var(--heading), var(--brand-deep) 55%, color-mix(in srgb, var(--brand) 70%, var(--teal))); box-shadow: var(--shadow); }
+  @media (min-width: 900px) { .mc { grid-template-columns: 1.1fr 1fr; gap: 48px; } }
+  .mc h3 { color: var(--surface); font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 8px; }
+  .mc-lead { color: color-mix(in srgb, var(--surface) 85%, transparent); margin: 0 0 20px; }
+  .mc-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .mc-points li { display: grid; gap: 2px; padding-left: 16px; border-left: 3px solid var(--teal); }
+  .mc-points b { font-size: 1.05rem; }
+  .mc-points details { display: grid; gap: 2px; }
+  .mc-points summary { list-style: none; }
+  .mc-points summary::-webkit-details-marker { display: none; }
+  @media (max-width: 600px) {
+    .mc-points summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .mc-points summary::after { content: '+'; font-size: 1.25rem; color: var(--teal); transition: transform .25s; }
+    .mc-points details[open] summary::after { transform: rotate(45deg); }
+    .mc-points details > span { display: block; margin-top: 4px; }
+  }
+  .mc-points span { font-size: .95rem; color: color-mix(in srgb, var(--surface) 80%, transparent); }
+  .mc-visual { display: grid; justify-items: center; gap: 10px; }
+  .mc-channels { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .mc-channels span { padding: 6px 14px; border-radius: 999px; font-size: .9rem; font-weight: 600; background: color-mix(in srgb, var(--surface) 14%, transparent); border: 1px solid color-mix(in srgb, var(--surface) 30%, transparent); }
+  .mc-arrow { font-size: 1.4rem; color: var(--teal); line-height: 1; }
+  .mc-inbox { width: min(100%, 360px); background: var(--surface); color: var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .45); }
+  .mc-inbox-head { padding: 10px 16px; font-weight: 700; font-size: .95rem; color: var(--heading); border-bottom: 1px solid var(--line); }
+  .mc-row { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .mc-row:last-child { border-bottom: 0; }
+  .mc-row b { display: block; font-size: .92rem; line-height: 1.35; }  /* 2026-12-01 Kelly：名字和訊息靠近一點 */
+  .mc-row small { display: block; margin-top: 2px; font-size: .82rem; line-height: 1.4; color: var(--ink-3); }
+  /* 琢藝簡介 */
+  .zy { display: grid; gap: 28px; align-items: center; margin-top: 8px; }
+  @media (min-width: 900px) { .zy { grid-template-columns: 1.3fr 1fr; gap: 40px; } .zy-photo { order: -1; } }  /* 2026-12-01 Kelly：照片加寬、高度維持；電腦版照片移到左邊、文字在右 */
+  .zy-name { font-size: 1.6rem; color: var(--heading); margin: 0 0 14px; }
+  .zy-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+  .zy-facts div { flex: 1 1 auto; }
+  .zy-facts div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 14px; }
+  .zy-facts dt { font-size: .82rem; color: var(--ink-3); }
+  .zy-facts dd { margin: 2px 0 0; font-weight: 600; color: var(--ink); }
   .big { display: block; font-size: 1.7rem; color: var(--brand-deep); line-height: 1.3; }
-  .src { display: inline-block; margin-top: 8px; font-size: .82rem; color: var(--ink-3); background: var(--brand-soft); padding: 3px 10px; border-radius: 999px; }
   .note { margin-top: 18px; font-size: .88rem; color: var(--ink-3); }
+  /* 角色圍成一圈（2026-12-01 Kelly） */
+  .role-ring { --R: 215px; position: relative; width: min(100%, 560px); aspect-ratio: 1; margin: 12px auto 0; }
+  .ring-orbit { position: absolute; inset: calc(50% - var(--R)); border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--brand) 28%, transparent); }
+  .ring-center { position: absolute; left: 50%; top: 50%; width: 168px; height: 168px; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, var(--surface), color-mix(in srgb, var(--brand-soft) 80%, var(--surface)));
+    box-shadow: 0 24px 48px -20px var(--brand-glow), inset 0 -8px 18px color-mix(in srgb, var(--brand) 12%, transparent), 0 0 0 10px color-mix(in srgb, var(--brand-soft) 55%, transparent); }
+  .ring-center svg { width: 118px; height: 118px; }
+  .role-ring ul { list-style: none; margin: 0; padding: 0; }
+  .role-ring li { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 136px; text-align: center; font-weight: 700; color: var(--heading); font-size: .98rem; line-height: 1.3;
+    transform: translate(-50%, -50%) rotate(var(--a)) translate(var(--R)) rotate(calc(-1 * var(--a))); }
+  .role-ring li :global(.role-icon) { margin: 0; width: 60px; height: 60px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  @media (max-width: 600px) {
+    .role-ring { --R: 128px; }
+    .ring-center { width: 112px; height: 112px; }
+    .ring-center svg { width: 80px; height: 80px; }
+    .role-ring li { width: 84px; font-size: .82rem; gap: 6px; }
+    .role-ring li :global(.role-icon) { width: 46px; height: 46px; }
+    .role-ring li :global(.role-icon svg) { width: 22px; height: 22px; }
+  }
+  /* 客製化角色權限：變色、放大、強調（2026-12-01 Kelly） */
+  .role-ring li.is-key :global(.role-icon) { width: 76px; height: 76px; border: 0; color: var(--surface);
+    background: linear-gradient(135deg, var(--brand), var(--brand-bright) 50%, var(--teal));
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand-bright) 16%, transparent), 0 14px 28px -10px var(--brand-glow); }
+  .role-ring li.is-key :global(.role-icon svg) { width: 32px; height: 32px; }
+  .role-ring li.is-key span { font-size: 1.08rem; font-weight: 800; background: linear-gradient(120deg, var(--brand-deep), var(--brand-bright) 55%, var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (max-width: 600px) {
+    .role-ring li.is-key :global(.role-icon) { width: 56px; height: 56px; }
+    .role-ring li.is-key :global(.role-icon svg) { width: 26px; height: 26px; }
+    .role-ring li.is-key span { font-size: .88rem; }
+  }
+  /* 光圈放大縮小循環（2026-12-01 Kelly）。這台電腦有開「減少動態效果」，所以不依那個設定關掉，跟按鈕光線動畫一致 */
+  .role-ring li.is-key :global(.role-icon) { position: relative; animation: keyBreath 2.4s ease-in-out infinite; }
+  .role-ring li.is-key :global(.role-icon)::before, .role-ring li.is-key :global(.role-icon)::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -1; pointer-events: none;
+    border: 2px solid color-mix(in srgb, var(--brand-bright) 55%, transparent); animation: keyRing 2.4s ease-out infinite; }
+  .role-ring li.is-key :global(.role-icon)::after { animation-delay: 1.2s; }
+  @keyframes keyRing { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+  @keyframes keyBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  /* 八大模組卡片後方淡淡的 01–08（2026-12-01 Kelly） */
+  .feat-grid { grid-auto-rows: 1fr; }  /* 每張卡片同高（2026-12-01 Kelly） */
+  .fcard-num { position: relative; overflow: hidden; isolation: isolate; }
+  .fcard-num .bg-num { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1; font-size: 5.6rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; pointer-events: none;
+    background: linear-gradient(135deg, var(--brand-bright), var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .12; }
+  /* 客製化導入流程圖（2026-12-01 Kelly） */
+  .onb-flow { list-style: none; padding: 0; margin: 52px 0 0;  /* 2026-12-01 Kelly：流程圖上方留白多一點（原 28px） */ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: none; }
+  .onb-flow li { position: relative; text-align: center; padding: 0 12px; }
+  .onb-flow li:not(:last-child)::after { content: ''; position: absolute; top: 36px; left: calc(50% + 52px); right: calc(-50% + 52px - 24px); height: 2px;
+    background: linear-gradient(90deg, var(--brand-bright), var(--teal)); }
+  .onb-flow li:not(:last-child)::before { content: ''; position: absolute; top: 31px; right: calc(-50% + 52px - 24px); width: 10px; height: 10px; border-top: 2px solid var(--teal); border-right: 2px solid var(--teal); transform: rotate(45deg); }
+  .onb-node { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; font-size: 1.35rem; font-weight: 800; color: var(--surface);
+    background: linear-gradient(135deg, var(--brand), var(--brand-bright) 50%, var(--teal)); box-shadow: 0 0 0 8px color-mix(in srgb, var(--brand-bright) 12%, transparent), 0 14px 28px -12px var(--brand-glow); }
+  .onb-flow h3 { margin: 18px 0 6px; font-size: 1.15rem; color: var(--heading); }
+  .onb-flow p { margin: 0 auto; max-width: 22em; color: var(--ink-2); font-size: .95rem; }
+  @media (max-width: 719px) {
+    .onb-flow { grid-template-columns: 1fr; gap: 0; }
+    .onb-flow li { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; text-align: left; padding: 0 0 28px; }
+    .onb-flow li .onb-node { grid-row: span 2; width: 56px; height: 56px; font-size: 1.05rem; }
+    .onb-flow h3 { margin: 6px 0 4px; }
+    .onb-flow p { margin: 0; }
+    .onb-flow li:not(:last-child)::after { top: 64px; bottom: 4px; left: 27px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--brand-bright), var(--teal)); }
+    .onb-flow li:not(:last-child)::before { top: auto; bottom: 2px; right: auto; left: 23px; transform: rotate(135deg); }
+  }
+  /* 書籤永遠在最上層（2026-12-01 Kelly）：書籤放在頁首裡，頁首有 isolation 會把它關在頁首這一層，
+     被後面有 transform／isolation 的卡片蓋住；電腦版把整個頁首的層級拉高（頁首本身不會蓋到後面內容） */
+  @media (min-width: 1100px) { :global(.page-head) { z-index: 45; } }
+  /* 琢藝環境照：往左加寬（16:9，高度和原本 3:2 差不多）。2026-12-01 Kelly：照片邊緣慢慢淡出、跟背景融合（照片在左、往右側文字淡出，上下也稍微淡） */
+  .zy-photo { position: relative; }
+  .zy-photo :global(.photo) { border-radius: 0; background: transparent; }
+  .zy-photo { -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to left, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%); mask-composite: intersect; }
+  /* 手機版：琢藝照片移到文字上方，左側不淡出（窄螢幕會吃掉三分之一），只保留下緣淡出（2026-12-01 Kelly） */
+  @media (max-width: 899px) {
+    .zy-photo { order: -1; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  }
+  /* 方案功能折疊（2026-12-01 Kelly） */
+  .plan-feat summary { display: none; }
+  @media (max-width: 600px) {
+    .plan-feat summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 600; color: var(--heading); }
+    .plan-feat summary::-webkit-details-marker { display: none; }
+    .plan-feat summary::after { content: '+'; font-size: 1.3rem; color: var(--brand); transition: transform .25s; }
+    .plan-feat[open] summary::after { transform: rotate(45deg); }
+    .plan-feat ul { margin-top: 6px; }
+  }
+  /* 八大模組上方留白減少（2026-12-01 Kelly）：上一段「多種角色」同底色，兩段各 88px 疊起來太空 */
+  #features { padding-top: 16px; }
+  #roles { padding-top: 32px; }
+  #more { padding-top: 56px; }  /* 2026-12-01 Kelly：進階功能上方留白減少（換底色，保留一點呼吸空間） */
+  @media (max-width: 719px) { #more { padding-top: 40px; } }  /* 2026-12-01 Kelly：多種角色上方留白減少（前面是系統畫面段落） */
+  /* 資安強調卡（2026-12-01 Kelly） */
+  .sec-key { border: 0; color: var(--surface); box-shadow: 0 16px 36px -20px var(--brand-glow);
+    background: linear-gradient(135deg, var(--brand-deep), var(--brand) 55%, var(--teal)); }  /* 2026-12-01 Kelly：不要圖示，只用顏色強調 */
+  .sec-key h3 { color: var(--surface); }
+  .sec-key p { color: color-mix(in srgb, var(--surface) 88%, transparent); }
+  .sec-fold summary { list-style: none; }
+  .sec-fold summary::-webkit-details-marker { display: none; }
+  @media (max-width: 600px) {
+    .sec-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .sec-fold summary h3 { margin: 0; }
+    .sec-fold summary::after { content: '+'; font-size: 1.3rem; color: var(--brand); transition: transform .25s; }
+    .sec-fold[open] summary::after { transform: rotate(45deg); }
+    .sec-fold p { margin-top: 8px; }
+    #security .card:has(.sec-fold) { padding: 16px 20px; }
+  }
+  /* 六個月成效：手機版三格縮小排成一行（2026-12-01 Kelly） */
+  @media (max-width: 719px) {
+    .impact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .impact .card { padding: 14px 8px; text-align: center; }
+    .impact .big { font-size: 1.15rem; white-space: nowrap; }
+    .impact p { font-size: .78rem; margin-top: 4px; }
+  }
+  /* 資安強調卡手機版縮短：圖示放左邊、文字在右，內距縮小（2026-12-01 Kelly） */
+  @media (max-width: 600px) {
+    .sec-key { padding: 16px 18px; }
+    .sec-key h3 { margin: 0 0 2px; }
+    .sec-key p { margin: 0; font-size: .92rem; }
+  }
+  /* 客製化導入流程圖動畫（2026-12-01 Kelly）：捲到時 01 → 線 → 02 → 線 → 03 依序出現，只播一次；沒有 JS 時直接顯示 */
+  :global(.js) .onb-flow li { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+  :global(.js) .onb-flow .onb-node { transform: scale(.6); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+  :global(.js) .onb-flow li::after { transform: scaleX(0); transform-origin: left center; transition: transform .5s ease; }
+  :global(.js) .onb-flow li::before { opacity: 0; transition: opacity .2s ease; }
+  :global(.js) .onb-flow.play li { opacity: 1; transform: none; }
+  :global(.js) .onb-flow.play .onb-node { transform: none; }
+  :global(.js) .onb-flow.play li::after { transform: scaleX(1); }
+  :global(.js) .onb-flow.play li::before { opacity: 1; }
+  :global(.js) .onb-flow.play li:nth-child(1), :global(.js) .onb-flow.play li:nth-child(1) .onb-node { transition-delay: 0s; }
+  :global(.js) .onb-flow.play li:nth-child(1)::after { transition-delay: .45s; }
+  :global(.js) .onb-flow.play li:nth-child(1)::before { transition-delay: .9s; }
+  :global(.js) .onb-flow.play li:nth-child(2), :global(.js) .onb-flow.play li:nth-child(2) .onb-node { transition-delay: .9s; }
+  :global(.js) .onb-flow.play li:nth-child(2)::after { transition-delay: 1.35s; }
+  :global(.js) .onb-flow.play li:nth-child(2)::before { transition-delay: 1.8s; }
+  :global(.js) .onb-flow.play li:nth-child(3), :global(.js) .onb-flow.play li:nth-child(3) .onb-node { transition-delay: 1.8s; }
+  @media (max-width: 719px) {
+    :global(.js) .onb-flow li::after { transform: scaleY(0); transform-origin: center top; }
+    :global(.js) .onb-flow.play li::after { transform: scaleY(1); }
+  }
+  /* 推薦方案滑鼠移上去加一道光線掃過（2026-12-01 Kelly：它本來就有陰影，所以這張用光線） */
+  .plan.popular::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--brand-bright) 16%, transparent) 50%, transparent 65%) no-repeat;
+    background-size: 250% 100%; background-position: 120% 0; transition: opacity .2s; }
+  .plan.popular:hover::after { opacity: 1; animation: plan-shine 1s ease-out forwards; }
+  @keyframes plan-shine { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+  /* 使用者回饋（2026-12-01 Kelly） */
+  /* 使用者心得輪播（2026-12-01 Kelly）：--s 一般卡片邊長、--L 選中卡片邊長 */
+  #story { overflow-x: clip; }
+  .voices-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; }
+  .voices-head h3 { margin: 0; }
+  .voices-viewport { --s: 300px; --L: 440px; --g: 20px; margin-top: 16px; }
+  .voices { display: flex; align-items: flex-start; gap: var(--g); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .voice { position: relative; flex: none; width: var(--L); height: var(--L); margin: 0; border-radius: var(--radius); overflow: hidden; scroll-snap-align: start; isolation: isolate; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 26px; color: var(--surface);
+    transition: width .55s cubic-bezier(.22, .8, .24, 1), height .55s cubic-bezier(.22, .8, .24, 1); }
+  .voice :global(.voice-bg) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  .voice::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--heading) 5%, transparent) 30%, color-mix(in srgb, var(--heading) 85%, transparent) 100%); }
+  .voice-note { position: absolute; top: 14px; right: 14px; font-size: .75rem; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--heading) 45%, transparent); color: var(--surface); backdrop-filter: blur(6px); }
+  .voice blockquote { margin: 0; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; font-size: 1.25rem; font-weight: 600; line-height: 1.6; }
+  .voice blockquote::before { content: '「'; }
+  .voice blockquote::after { content: '」'; }
+  .voice figcaption { font-size: .92rem; }
+  .voice figcaption b { font-weight: 700; }
+  .voice.pending blockquote { font-family: inherit; font-size: 1rem; font-weight: 500; opacity: .85; }
+  .voice.pending blockquote::before, .voice.pending blockquote::after { content: none; }
+  /* 有 JS：改成輪播。整排用 transform 往左移，被選中那張放大、顯示心得 */
+  .voice[aria-hidden="true"] { display: none; }
+  :global(.js) .voice[aria-hidden="true"] { display: flex; }
+  :global(.js) .voices.no-anim, :global(.js) .voices.no-anim .voice, :global(.js) .voices.no-anim blockquote { transition: none !important; }
+  :global(.js) .voices { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  :global(.js) .voices.dragging { transition: none; cursor: grabbing; }
+  .voice :global(.voice-bg) { pointer-events: none; -webkit-user-drag: none; }
+  :global(.js) .voices { overflow: visible; scroll-snap-type: none; padding-bottom: 0; transition: transform .55s cubic-bezier(.22, .8, .24, 1); }
+  :global(.js) .voice { width: var(--s); height: var(--s); }
+  :global(.js) .voice[data-active="true"] { width: var(--L); height: var(--L); cursor: default; }
+  :global(.js) .voice[data-active="true"] :global(.voice-bg) { transform: scale(1.03); }
+  :global(.js) .voice blockquote { max-height: 0; opacity: 0; overflow: hidden; transition: opacity .35s ease, max-height .55s ease; }
+  :global(.js) .voice[data-active="true"] blockquote { max-height: 16em; opacity: 1; transition-delay: .2s; }
+  :global(.js) .voice:not([data-active="true"]):hover :global(.voice-bg) { transform: scale(1.05); }
+  @media (max-width: 600px) {
+    .voices-viewport { --s: 170px; --L: min(260px, 70vw); --g: 12px; }  /* 2026-12-01 Kelly：手機版卡片再小一點 */
+    .voice { padding: 14px; gap: 10px; }
+    .voice figcaption { font-size: .82rem; }
+    .voice blockquote { font-size: .88rem; line-height: 1.55; }
+  }
+  @media (max-width: 600px) { :global(.js) .voice[data-active="true"] { height: calc(var(--L) * 1.25); } }
 </style>

@@ -1,15 +1,15 @@
 ---
 interface Props { title?: string; body?: string }
-const { title = '聊聊你的診所', body = '說說你的診所想做到哪一步：品牌、裝修、系統還是行銷。我們會在一個工作天內聯絡你。' } = Astro.props;
+const { title = '與我們聯繫', body = '請告知院所目前的需求範圍，我們將於一個工作天內與您聯繫' } = Astro.props;
 ---
-<section class="section">
+<section class="section cta-sec">
   <div class="wrap">
     <div class="cta reveal">
       <h2>{title}</h2>
       <p class="lead">{body}</p>
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-primary" href="/contact">預約諮詢</a>
-        <a class="btn btn-ghost" href="/process">看一條龍流程</a>
+        <a class="btn btn-ghost" href="/#process">顧問流程</a>
       </div>
     </div>
   </div>
@@ -17,4 +17,7 @@ const { title = '聊聊你的診所', body = '說說你的診所想做到哪一�
 <style>
   .cta { text-align: center; padding: 56px 24px; border-radius: 28px; background: radial-gradient(120% 140% at 50% 0%, var(--brand-soft), var(--surface) 70%); border: 1px solid var(--line); }
   .cta .lead { margin: 0 auto 24px; }
+  /* 2026-12-01 Kelly：聯絡區上方留白減少（原本跟一般段落一樣上方 88px） */
+  .cta-sec { padding-top: 32px; }
+  @media (max-width: 719px) { .cta-sec { padding-top: 16px; } }
 </style>

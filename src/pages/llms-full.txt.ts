@@ -1,6 +1,6 @@
 // /llms-full.txt：完整文字內容，給需要細節的 AI 一次讀完
 import type { APIRoute } from 'astro';
-import { brand, features, moneyFlow, roles, pricing, faqs, custom, services, processSteps, companyFaqs } from '../data/site';
+import { brand, features, moneyFlow, roles, pricing, faqs, custom, services, processSteps, companyFaqs, moreFeatures } from '../data/site';
 
 export const GET: APIRoute = () => {
   const body = `# ${brand.name}（${brand.nameZh}）
@@ -43,6 +43,10 @@ ${moneyFlow.map((m, i) => `${i + 1}. ${m.title}：${m.body}`).join('\n')}
 
 ${features.map((f) => `- ${f.title}：${f.body}`).join('\n')}
 
+### 更多功能
+
+${moreFeatures.map((m) => `- ${m.t}：${m.items.join('；')}`).join('\n')}
+
 ## 各角色看到什麼
 
 ${roles.map((r) => `- ${r.title}：${r.body}`).join('\n')}
@@ -64,14 +68,14 @@ ${pricing.plans.map((p) => `- ${p.name}方案（${p.for}）：${pricing.publishe
 
 ## 資安與個資
 
-- 每家診所使用獨立的資料庫與網址
+- 各院所使用獨立的資料庫與網址
 - 連線全程 HTTPS 加密，資料庫儲存加密
 - 角色權限可逐項設定，資料庫層級檢查存取權
 - 退費、改價、改金額、作廢等重要操作留下稽核紀錄
 
-## 客戶故事
+## 案例分享
 
-GoodLife 好境是在琢藝美學診所每天的營運中做出來的系統，櫃台、諮詢師、醫師、護理師、美容師、會計、店長與老闆每天使用，並以兩個統編分開記帳。
+GoodLife 好境於琢藝美學診所的日常營運中開發完成，櫃台、諮詢師、醫師、護理師、美容師、會計、店長與院長每日使用，並以兩個統編分別記帳。
 
 ## 常見問答
 

@@ -1,0 +1,18 @@
+---
+// 筆電樣機：系統的電腦版截圖放進寫實筆電圖的螢幕裡（2026-12-01 Kelly 要求系統畫面都用電腦樣機呈現）。
+// 樣機圖來源：Kelly 提供的 laptop_realistic（EPS／JPG，作者欄 Callum Smith），裁切後外圍去背存成 src/assets/device/laptop.png。
+// 螢幕位置是從原圖量的百分比；截圖建議 16:10 的電腦版畫面，比例不同會用 cover 裁掉邊緣
+import { Image } from 'astro:assets';
+import laptop from '../assets/device/laptop.png';
+---
+<div class="laptop">
+  <Image class="lp-frame" src={laptop} alt="" widths={[800, 1400, 2400]} sizes="(min-width: 1280px) 1120px, 100vw" loading="lazy" />
+  <div class="lp-screen"><slot /></div>
+</div>
+<style>
+  .laptop { position: relative; width: 100%; }
+  .laptop :global(.lp-frame) { display: block; width: 100%; height: auto; border: 0; box-shadow: none; border-radius: 0; }
+  /* 螢幕白色區域：左 11.88%、上 6.85%、寬 76.24%、高 81.99%（以樣機圖量出） */
+  .lp-screen { position: absolute; left: 11.88%; top: 6.85%; width: 76.24%; height: 81.99%; overflow: hidden; background: var(--surface); }
+  .lp-screen :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; border: 0; border-radius: 0; box-shadow: none; }
+</style>
