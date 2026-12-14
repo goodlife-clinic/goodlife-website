@@ -100,8 +100,8 @@ p { margin: 0 0 1em; }
 /* 2026-12-14 Kelly：捲動中不要透明底（改實心白）；縮小／展開用「水滴吸附」效果：
    寬度用會超過一點再彈回的曲線收成置中小膠囊，同時壓扁再回彈，像水滴被吸過去。一律播放（業主電腦有開減少動態效果） */
 .nav { overflow: hidden; transition: max-width .7s cubic-bezier(.34, 1.45, .5, 1), padding .3s ease, background-color .3s ease, box-shadow .3s ease; }
-.nav.compact { max-width: 264px; padding-top: 6px; padding-bottom: 6px; background: var(--surface); border-color: var(--line); box-shadow: 0 10px 28px -14px rgba(11, 43, 87, .35); animation: nav-drop .7s cubic-bezier(.34, 1.45, .5, 1); }
-.nav.compact .nav-links { display: none; }
+.nav.compact { max-width: 224px; padding-top: 6px; padding-bottom: 6px; background: var(--surface); border-color: var(--line); box-shadow: 0 10px 28px -14px rgba(11, 43, 87, .35); animation: nav-drop .7s cubic-bezier(.34, 1.45, .5, 1); }
+.nav.compact .nav-links, .nav.compact .logo small { display: none; }  /* 2026-12-14 Kelly：縮小後「好境」兩字也拿掉 */
 .nav.compact .nav-menu { display: inline-flex; }
 .nav.expanded .nav-links { animation: nav-fade .45s ease .2s backwards; }
 /* 2026-12-14 Kelly：「預約諮詢」從導覽列移出，改懸浮在頁面左下角 */
@@ -125,7 +125,8 @@ body:has(.float-cta) .float-contact { display: none; }  /* 頁面已有自己的
 @keyframes menu-drop { from { opacity: 0; transform: translateY(-14px) scale(.6, .4); } }
 .mobile-menu .menu-cta { margin-top: 6px; text-align: center; color: var(--surface); background: var(--brand); font-weight: 600; }
 .mobile-menu .menu-cta:hover { background: var(--brand-deep); }
-.menu-btn { background: none; border: 1px solid var(--line); border-radius: 999px; width: 40px; height: 40px; color: var(--ink); cursor: pointer; font-size: 1.1rem; }
+.menu-btn { background: none; border: 1px solid var(--line); border-radius: 999px; width: 40px; height: 40px; color: var(--ink-3); cursor: pointer; font-size: 1.1rem; transition: color .2s, border-color .2s; }  /* 2026-12-14 Kelly：漢堡顏色淺一點 */
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
 .mobile-menu { display: none; position: fixed; inset: 76px 12px auto; z-index: 49; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
 .mobile-menu.open { display: grid; }
 .mobile-menu a { padding: 12px 14px; text-decoration: none; color: var(--ink); border-radius: 10px; }
