@@ -97,11 +97,28 @@ p { margin: 0 0 1em; }
 /* 選單六項都是四個字、間距相同，並且置中在整條導覽列（不受左邊 Logo、右邊按鈕寬度影響） */
 @media (min-width: 1080px) { .nav-links { display: flex; position: absolute; left: 50%; transform: translateX(-50%); } .nav-menu { display: none; } }
 /* 2026-12-14 Kelly：往下捲時導覽列縮成「左 logo＋右選單」，回到頁面最上方或最下方才展開完整導覽 */
-.nav { transition: padding .25s ease, box-shadow .25s ease; }
-.nav.compact { padding-top: 6px; padding-bottom: 6px; }
+/* 2026-12-14 Kelly：捲動中不要透明底（改實心白）；縮小／展開用「水滴吸附」效果：
+   寬度用會超過一點再彈回的曲線收成置中小膠囊，同時壓扁再回彈，像水滴被吸過去。一律播放（業主電腦有開減少動態效果） */
+.nav { overflow: hidden; transition: max-width .7s cubic-bezier(.34, 1.45, .5, 1), padding .3s ease, background-color .3s ease, box-shadow .3s ease; }
+.nav.compact { max-width: 264px; padding-top: 6px; padding-bottom: 6px; background: var(--surface); border-color: var(--line); box-shadow: 0 10px 28px -14px rgba(11, 43, 87, .35); animation: nav-drop .7s cubic-bezier(.34, 1.45, .5, 1); }
 .nav.compact .nav-links, .nav.compact .btn-primary { display: none; }
 .nav.compact .nav-menu { display: inline-flex; }
-@media (min-width: 720px) { nav.mobile-menu { left: auto; width: 300px; right: max(12px, calc((100% - var(--wrap) + 32px) / 2)); } }  /* 電腦版選單靠右對齊導覽列，不要整條拉滿 */
+.nav.expanded .nav-links, .nav.expanded .btn-primary { animation: nav-fade .45s ease .2s backwards; }
+@keyframes nav-drop {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(.94, 1.12); }
+  60% { transform: scale(1.04, .94); }
+  80% { transform: scale(.99, 1.02); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes nav-fade { from { opacity: 0; } }
+/* 選單：電腦版寬 300px 靠右對齊導覽列；導覽縮成小膠囊時改置中在膠囊下方。打開時像水滴從膠囊滴下來 */
+@media (min-width: 720px) {
+  nav.mobile-menu { left: auto; width: 300px; right: max(12px, calc((100% - var(--wrap) + 32px) / 2)); }
+}
+.nav.compact ~ nav.mobile-menu { right: auto; left: 50%; width: min(300px, calc(100% - 24px)); translate: -50% 0; }
+.mobile-menu.open { transform-origin: 50% 0; animation: menu-drop .5s cubic-bezier(.34, 1.45, .5, 1); }
+@keyframes menu-drop { from { opacity: 0; transform: translateY(-14px) scale(.6, .4); } }
 .mobile-menu .menu-cta { margin-top: 6px; text-align: center; color: var(--surface); background: var(--brand); font-weight: 600; }
 .mobile-menu .menu-cta:hover { background: var(--brand-deep); }
 .menu-btn { background: none; border: 1px solid var(--line); border-radius: 999px; width: 40px; height: 40px; color: var(--ink); cursor: pointer; font-size: 1.1rem; }

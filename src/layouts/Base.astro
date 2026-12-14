@@ -129,6 +129,7 @@ const schemas = [org, site, ...jsonld];
         var compact = y > edge && !atBottom;
         if (bar.classList.contains('compact') === compact) return;
         bar.classList.toggle('compact', compact);
+        bar.classList.toggle('expanded', !compact);  // 展開時中間導覽淡入（首次載入不加，避免一進頁就閃）
         // 展開回完整導覽時（電腦版沒有選單鈕），把開著的選單收起來
         if (!compact && window.innerWidth >= 1080 && menu.classList.contains('open')) {
           menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
