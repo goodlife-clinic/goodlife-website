@@ -43,8 +43,7 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
       <ol class="flow">
         {signage.adFlow.map((st, i) => (
           <li class="flow-step reveal" style={`--i:${i}`}>
-            <span class="flow-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div class="card flow-card">
+            <span class="flow-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>            <div class="card flow-card">
               <h3>{st.t}</h3>
               <p>{st.d}</p>
               <p class="flow-note">{st.note}</p>
@@ -106,25 +105,26 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
   .sub { font-size: 1.15rem; margin: 48px 0 20px; }
   /* 流程圖：圓形編號 + 卡片；節點之間用漸層線與箭頭相連 */
   .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 36px; }
-  .flow-step { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
+  /* 2026-12-14 Kelly：手機／平板的數字球對齊卡片垂直中心。--next＝這顆球中心到下一顆球中心的距離（下方 script 依實際高度量），
+     連接線、箭頭都用它定位；沒有 JS 時用「卡片等高」估算 */
+  .flow-step { --next: calc(100% + 36px); position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; }
   .flow-num { position: relative; z-index: 1; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--surface); background: var(--grad); box-shadow: 0 6px 16px -8px var(--brand); }
   .flow-card { margin: 0; height: 100%; }
   .flow-card h3 { margin: 0 0 6px; }
   .flow-card p { margin: 0; }
   .flow-note { margin-top: 12px !important; padding-top: 12px; border-top: 1px dashed var(--line); font-size: .9rem; color: var(--teal-ink); }
   /* 手機：編號之間的直線與向下箭頭 */
-  .flow-step:not(:last-child)::before { content: ''; position: absolute; left: 23px; top: 48px; bottom: -36px; width: 2px; background: linear-gradient(var(--brand), var(--teal)); }
-  .flow-step:not(:last-child)::after { content: ''; position: absolute; left: 18px; bottom: -36px; border: 6px solid transparent; border-top: 8px solid var(--teal); border-bottom: 0; }
+  .flow-step:not(:last-child)::before { content: ''; position: absolute; left: 23px; top: calc(50% + 24px); height: calc(var(--next) - 48px); width: 2px; background: linear-gradient(var(--brand), var(--teal)); }
+  .flow-step:not(:last-child)::after { content: ''; position: absolute; left: 18px; top: calc(50% + var(--next) - 32px); border: 6px solid transparent; border-top: 8px solid var(--teal); border-bottom: 0; }
   @media (min-width: 980px) {
     .flow { grid-template-columns: repeat(4, 1fr); gap: 28px; }
     .flow-step { grid-template-columns: 1fr; grid-template-rows: 48px 1fr; gap: 16px; align-items: stretch; }
     /* 電腦：編號之間的橫線與向右箭頭 */
-    .flow-step:not(:last-child)::before { left: 56px; right: -28px; top: 23px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--brand), var(--teal)); }
-    .flow-step:not(:last-child)::after { left: auto; right: -28px; bottom: auto; top: 18px; border: 6px solid transparent; border-left: 8px solid var(--teal); border-right: 0; }
+    .flow-step:not(:last-child)::before { left: 56px; right: -28px; top: 23px; width: auto; height: 2px; background: linear-gradient(90deg, var(--brand), var(--teal)); }
+    .flow-step:not(:last-child)::after { left: auto; right: -28px; top: 18px; border: 6px solid transparent; border-left: 8px solid var(--teal); border-right: 0; }
   }
 
-  /* 2026-12-14 Kelly：流程圖動畫。捲到時：編號圓圈彈出 → 卡片浮上 → 連接線畫到下一步 → 箭頭出現；
-     之後圓圈從 01 到 04 輪流發出光圈，像訊號一路傳下去。
+  /* 2026-12-14 Kelly：流程圖動畫。捲到時：編號圓圈彈出 → 卡片浮上 → 連接線畫到下一步 → 箭頭出現。
      手機每一步捲到才各自播放；電腦四步同時進畫面，用 --i 依序延遲。沒有 JS 或使用者關閉動態效果時直接顯示 */
   :global(.js) .flow-step.reveal { opacity: 1; transform: none; filter: none; --d: 0s; }
   :global(.js) .flow-step .flow-num { opacity: 0; transform: scale(.3); transition: opacity .35s ease var(--d), transform .6s cubic-bezier(.34, 1.56, .64, 1) var(--d); }
@@ -139,17 +139,9 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
     :global(.js) .flow-step.reveal { --d: calc(var(--i) * .55s); }
     :global(.js) .flow-step::before { transform: scaleX(0); transform-origin: left; }
   }
-  /* 光圈：四步一輪 4 秒，每步錯開 1 秒 */
-  .flow-num::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
-  .flow-step.in .flow-num::after { animation: flow-ping 4s ease-out calc(2.4s + var(--i) * 1s) infinite; }
-  @keyframes flow-ping {
-    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--teal) 55%, transparent); }
-    22% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--teal) 0%, transparent); }
-    100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--teal) 0%, transparent); }
-  }
+  /* 2026-12-14 Kelly：循環的光圈、移動光點都不要，只留進場動畫 */
   @media (prefers-reduced-motion: reduce) {
     :global(.js) .flow-step .flow-num, :global(.js) .flow-step .flow-card, :global(.js) .flow-step::before, :global(.js) .flow-step::after { opacity: 1; transform: none; transition: none; }
-    .flow-step.in .flow-num::after { animation: none; }
   }
   .fee { margin: 24px 0 0; font-size: .95rem; }
   #install :global(.todo) { margin-top: 24px; }
@@ -159,3 +151,14 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
   @keyframes float-in { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
   @media (prefers-reduced-motion: reduce) { .float-cta { animation: none; } }
 </style>
+<script>
+  // 流程圖（手機／平板直排）：量每顆數字球中心到下一顆的距離，寫進 --next，讓連接線剛好接到下一顆球
+  const steps = [...document.querySelectorAll<HTMLElement>('.flow-step')];
+  const center = (el: Element) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+  const measure = () => steps.forEach((s, i) => {
+    const n = steps[i + 1];
+    if (n) s.style.setProperty('--next', `${center(n.querySelector('.flow-num')!) - center(s.querySelector('.flow-num')!)}px`);
+  });
+  measure();
+  if (steps[0] && 'ResizeObserver' in window) new ResizeObserver(measure).observe(steps[0].parentElement!);
+</script>
