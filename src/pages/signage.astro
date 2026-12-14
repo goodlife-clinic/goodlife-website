@@ -17,7 +17,8 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
   <header class="page-head">
     <div class="wrap">
       <h1>{s.headline}</h1>
-      <p class="answer">好境的數位看板服務包含兩部分：戶外 LED 看板的廣告刊登，以及戶外 LED 招牌與大型看板的安裝。自選點、檔期、素材到上刊回報，或自規劃、安裝到維修保養，皆由同一窗口負責。</p>
+      {/* 2026-12-14 Kelly：說明改成一句，簡短具體 */}
+      <p class="answer">桃園中正路大型 LED 看板的廣告刊登，以及戶外 LED 招牌、看板的安裝與維修。</p>
     </div>
   </header>
 
@@ -25,19 +26,27 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
   <a class="btn btn-primary float-cta" href="/contact?service=數位看板">詢問檔期與報價</a>
 
   <section class="section tight">
-    <div class="wrap"><ImgSlot label="桃園藝文特區中正路大型弧形 LED 看板實景（需真實照片）" ratio="21 / 9" /></div>
+    <div class="wrap"><ImgSlot label="數位看板主視覺圖" ratio="21 / 9" /></div>
   </section>
 
   <section class="section" id="ads">
     <div class="wrap">
       <div class="eyebrow">01</div>
       <h2>戶外 LED 看板廣告</h2>
-      <p class="lead">{s.question}</p>
+      {/* 2026-12-14 Kelly：原本的問句改成介紹現有看板的位置與尺寸 */}
+      <p class="lead">現有版位：{signage.panel.name}</p>
+      <dl class="specs">
+        {signage.panel.specs.map((sp) => (
+          <div class="card spec"><dt>{sp.t}</dt><dd>{sp.d}</dd></div>
+        ))}
+      </dl>
       <ul class="grid c3 aud">
         {signage.audiences.map((a) => (
           <li class="card reveal"><h3>{a.t}</h3><p>{a.d}</p></li>
         ))}
       </ul>
+      {/* 2026-12-14 Kelly：三張卡片下加看板實體照片。目前沒有實景照，先放待補框，只能換成真實照片 */}
+      <div class="panel-photo"><ImgSlot label={`${signage.panel.name}實景照片（需真實照片）`} ratio="16 / 9" /></div>
       {/* 2026-12-14 Kelly：做成流程圖。電腦版四步橫排、節點之間有箭頭；手機版直排、箭頭朝下 */}
       <h3 class="sub">從詢價到上刊</h3>
       <ol class="flow">
@@ -51,7 +60,8 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
           </li>
         ))}
       </ol>
-      <p class="muted fee">價格依檔位、刊登天數與時段而定，將於確認檔期時提供報價。</p>
+      {/* 2026-12-14 Kelly：價格說明刪掉，改成「立即詢價」按鈕 */}
+      <div class="flow-cta"><a class="btn btn-primary" href="/contact?service=數位看板">立即詢價</a></div>
     </div>
   </section>
 
@@ -97,7 +107,16 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
 </Base>
 <style>
   .aud, .items, .steps { list-style: none; padding: 0; }
-  .aud { margin: 24px 0 16px; }
+  .aud { margin: 16px 0 16px; }
+  /* 看板規格：位置／尺寸／解析度 */
+  .specs { display: grid; gap: 12px; margin: 20px 0 0; }
+  @media (min-width: 720px) { .specs { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .spec { margin: 0; padding: 16px 20px; }
+  .spec dt { font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: var(--teal-ink); }
+  .spec dd { margin: 4px 0 0; font-size: 1.1rem; font-weight: 600; color: var(--heading); }
+  .panel-photo { margin-top: 16px; }
+  .flow-cta { margin-top: 32px; display: flex; justify-content: center; }
+  .flow-cta .btn { padding: 14px 40px; }
   .aud h3, .items h3, .steps h3 { margin: 6px 0 4px; }
   .items { margin: 0; }
   .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
