@@ -1,0 +1,116 @@
+---
+// 2026-12-14 Kelly：數位看板。併入原霖境數位媒體網站的戶外 LED 廣告，並新增 LED 螢幕安裝；
+// 對象放寬到一般品牌；公司只寫格霖；價格、尺寸、曝光人數等數字業主確認前不放，聯絡一律走預約諮詢。細項在 site.ts 的 signage
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import ImgSlot from '../components/ImgSlot.astro';
+import Todo from '../components/Todo.astro';
+import { services, signage } from '../data/site';
+import { breadcrumb, faqSchema } from '../data/schema';
+
+const s = services.find((x) => x.href === '/signage')!;
+const title = s.title;
+const description = '好境的數位看板服務：桃園藝文特區中正路大型弧形 LED 看板廣告刊登，以及室內 LED 螢幕、戶外 LED 招牌與大型看板的安裝與維修保養。';
+---
+<Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/signage' }]), faqSchema(signage.faqs)]}>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>{s.headline}</h1>
+      <p class="answer">好境的數位看板服務包含兩部分：戶外 LED 看板的廣告刊登，以及室內外 LED 螢幕與招牌的安裝。自選點、檔期、素材到上刊回報，或自規劃、安裝到維修保養，皆由同一窗口負責。</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn-primary" href="/contact?service=數位看板">詢問檔期與報價</a>
+        <a class="btn btn-ghost" href="#install">LED 螢幕安裝</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="wrap"><ImgSlot label="桃園藝文特區中正路大型弧形 LED 看板實景（需真實照片）" ratio="21 / 9" /></div>
+  </section>
+
+  <section class="section" id="ads">
+    <div class="wrap">
+      <div class="eyebrow">01</div>
+      <h2>戶外 LED 看板廣告</h2>
+      <p class="lead">{s.question}</p>
+      <ul class="grid c3 aud">
+        {signage.audiences.map((a) => (
+          <li class="card reveal"><h3>{a.t}</h3><p>{a.d}</p></li>
+        ))}
+      </ul>
+      <ol class="grid c2 items">
+        {signage.adFeatures.map((it, i) => (
+          <li class="card reveal">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{it.t}</h3>
+            <p>{it.d}</p>
+          </li>
+        ))}
+      </ol>
+      <h3 class="sub">從詢價到上刊</h3>
+      <ol class="steps">
+        {signage.adSteps.map((st, i) => (
+          <li class="reveal"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{st.t}</h3><p>{st.d}</p></li>
+        ))}
+      </ol>
+      <p class="muted fee">價格依檔位、刊登天數與時段而定，將於確認檔期時提供報價。</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="install">
+    <div class="wrap">
+      <div class="eyebrow">02</div>
+      <h2>LED 螢幕安裝</h2>
+      <p class="lead">店面、診所與建築外牆的 LED 螢幕，自規劃、安裝到維修保養</p>
+      <ol class="grid c2 items">
+        {signage.install.map((it, i) => (
+          <li class="card reveal">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{it.t}</h3>
+            <p>{it.d}</p>
+          </li>
+        ))}
+      </ol>
+      <Todo title="安裝細節待業主提供" items={signage.installTodo} />
+      <p class="muted fee">費用與工期依場地、尺寸與規格而定，將於現場評估後報價。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>數位看板案例</h2>
+      <p class="lead">案例經客戶同意後公開</p>
+      <div class="grid c3">
+        <ImgSlot label="數位看板案例一" ratio="4 / 3" />
+        <ImgSlot label="數位看板案例二" ratio="4 / 3" />
+        <ImgSlot label="數位看板案例三" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>常見問答</h2>
+      <Faq items={signage.faqs} />
+    </div>
+  </section>
+
+  <Cta body="請告知刊登期間、預算或安裝場地，我們將於一個工作天內與您聯繫" />
+</Base>
+<style>
+  .aud, .items, .steps { list-style: none; padding: 0; }
+  .aud { margin: 24px 0 16px; }
+  .aud h3, .items h3, .steps h3 { margin: 6px 0 4px; }
+  .items { margin: 0; }
+  .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
+  .items li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sub { font-size: 1.15rem; margin: 48px 0 16px; }
+  .steps { display: grid; gap: 16px; margin: 0; counter-reset: none; }
+  .steps li { border-left: 2px solid var(--line); padding: 4px 0 4px 18px; }
+  .steps p { margin: 0; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1080px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .fee { margin: 24px 0 0; font-size: .95rem; }
+  #install :global(.todo) { margin-top: 24px; }
+</style>

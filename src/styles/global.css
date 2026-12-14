@@ -86,7 +86,8 @@ p { margin: 0 0 1em; }
 .nav-links { display: none; gap: 4px; }
 .nav-links a { padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--ink-2); font-size: .95rem; }
 /* 2026-12-01 Kelly：滑過與所在頁只變字色，不留底色 */
-.nav-links a { transition: color .2s; }
+.nav-links a { transition: color .2s; white-space: nowrap; }  /* 2026-12-14 導覽變 7 項，避免四個字被擠成兩行 */
+@media (max-width: 1279px) { .nav-links a { padding: 8px 10px; } }
 .nav-links a:hover { color: var(--brand-deep); }
 .nav-links a[aria-current="page"] { color: var(--brand); font-weight: 600; }
 /* 頁首「預約諮詢」按鈕跟左邊選單項目同字級、同內距、同高（2026-12-01 Kelly） */

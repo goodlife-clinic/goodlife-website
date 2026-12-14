@@ -18,7 +18,8 @@ import svcBranding from '../assets/photos/svc-branding.jpg';
 import svcInterior from '../assets/photos/svc-interior.jpg';
 import svcMarketing from '../assets/photos/svc-marketing.jpg';
 // 四大服務代表圖（2026-12-01 Kelly 提供的示意圖，圖片需求 #18–21）
-const svcPhoto: Record<string, { src: ImageMetadata; alt: string }> = {
+// 2026-12-14 數位看板還沒有照片，用 ImgSlot（版位實景要真實照片）
+const svcPhoto: Record<string, { src: ImageMetadata; alt: string } | undefined> = {
   '/system': { src: svcSystem, alt: '櫃台人員在電腦上操作預約排程畫面的示意圖' },
   '/branding': { src: svcBranding, alt: '品牌色票、名片與 Logo 草稿攤在桌上的示意圖' },
   '/interior': { src: svcInterior, alt: '木質格柵與間接照明的診所櫃台空間示意圖' },
@@ -71,7 +72,7 @@ const homeFaqs = companyFaqs;
             <p class="sp-story">{s.story}</p>
             <a class="sp-btn" href={s.href}>了解{s.title}</a>
           </div>
-          <div class="sp-media"><Photo src={svcPhoto[s.href].src} alt={svcPhoto[s.href].alt} /></div>
+          <div class="sp-media">{svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}</div>
         </div>
       </section>
     ))}
@@ -99,11 +100,12 @@ const homeFaqs = companyFaqs;
 
   <section class="section alt">
     <div class="wrap">
-      <div class="sec-head"><h2>四大服務</h2><p class="lead">各項服務內容詳見專頁</p></div>
-      <div class="grid c4">
+      {/* 2026-12-14 加入數位看板，標題由「四大服務」改為「服務項目」，五張卡片 */}
+      <div class="sec-head"><h2>服務項目</h2><p class="lead">各項服務內容詳見專頁</p></div>
+      <div class="grid svc-grid">
         {services.map((s) => (
           <a class="card svc reveal" href={s.href}>
-            <Photo src={svcPhoto[s.href].src} alt={svcPhoto[s.href].alt} sizes="(min-width: 1080px) 300px, 100vw" />
+            {svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} sizes="(min-width: 1180px) 240px, 100vw" /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}
             <span class="tag">{s.title}</span>
             <h3>{s.headline}</h3>
             <p>{s.question}</p>
@@ -208,6 +210,10 @@ const homeFaqs = companyFaqs;
   .sp2 { --bg: var(--brand-deep); --bg2: color-mix(in srgb, var(--brand-deep) 55%, var(--teal-ink)); }
   .sp3 { --bg: var(--teal-ink); --bg2: color-mix(in srgb, var(--teal-ink) 60%, var(--brand-deep)); }
   .sp4 { --bg: var(--brand); --bg2: color-mix(in srgb, var(--brand) 55%, var(--teal-ink)); }
+  .sp5 { --bg: var(--heading); --bg2: color-mix(in srgb, var(--heading) 55%, var(--teal-ink)); }
+  /* 服務卡片 5 張：手機一欄、平板兩欄（第 5 張占整排）、寬螢幕一排 5 張 */
+  @media (min-width: 720px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } .svc-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (min-width: 1180px) { .svc-grid { grid-template-columns: repeat(5, 1fr); } .svc-grid > :last-child:nth-child(odd) { grid-column: auto; } }
   /* 背景直線格線 2026-12-01 Kelly 要求刪除 */
   /* 內框細線也一起刪（同上） */
   .sp-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 96px; pointer-events: none; }
