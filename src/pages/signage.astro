@@ -109,11 +109,14 @@ const description = '好境的數位看板服務：桃園藝文特區中正路�
   .aud, .items, .steps { list-style: none; padding: 0; }
   .aud { margin: 16px 0 16px; }
   /* 看板規格：位置／尺寸／解析度 */
-  .specs { display: grid; gap: 12px; margin: 20px 0 0; }
-  @media (min-width: 720px) { .specs { grid-template-columns: 1.4fr 1fr 1fr; } }
-  .spec { margin: 0; padding: 16px 20px; }
-  .spec dt { font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: var(--teal-ink); }
-  .spec dd { margin: 4px 0 0; font-size: 1.1rem; font-weight: 600; color: var(--heading); }
+  /* 2026-12-14 Kelly：三格均分（跟下方客群卡片對齊），深藍底強調 */
+  .specs { display: grid; gap: 16px; margin: 20px 0 0; }
+  @media (min-width: 720px) { .specs { grid-template-columns: repeat(3, 1fr); } }
+  .spec { margin: 0; padding: 22px 24px; border: 0; color: var(--surface);
+    background: radial-gradient(80% 120% at 100% 100%, color-mix(in srgb, var(--teal) 35%, transparent), transparent 70%), var(--heading);
+    box-shadow: 0 12px 28px -16px var(--heading); }
+  .spec dt { font-size: .85rem; font-weight: 700; letter-spacing: .12em; color: var(--teal); }
+  .spec dd { margin: 6px 0 0; font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 700; line-height: 1.4; color: var(--surface); }
   .panel-photo { margin-top: 16px; }
   .flow-cta { margin-top: 32px; display: flex; justify-content: center; }
   .flow-cta .btn { padding: 14px 40px; }
