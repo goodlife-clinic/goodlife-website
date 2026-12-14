@@ -13,10 +13,10 @@ import { breadcrumb } from '../data/schema';
 const title = '場域裝修';
 const description = `場域裝修是好境的本業：${brand.company}為系統櫃工廠，桃園龜山自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。`;
 const how = [
-  { t: '自有工廠', d: '桃園龜山自有工廠，結合全自動設備與木工技術。' },
+  { t: brand.company, d: '桃園龜山自有工廠，結合全自動設備與木工技術。' },  // 2026-12-14 Kelly：第一格標題放格霖名稱
   { t: '從設計到安裝', d: '設計、工廠加工與現場安裝皆由同一團隊負責。' },
   { t: '進口板材原廠直送', d: '系統板材由原廠直送工廠，統一加工。' },
-  { t: '特殊工藝工廠統一製作', d: '格柵板、弧形門板、門組等特殊工藝，於工廠統一製作。' },
+  { t: '特殊工藝工廠統一製作', d: '格柵板、弧形門板與門組。' },  // 2026-12-14 Kelly：縮成一行
 ];
 // 格霖官網公開的數字（2026-12-01 Kelly），不要自己加新數字
 const experience = [
@@ -27,9 +27,8 @@ const experience = [
 <Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/interior' }])]}>
   <header class="page-head">
     <div class="wrap">
-      <h1>本業是裝修</h1>
-      {/* 更新日期 2026-12-01 Kelly 要求全站刪除 */}
-      <p class="answer">場域裝修是好境的本業。經營好境的<strong>{brand.company}</strong>為系統櫃工廠，於桃園龜山設有自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。</p>
+      {/* 2026-12-14 Kelly：原「本業是裝修」改掉；「醫美診所」也刪掉。開頭說明移到下方「自有工廠」區塊 */}
+      <h1>設計與裝修</h1>
     </div>
   </header>
 
@@ -60,8 +59,10 @@ const experience = [
   <section class="section alt">
     <div class="wrap">
       <h2>自有工廠</h2>
+      <p class="lead">場域裝修是好境的本業。經營好境的<strong>{brand.company}</strong>為系統櫃工廠，於桃園龜山設有自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。</p>
       <div class="grid c4">
-        {how.map((h) => <div class="card reveal"><h3>{h.t}</h3><p>{h.d}</p></div>)}
+        {/* 2026-12-14 Kelly：第一格（格霖）跳色 */}
+        {how.map((h, i) => <div class:list={['card reveal', { hl: i === 0 }]}><h3>{h.t}</h3><p>{h.d}</p></div>)}
       </div>
       <div class="grid c2" style="margin-top:24px">
         <ImgSlot label="桃園龜山工廠外觀" ratio="4 / 3" />
@@ -107,10 +108,17 @@ const experience = [
   .exp h2::after { content: ''; display: block; width: 56px; height: 2px; margin: 18px auto 0;
     background: color-mix(in srgb, var(--surface) 70%, transparent); }
   .exp-lead { margin: 16px 0 0; color: color-mix(in srgb, var(--surface) 80%, transparent); }
-  .exp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
-  .exp-card { border: 1px solid color-mix(in srgb, var(--surface) 55%, transparent); padding: 56px 16px; }
-  .exp-card b { display: block; font-family: var(--sans); font-weight: 700; font-size: clamp(3.2rem, 8vw, 5.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  /* 2026-12-14 Kelly：數字卡太大、框起來很怪 → 拿掉外框、縮小，兩個數字並排置中 */
+  .exp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; gap: 24px; margin-top: 32px; }
+  .exp-card { padding: 8px 16px; }
+  .exp-card b { display: block; font-family: var(--sans); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
   .exp-card small { font-size: .8em; }
-  .exp-card > span { display: block; margin-top: 14px; font-size: 1.15rem; letter-spacing: .2em; }
-  @media (max-width: 560px) { .exp { padding: 56px 0; } .exp-grid { gap: 12px; } .exp-card { padding: 32px 8px; } }
+  .exp-card > span { display: block; margin-top: 10px; font-size: 1rem; letter-spacing: .2em; color: color-mix(in srgb, var(--surface) 85%, transparent); }
+  @media (max-width: 560px) { .exp { padding: 56px 0; } .exp-grid { gap: 12px; } .exp-card { padding: 8px; } }
+  /* 第一格（格霖）跳色：深藍漸層底、白字 */
+  .card.hl { border: 0; color: var(--surface);
+    background: radial-gradient(80% 120% at 100% 100%, color-mix(in srgb, var(--teal) 35%, transparent), transparent 70%), var(--heading);
+    box-shadow: 0 12px 28px -16px var(--heading); }
+  .card.hl h3 { color: var(--surface); }
+  .card.hl p { color: color-mix(in srgb, var(--surface) 82%, transparent); }
 </style>

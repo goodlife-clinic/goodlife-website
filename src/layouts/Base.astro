@@ -76,16 +76,21 @@ const schemas = [org, site, ...jsonld];
     <nav class="nav-links" aria-label="主要導覽">
       {nav.map((n) => <a href={n.href} aria-current={path === n.href || path.startsWith(n.href + '/') ? 'page' : undefined}>{n.label}</a>)}
     </nav>
+    {/* 2026-12-14 Kelly：導覽列不放「預約諮詢」，改成懸浮在頁面左下角（見 .float-contact） */}
     <div style="display:flex;gap:8px;align-items:center">
-      <a class="btn btn-primary" href="/contact">預約諮詢</a>
       <span class="nav-menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="開啟選單">☰</button></span>
     </div>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="手機選單">
     {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    {/* 導覽列縮小時「預約諮詢」按鈕會收起來，選單裡也要能點到 */}
+    <a class="menu-cta" href="/contact">預約諮詢</a>
   </nav>
 
   <main id="main"><slot /></main>
+
+  {/* 懸浮「預約諮詢」：全站左下角；預約諮詢頁本身不放，頁面自己有懸浮按鈕（如數位看板）時由 CSS 隱藏 */}
+  {path !== '/contact' && <a class="btn btn-primary float-contact" href="/contact">預約諮詢</a>}
 
   <footer class="footer">
     <div class="wrap footer-grid">
@@ -118,6 +123,26 @@ const schemas = [org, site, ...jsonld];
         var open = menu.classList.toggle('open');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
+      // 2026-12-14 Kelly：往下捲時導覽列縮成 logo＋選單；在頁面最上方或最下方才展開完整導覽
+      var bar = document.querySelector('.nav'), ticking = false;
+      function navState() {
+        ticking = false;
+        var y = window.scrollY, edge = 80;
+        var atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - edge;
+        var compact = y > edge && !atBottom;
+        if (bar.classList.contains('compact') === compact) return;
+        bar.classList.toggle('compact', compact);
+        bar.classList.toggle('expanded', !compact);  // 展開時中間導覽淡入（首次載入不加，避免一進頁就閃）
+        // 展開回完整導覽時（電腦版沒有選單鈕），把開著的選單收起來
+        if (!compact && window.innerWidth >= 1080 && menu.classList.contains('open')) {
+          menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+      if (bar) {
+        window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(navState); } }, { passive: true });
+        window.addEventListener('resize', navState);
+        navState();
+      }
       var els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
       var io = new IntersectionObserver(function (entries) {

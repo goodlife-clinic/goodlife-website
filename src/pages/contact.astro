@@ -5,8 +5,8 @@ import { breadcrumb } from '../data/schema';
 import { brand } from '../data/site';
 
 const title = '預約諮詢';
-const description = '留下聯絡方式與想諮詢的服務：品牌規劃、場域裝修、營運系統、行銷整合。我們將於一個工作天內與您聯繫。';
-const options = ['品牌規劃', '場域裝修', '營運系統', '行銷整合', '一條龍服務'];  // 2026-12-01 Kelly：「一條龍全部」改名
+const description = '留下聯絡方式與想諮詢的服務：品牌規劃、場域裝修、營運系統、行銷整合、數位看板。我們將於一個工作天內與您聯繫。';
+const options = ['品牌規劃', '場域裝修', '營運系統', '行銷整合', '數位看板', '一條龍服務'];  // 2026-12-01 Kelly：「一條龍全部」改名；2026-12-14 加數位看板
 import { pricing } from '../data/site';
 // 2026-12-01 Kelly：營運系統頁的方案卡點下去會帶 ?plan=方案名稱 過來，自動勾好；送出時併進「想諮詢的服務」（API 不用改）
 const plans = pricing.plans.map((p) => ({ name: p.name, price: p.price, from: p.from, popular: p.popular }));
@@ -21,7 +21,7 @@ const plans = pricing.plans.map((p) => ({ name: p.name, price: p.price, from: p.
       </div>
       <form class="card form" id="demo-form" novalidate>
         <label>姓名<input name="name" autocomplete="name" required maxlength="40" /></label>
-        <label>診所名稱（籌備中可填暫定名稱）<input name="clinic" autocomplete="organization" required maxlength="80" /></label>
+        <label>診所或公司名稱（籌備中可填暫定名稱）<input name="clinic" autocomplete="organization" required maxlength="80" /></label>
         <label>手機或 LINE ID<input name="contact" required maxlength="80" /></label>
         {/* 2026-12-01 Kelly：服務也改成跟方案一樣的卡片，選中時漸層外框（可複選） */}
         <fieldset class="plans">
@@ -121,6 +121,12 @@ const plans = pricing.plans.map((p) => ({ name: p.name, price: p.price, from: p.
       if (innerWidth < 900) form.scrollIntoView({ block: 'start' });
     }
   }
+  // 2026-12-14 從數位看板頁過來（?service=數位看板）：自動勾好該服務
+  const svcWant = new URLSearchParams(location.search).get('service');
+  if (svcWant) {
+    const b = form.querySelector<HTMLInputElement>(`input[name="services"][value="${CSS.escape(svcWant)}"]`);
+    if (b) b.checked = true;
+  }
   syncPlan();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -128,7 +134,7 @@ const plans = pricing.plans.map((p) => ({ name: p.name, price: p.price, from: p.
     const need = ['name', 'clinic', 'contact'].filter((k) => !String(fd.get(k) || '').trim());
     if (need.length) {
       msg.className = 'msg err';
-      msg.textContent = '請填姓名、診所名稱與聯絡方式。';
+      msg.textContent = '請填姓名、診所或公司名稱與聯絡方式。';
       return;
     }
     // 複選欄位 Object.fromEntries 只會留最後一個，另外合併

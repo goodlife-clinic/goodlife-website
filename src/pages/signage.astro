@@ -1,0 +1,191 @@
+---
+// 2026-12-14 Kelly：數位看板。併入原霖境數位媒體網站的戶外 LED 廣告，並新增 LED 螢幕安裝；
+// 對象放寬到一般品牌；公司只寫格霖；價格、尺寸、曝光人數等數字業主確認前不放，聯絡一律走預約諮詢。細項在 site.ts 的 signage
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import ImgSlot from '../components/ImgSlot.astro';
+import { services, signage } from '../data/site';
+import { breadcrumb, faqSchema } from '../data/schema';
+
+const s = services.find((x) => x.href === '/signage')!;
+const title = s.title;
+const description = '好境的數位看板服務：桃園藝文特區中正路大型弧形 LED 看板廣告刊登，以及戶外 LED 招牌與大型看板的安裝與維修保養。';
+---
+<Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/signage' }]), faqSchema(signage.faqs)]}>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>{s.headline}</h1>
+      {/* 2026-12-14 Kelly：說明改成一句，簡短具體 */}
+      <p class="answer">桃園中正路大型 LED 看板的廣告刊登，以及戶外 LED 招牌、看板的安裝與維修。</p>
+    </div>
+  </header>
+
+  {/* 2026-12-14 Kelly：「LED 螢幕安裝」按鈕刪掉；「詢問檔期與報價」改成懸浮按鈕，捲動時固定在右下角 */}
+  <a class="btn btn-primary float-cta" href="/contact?service=數位看板">詢問檔期與報價</a>
+
+  <section class="section tight">
+    <div class="wrap"><ImgSlot label="數位看板主視覺圖" ratio="21 / 9" /></div>
+  </section>
+
+  <section class="section" id="ads">
+    <div class="wrap">
+      <div class="eyebrow">01</div>
+      <h2>戶外 LED 看板廣告</h2>
+      {/* 2026-12-14 Kelly：原本的問句改成介紹現有看板的位置與尺寸 */}
+      <p class="lead">現有版位：{signage.panel.name}</p>
+      <dl class="specs">
+        {signage.panel.specs.map((sp) => (
+          <div class="card spec"><dt>{sp.t}</dt><dd>{sp.d}</dd></div>
+        ))}
+      </dl>
+      <ul class="grid c3 aud">
+        {signage.audiences.map((a) => (
+          <li class="card reveal"><h3>{a.t}</h3><p>{a.d}</p></li>
+        ))}
+      </ul>
+      {/* 2026-12-14 Kelly：三張卡片下加看板實體照片。目前沒有實景照，先放待補框，只能換成真實照片 */}
+      <div class="panel-photo"><ImgSlot label={`${signage.panel.name}實景照片（需真實照片）`} ratio="16 / 9" /></div>
+      {/* 2026-12-14 Kelly：做成流程圖。電腦版四步橫排、節點之間有箭頭；手機版直排、箭頭朝下 */}
+      <h3 class="sub">從詢價到上刊</h3>
+      <ol class="flow">
+        {signage.adFlow.map((st, i) => (
+          <li class="flow-step reveal" style={`--i:${i}`}>
+            <span class="flow-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>            <div class="card flow-card">
+              <h3>{st.t}</h3>
+              <p>{st.d}</p>
+              <p class="flow-note">{st.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {/* 2026-12-14 Kelly：價格說明刪掉，改成「立即詢價」按鈕 */}
+      <div class="flow-cta"><a class="btn btn-primary" href="/contact?service=數位看板">立即詢價</a></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="install">
+    <div class="wrap">
+      <div class="eyebrow">02</div>
+      <h2>LED 螢幕安裝</h2>
+      {/* 2026-12-14 Kelly：改成店家想安裝的情境敘述 */}
+      <p class="lead">想在店門口裝一面 LED 招牌，或在外牆掛上大型看板？從現場評估、安裝到日後維修，都交給我們。</p>
+      <ol class="grid c2 items">
+        {signage.install.map((it, i) => (
+          <li class="card reveal">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{it.t}</h3>
+            <p>{it.d}</p>
+          </li>
+        ))}
+      </ol>
+      {/* 2026-12-14 Kelly：待補框換成確認後的安裝說明 */}
+      <dl class="facts">
+        {signage.installFacts.map((f) => (
+          <div class="card fact"><dt>{f.t}</dt><dd>{f.d}</dd></div>
+        ))}
+      </dl>
+      <p class="muted fee">費用與工期依場地、尺寸與規格而定，將於現場評估後報價。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>數位看板案例</h2>
+      <div class="grid c3">
+        <ImgSlot label="數位看板案例一" ratio="4 / 3" />
+        <ImgSlot label="數位看板案例二" ratio="4 / 3" />
+        <ImgSlot label="數位看板案例三" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>常見問答</h2>
+      <Faq items={signage.faqs} />
+    </div>
+  </section>
+
+  <Cta body="請告知刊登期間、預算或安裝場地，我們將於一個工作天內與您聯繫" />
+</Base>
+<style>
+  .aud, .items, .steps { list-style: none; padding: 0; }
+  .aud { margin: 16px 0 16px; }
+  /* 看板規格：位置／尺寸／解析度 */
+  /* 2026-12-14 Kelly：三格均分（跟下方客群卡片對齊），深藍底強調 */
+  .specs { display: grid; gap: 16px; margin: 20px 0 0; }
+  @media (min-width: 720px) { .specs { grid-template-columns: repeat(3, 1fr); } }
+  .spec { margin: 0; padding: 22px 24px; border: 0; color: var(--surface);
+    background: radial-gradient(80% 120% at 100% 100%, color-mix(in srgb, var(--teal) 35%, transparent), transparent 70%), var(--heading);
+    box-shadow: 0 12px 28px -16px var(--heading); }
+  .spec dt { font-size: .85rem; font-weight: 700; letter-spacing: .12em; color: var(--teal); }
+  .spec dd { margin: 6px 0 0; font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 700; line-height: 1.4; color: var(--surface); }
+  .panel-photo { margin-top: 16px; }
+  .flow-cta { margin-top: 32px; display: flex; justify-content: center; }
+  .flow-cta .btn { padding: 14px 40px; }
+  .aud h3, .items h3, .steps h3 { margin: 6px 0 4px; }
+  .items { margin: 0; }
+  .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
+  .items li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sub { font-size: 1.15rem; margin: 48px 0 20px; }
+  /* 流程圖：圓形編號 + 卡片；節點之間用漸層線與箭頭相連 */
+  .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 36px; }
+  /* 2026-12-14 Kelly：手機／平板的數字球對齊卡片垂直中心。--next＝這顆球中心到下一顆球中心的距離（下方 script 依實際高度量），
+     連接線、箭頭都用它定位；沒有 JS 時用「卡片等高」估算 */
+  .flow-step { --next: calc(100% + 36px); position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; }
+  .flow-num { position: relative; z-index: 1; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--surface); background: var(--grad); box-shadow: 0 6px 16px -8px var(--brand); }
+  .flow-card { margin: 0; height: 100%; }
+  .flow-card h3 { margin: 0 0 6px; }
+  .flow-card p { margin: 0; }
+  .flow-note { margin-top: 12px !important; padding-top: 12px; border-top: 1px dashed var(--line); font-size: .9rem; color: var(--teal-ink); }
+  /* 手機：編號之間的直線（2026-12-14 Kelly：線尾三角形箭頭拿掉，只留線） */
+  .flow-step:not(:last-child)::before { content: ''; position: absolute; left: 23px; top: calc(50% + 32px); height: calc(var(--next) - 64px); width: 2px; background: linear-gradient(var(--brand), var(--teal)); }
+  @media (min-width: 980px) {
+    .flow { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .flow-step { grid-template-columns: 1fr; grid-template-rows: 48px 1fr; gap: 16px; align-items: stretch; }
+    /* 電腦：編號之間的橫線 */
+    .flow-step:not(:last-child)::before { left: 56px; right: -20px; top: 23px; width: auto; height: 2px; background: linear-gradient(90deg, var(--brand), var(--teal)); }
+  }
+
+  /* 2026-12-14 Kelly：流程圖動畫。捲到時：編號圓圈彈出 → 卡片浮上 → 連接線畫到下一步。
+     手機每一步捲到才各自播放；電腦四步同時進畫面，用 --i 依序延遲。沒有 JS 或使用者關閉動態效果時直接顯示 */
+  :global(.js) .flow-step.reveal { opacity: 1; transform: none; filter: none; --d: 0s; }
+  :global(.js) .flow-step .flow-num { opacity: 0; transform: scale(.3); transition: opacity .35s ease var(--d), transform .6s cubic-bezier(.34, 1.56, .64, 1) var(--d); }
+  :global(.js) .flow-step .flow-card { opacity: 0; transform: translateY(18px); transition: opacity .6s ease calc(var(--d) + .15s), transform .6s ease calc(var(--d) + .15s); }
+  :global(.js) .flow-step::before { transform: scaleY(0); transform-origin: top; transition: transform .7s ease-in-out calc(var(--d) + .35s); }
+  :global(.js) .flow-step.in .flow-num { opacity: 1; transform: none; }
+  :global(.js) .flow-step.in .flow-card { opacity: 1; transform: none; }
+  :global(.js) .flow-step.in::before { transform: none; }
+  @media (min-width: 980px) {
+    :global(.js) .flow-step.reveal { --d: calc(var(--i) * .55s); }
+    :global(.js) .flow-step::before { transform: scaleX(0); transform-origin: left; }
+  }
+  /* 2026-12-14 Kelly：循環的光圈、移動光點都不要，只留進場動畫 */
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .flow-step .flow-num, :global(.js) .flow-step .flow-card, :global(.js) .flow-step::before { opacity: 1; transform: none; transition: none; }
+  }
+  .fee { margin: 24px 0 0; font-size: .95rem; }
+  .facts { display: grid; gap: 16px; margin: 16px 0 0; }
+  @media (min-width: 720px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1080px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+  .fact { margin: 0; padding: 18px 22px; border-top: 3px solid var(--teal); }
+  .fact dt { font-size: .85rem; font-weight: 700; letter-spacing: .1em; color: var(--teal-ink); }
+  .fact dd { margin: 6px 0 0; font-weight: 600; color: var(--heading); line-height: 1.6; }
+  /* 懸浮詢價按鈕：2026-12-14 Kelly 電腦、手機都置中靠底（用 margin 置中，不佔用 transform，滑鼠移上去的效果不會跑位）；避開 iPhone 底部手勢列 */
+  .float-cta { position: fixed; z-index: 45; left: 0; right: 0; margin-inline: auto; width: fit-content; white-space: nowrap; bottom: calc(24px + env(safe-area-inset-bottom)); padding: 14px 26px; box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--brand) 70%, transparent); animation: float-in .5s ease .6s both; }
+  @media (max-width: 719px) { .float-cta { bottom: calc(16px + env(safe-area-inset-bottom)); } :global(body) { padding-bottom: 76px; } }  /* 頁尾最後一行不被按鈕蓋住 */
+  @keyframes float-in { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .float-cta { animation: none; } }
+</style>
+<script>
+  // 流程圖（手機／平板直排）：量每顆數字球中心到下一顆的距離，寫進 --next，讓連接線剛好接到下一顆球
+  const steps = [...document.querySelectorAll<HTMLElement>('.flow-step')];
+  const center = (el: Element) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+  const measure = () => steps.forEach((s, i) => {
+    const n = steps[i + 1];
+    if (n) s.style.setProperty('--next', `${center(n.querySelector('.flow-num')!) - center(s.querySelector('.flow-num')!)}px`);
+  });
+  measure();
+  if (steps[0] && 'ResizeObserver' in window) new ResizeObserver(measure).observe(steps[0].parentElement!);
+</script>
