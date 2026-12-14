@@ -100,10 +100,9 @@ const schemas = [org, site, ...jsonld];
       )}
       {path !== '/contact' && (
         <a class="dock-btn dock-form" href="/contact" aria-label="預約諮詢表單">
-          {/* 2026-12-14 Kelly：表單圖示改成 3D 星星（五角星切成十個面，亮面／暗面交錯做出立體感） */}
-          <svg class="star3d" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
-            <path class="lt" d="M12 12 9.77 8.93 12 3Z M12 12 14.23 8.93 20.56 9.22Z M12 12 15.61 13.17 17.29 19.28Z M12 12 12 15.8 6.71 19.28Z M12 12 8.39 13.17 3.44 9.22Z" />
-            <path class="dk" d="M12 12 12 3 14.23 8.93Z M12 12 20.56 9.22 15.61 13.17Z M12 12 17.29 19.28 12 15.8Z M12 12 6.71 19.28 8.39 13.17Z M12 12 3.44 9.22 9.77 8.93Z" />
+          {/* 2026-12-14 Kelly：表單圖示改成平面四芒星（不要立體） */}
+          <svg class="star4" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path fill="currentColor" d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z" />
           </svg>
           <span class="dock-tip">預約諮詢</span>
         </a>
