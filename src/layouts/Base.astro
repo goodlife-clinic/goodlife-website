@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { brand, nav, services } from '../data/site';
+import ChannelLogo from '../components/ChannelLogo.astro';
 
 interface Props {
   title: string;
@@ -76,7 +77,7 @@ const schemas = [org, site, ...jsonld];
     <nav class="nav-links" aria-label="主要導覽">
       {nav.map((n) => <a href={n.href} aria-current={path === n.href || path.startsWith(n.href + '/') ? 'page' : undefined}>{n.label}</a>)}
     </nav>
-    {/* 2026-12-14 Kelly：導覽列不放「預約諮詢」，改成懸浮在頁面左下角（見 .float-contact） */}
+    {/* 2026-12-14 Kelly：導覽列不放「預約諮詢」，改成懸浮在頁面左下角（見 .float-dock） */}
     <div style="display:flex;gap:8px;align-items:center">
       <span class="nav-menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="開啟選單">☰</button></span>
     </div>
@@ -89,8 +90,26 @@ const schemas = [org, site, ...jsonld];
 
   <main id="main"><slot /></main>
 
-  {/* 懸浮「預約諮詢」：全站左下角；預約諮詢頁本身不放，頁面自己有懸浮按鈕（如數位看板）時由 CSS 隱藏 */}
-  {path !== '/contact' && <a class="btn btn-primary float-contact" href="/contact">預約諮詢</a>}
+  {/* 2026-12-14 Kelly：左下角兩顆圓泡泡上下疊：上＝官方 LINE（brand.lineUrl 空白時不顯示），下＝預約諮詢表單（預約諮詢頁本身不放） */}
+  {(brand.lineUrl || path !== '/contact') && (
+    <div class="float-dock">
+      {brand.lineUrl && (
+        <a class="dock-btn dock-line" href={brand.lineUrl} target="_blank" rel="noopener" aria-label="加入好境官方 LINE">
+          <ChannelLogo name="line" size={56} /><span class="dock-tip">官方 LINE</span>
+        </a>
+      )}
+      {path !== '/contact' && (
+        <a class="dock-btn dock-form" href="/contact" aria-label="預約諮詢表單">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3.5h6a1 1 0 0 1 1 1V6H8V4.5a1 1 0 0 1 1-1Z" />
+            <path d="M16 5h1.5A1.5 1.5 0 0 1 19 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5v-12A1.5 1.5 0 0 1 6.5 5H8" />
+            <path d="M9 11h6M9 15h4" />
+          </svg>
+          <span class="dock-tip">預約諮詢</span>
+        </a>
+      )}
+    </div>
+  )}
 
   <footer class="footer">
     <div class="wrap footer-grid">

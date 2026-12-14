@@ -105,9 +105,20 @@ p { margin: 0 0 1em; }
 .nav.compact .nav-menu { display: inline-flex; }
 .nav.expanded .nav-links { animation: nav-fade .45s ease .2s backwards; }
 /* 2026-12-14 Kelly：「預約諮詢」從導覽列移出，改懸浮在頁面左下角 */
-.float-contact { position: fixed; z-index: 45; left: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); padding: 12px 26px; box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--brand) 70%, transparent); }
-body:has(.float-cta) .float-contact { display: none; }  /* 頁面已有自己的懸浮按鈕（數位看板） */
-@media (max-width: 719px) { .float-contact { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); } body:has(.float-contact) { padding-bottom: 72px; } }
+/* 2026-12-14 Kelly：改成兩顆圓泡泡上下疊（上 LINE、下表單 icon）；滑過在右側出現文字標籤 */
+.float-dock { position: fixed; z-index: 45; left: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.dock-btn { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.dock-btn:hover { transform: translateY(-2px); }
+.dock-line { box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--c-line) 75%, transparent); }
+.dock-form { color: var(--surface); background: linear-gradient(135deg, var(--brand-deep), var(--brand) 50%, var(--brand-bright)); box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--brand) 75%, transparent); }
+.dock-tip { position: absolute; left: calc(100% + 10px); top: 50%; translate: -6px -50%; padding: 6px 12px; border-radius: 999px; white-space: nowrap; font-size: .88rem; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; }
+.dock-btn:hover .dock-tip, .dock-btn:focus-visible .dock-tip { opacity: 1; translate: 0 -50%; }
+@media (max-width: 719px) {
+  .float-dock { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); gap: 8px; }
+  .dock-btn { width: 50px; height: 50px; }
+  .dock-line .ch { width: 50px !important; height: 50px !important; }
+  body:has(.float-dock) { padding-bottom: 76px; }
+}
 @keyframes nav-drop {
   0% { transform: scale(1, 1); }
   35% { transform: scale(.94, 1.12); }

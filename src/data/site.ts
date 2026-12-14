@@ -9,6 +9,8 @@ export const brand = {
   systemName: '好境醫美診所營運系統',
   company: '格霖永續科技有限公司',
   url: 'https://goodlife-clinic.tw',
+  // 官方 LINE 連結（2026-12-14 Kelly 待提供，例如 https://lin.ee/xxxx）。空白時左下角的 LINE 泡泡不顯示
+  lineUrl: '',
   tagline: '從品牌、裝修、系統到行銷，一條龍開一間醫美診所',
   description:
     'GoodLife 好境品牌顧問為台灣自費醫美診所提供一條龍服務：品牌規劃、場域裝修、營運與會計系統、行銷整合。本業是格霖永續科技的系統櫃工廠，桃園龜山自有工廠，裝修從設計、加工到安裝一條龍。',
