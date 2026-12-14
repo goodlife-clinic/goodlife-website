@@ -1,32 +1,46 @@
 ---
 // 業主 2026-11-06：關於我們。公司資料取自格霖官網 glorytech.tw；事業版圖照業主說明
+// 2026-11-30 架構調整：開宗明義本業是裝修（格霖系統櫃工廠），好境改為醫美診所一條龍
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
+import ImgSlot from '../components/ImgSlot.astro';
 import { brand } from '../data/site';
 import { breadcrumb } from '../data/schema';
 
 const title = '關於我們';
-const description = `GoodLife 好境由${brand.company}開發與營運。格霖以系統櫃工廠為人所知，同時經營系統板材、工廠機械、製造業 ERP、職人到府與 GoodLife 好境。`;
+const description = `GoodLife 好境由${brand.company}經營。格霖本業為系統櫃工廠，桃園龜山自有工廠；好境將裝修本業延伸為醫美診所的一條龍服務：品牌規劃、場域裝修、營運系統、行銷整合。`;
 const lines = [
-  { t: '系統櫃工廠', d: '桃園龜山自有工廠，全自動設備加上木工技術，從設計、加工到安裝一條龍。' },
-  { t: '系統板材', d: '進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝在工廠統一製作。' },
+  { t: '系統櫃工廠', d: '桃園龜山自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。' },
+  { t: '系統板材', d: '進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝於工廠統一製作。' },
   { t: '工廠機械', d: '工廠機械設備相關的開發與營運。' },
   { t: '製造業 ERP', d: '為製造業開發的 ERP 管理系統。' },
   { t: '職人到府', d: '職人到府服務的開發與營運。' },
-  { t: 'GoodLife 好境', d: '診所營運系統：預約、結帳、套票、抽成、薪資、庫存與帳務一套跑完。' },
+  { t: 'GoodLife 好境', d: '醫美診所一條龍：品牌規劃、場域裝修、營運系統、行銷整合。' },
+];
+// 2026-11-30 Kelly：參考樂衍「我們的承諾」的形式，先寫抽象版的做法，不做具體承諾
+const principles = [
+  { t: '先了解現場，再規劃執行', d: '先了解院所的目標客群與團隊作業方式，再決定空間、系統與行銷的配合方式。' },
+  { t: '單一窗口，全程負責', d: '自初次諮詢至開業，由同一團隊對接，無須在多家廠商之間協調。' },
+  { t: '只承諾做得到的事', d: '服務範圍、所需時程與費用，皆於開始前說明清楚。' },
 ];
 ---
 <Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/about' }])]}>
   <header class="page-head">
     <div class="wrap">
-      <div class="eyebrow">關於我們</div>
-      <h1>不只是系統櫃工廠</h1>
-      <p class="updated">更新：{brand.updated}</p>
-      <p class="answer">GoodLife 好境由<strong>{brand.company}</strong>開發與營運。外面看到的格霖是一間系統櫃工廠；實際上，格霖同時經營系統板材、工廠機械、製造業 ERP、職人到府，以及 GoodLife 好境診所營運系統。</p>
+      <h1>關於好境</h1>
+      {/* 更新日期 2026-12-01 Kelly 要求全站刪除 */}
+      <p class="answer">GoodLife 好境由<strong>{brand.company}</strong>經營。格霖本業為系統櫃工廠，於桃園龜山設有自有工廠；好境將裝修本業延伸為醫美診所的一條龍服務：品牌規劃、場域裝修、營運系統、行銷整合。</p>
     </div>
   </header>
 
   <section class="section tight">
+    <div class="wrap grid c2">
+      <ImgSlot label="桃園龜山工廠" ratio="4 / 3" />
+      <ImgSlot label="台北展間" ratio="4 / 3" />
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <h2>格霖在做的事</h2>
       <div class="grid c3">
@@ -37,9 +51,18 @@ const lines = [
 
   <section class="section alt">
     <div class="wrap narrow">
-      <h2>為什麼一間工廠會做診所系統</h2>
-      <p class="lead">工廠和診所看起來不一樣，但每天要處理的事很像：接單、排人、用料、收款、算薪資、對帳。格霖本來就在開發製造業 ERP 這類管理系統，再把同樣的能力帶進一間正在營業的醫美診所，跟櫃台、諮詢師、醫師、會計一起把系統磨到能每天用。</p>
-      <p class="lead">我們的做法是：先看現場怎麼做事，再讓系統配合現場，而不是要現場配合系統。</p>
+      <h2>為什麼一條龍</h2>
+      <p class="lead">開設診所時，品牌、裝修、系統與行銷常分由不同廠商執行。格霖擁有自有工廠，並長期投入管理系統開發，好境將上述能力整合於同一團隊，使院所自籌備至開業僅需對接單一窗口。</p>
+      <p class="lead">營運系統於營業中的醫美診所內，與櫃台、諮詢師、醫師及會計共同打磨而成。我們的做法是：先了解現場作業方式，再讓空間與系統配合現場，而非要求現場配合我們。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>我們的做法</h2>
+      <div class="grid c3">
+        {principles.map((p) => <div class="card reveal"><h3>{p.t}</h3><p>{p.d}</p></div>)}
+      </div>
     </div>
   </section>
 
@@ -50,7 +73,7 @@ const lines = [
         <div><dt>公司名稱</dt><dd>{brand.company}</dd></div>
         <div><dt>桃園工廠／展間</dt><dd>桃園市龜山區大華里忠義路二段 240 巷 7 號</dd></div>
         <div><dt>台北展間</dt><dd>臺北市中山區遼寧街 63 巷 30 號地下一樓</dd></div>
-        <div><dt>GoodLife 好境洽詢</dt><dd><a href="/demo">預約展示表單</a></dd></div>
+        <div><dt>洽詢</dt><dd><a href="/contact">預約諮詢表單</a></dd></div>
       </dl>
     </div>
   </section>

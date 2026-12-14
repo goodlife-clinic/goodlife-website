@@ -27,7 +27,7 @@ const jsonld = [breadcrumb([section, { name: d.short, path }]), ...(d.faqs.lengt
       <nav class="crumb" aria-label="麵包屑"><a href="/">首頁</a> / <a href={section.path}>{section.name}</a> / {d.short}</nav>
       <div class="eyebrow">{section.name}</div>
       <h1>{d.title}</h1>
-      <p class="updated">更新：{brand.updated}</p>
+      {/* 更新日期 2026-12-01 Kelly 要求全站刪除 */}
       <p class="answer">{d.answer}</p>
       {sibsTop && (
         <nav class="sibs-top" aria-label={`其他${section.name}`}>

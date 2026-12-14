@@ -1,0 +1,9 @@
+---
+// 圖片素材還沒到之前的占位框（2026-11-30 架構調整）。素材到了換成 <Image>，alt 用中文描述畫面
+interface Props { label: string; ratio?: string }
+const { label, ratio = '16 / 9' } = Astro.props;
+---
+<div class="img-slot" style={`aspect-ratio:${ratio}`} role="img" aria-label={`圖片待補：${label}`}>
+  <b>圖片待補</b>
+  <small>{label}</small>
+</div>

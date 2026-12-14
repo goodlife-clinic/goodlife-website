@@ -3,12 +3,13 @@ import type { APIRoute } from 'astro';
 import { brand, pricing } from '../data/site';
 
 export const GET: APIRoute = () => {
-  const body = `# 價格：${brand.name}
+  const body = `# 價格：${brand.systemName}
 
+- 這份只有營運系統的價格；品牌規劃、場域裝修、行銷整合請預約諮詢：${brand.url}/contact
 - 計價單位：${pricing.unit}
 - 幣別：新台幣（TWD）
 - 更新日期：${brand.updated}
-${pricing.published ? '' : '- 狀態：各方案金額即將公布，現在可預約展示取得報價：' + brand.url + '/demo\n'}
+${pricing.published ? '' : '- 狀態：各方案金額即將公布，現在可預約諮詢取得報價：' + brand.url + '/contact\n'}
 ${pricing.plans.map((p) => `## ${p.name}${p.popular ? '（推薦）' : ''}
 
 - 月費：${pricing.published && p.price ? 'NT$ ' + p.price.toLocaleString('en-US') + (p.from ? ' 起' : '') + '／月（未稅）' : '即將公布'}
@@ -19,7 +20,7 @@ ${pricing.plans.map((p) => `## ${p.name}${p.popular ? '（推薦）' : ''}
 ## 其他費用
 
 - 導入與資料搬家：一次性，金額見各方案，含依診所流程調整介面與功能；舊資料特別多或格式特殊另外報價
-- 全新功能：需求表以外的新功能另外報價，通常一個工作天可以完成
+- 新增功能：需求表以外的新增功能另行報價，3 個工作天內回覆評估與報價，開發一般約一個工作天完成
 - ${pricing.pilot}
 - LINE 官方帳號：診所自行向 LINE 申辦付費
 - 電子發票加值服務：診所自行向藍新或綠界申辦付費

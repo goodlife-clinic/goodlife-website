@@ -1,0 +1,116 @@
+---
+// 2026-11-30 架構調整：場域裝修（全站重點，本業）。工廠與板材說法取自原關於我們頁（業主 2026-11-06 提供）；
+// 服務細項參考樂衍的開業整合模式先寫抽象版，在 site.ts 的 services
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import ImgSlot from '../components/ImgSlot.astro';
+import Photo from '../components/Photo.astro';
+import heroInterior from '../assets/photos/hero-interior.jpg';
+import ServiceItems from '../components/ServiceItems.astro';
+import { brand } from '../data/site';
+import { breadcrumb } from '../data/schema';
+
+const title = '場域裝修';
+const description = `場域裝修是好境的本業：${brand.company}為系統櫃工廠，桃園龜山自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。`;
+const how = [
+  { t: '自有工廠', d: '桃園龜山自有工廠，結合全自動設備與木工技術。' },
+  { t: '從設計到安裝', d: '設計、工廠加工與現場安裝皆由同一團隊負責。' },
+  { t: '進口板材原廠直送', d: '系統板材由原廠直送工廠，統一加工。' },
+  { t: '特殊工藝工廠統一製作', d: '格柵板、弧形門板、門組等特殊工藝，於工廠統一製作。' },
+];
+// 格霖官網公開的數字（2026-12-01 Kelly），不要自己加新數字
+const experience = [
+  { n: 600, t: '施作案例' },
+  { n: 100, t: '配合廠商' },
+];
+---
+<Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/interior' }])]}>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>本業是裝修</h1>
+      {/* 更新日期 2026-12-01 Kelly 要求全站刪除 */}
+      <p class="answer">場域裝修是好境的本業。經營好境的<strong>{brand.company}</strong>為系統櫃工廠，於桃園龜山設有自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。</p>
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="wrap"><Photo src={heroInterior} alt="木質格柵櫃台與候診區的醫美診所空間示意圖" ratio="21 / 9" sizes="(min-width: 1280px) 1248px, 100vw" eager /></div>
+  </section>
+
+  <ServiceItems href="/interior" />
+
+  <!-- 多年經驗：2026-12-01 Kelly 要求，數字取自格霖官網 glorytech.tw 首頁「多年經驗」（施作案例 600+、配合廠商 100+）。
+       是格霖整體（含住宅）的累積，不是醫美診所的件數，文案要寫成格霖的經驗。
+       背景圖先用底色；格霖官網那張是 3D 渲染的住宅客廳，授權來源不明，換成工廠或完工實景照再放 -->
+  <section class="exp" aria-labelledby="exp-title">
+    <div class="wrap">
+      <h2 id="exp-title">多年經驗</h2>
+      <p class="exp-lead">格霖系統櫃工廠歷年累積的施作實績與合作夥伴</p>
+      <div class="exp-grid">
+        {experience.map((e) => (
+          <div class="exp-card reveal">
+            <b><span data-count={e.n}>{e.n}</span><small>+</small></b>
+            <span>{e.t}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>自有工廠</h2>
+      <div class="grid c4">
+        {how.map((h) => <div class="card reveal"><h3>{h.t}</h3><p>{h.d}</p></div>)}
+      </div>
+      <div class="grid c2" style="margin-top:24px">
+        <ImgSlot label="桃園龜山工廠外觀" ratio="4 / 3" />
+        <ImgSlot label="工廠設備與加工現場" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>診所空間案例</h2>
+      <p class="lead">照片經客戶同意後公開</p>
+      <div class="grid c3">
+        <ImgSlot label="櫃台與候診區" ratio="4 / 3" />
+        <ImgSlot label="諮詢室" ratio="4 / 3" />
+        <ImgSlot label="療程室" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>工廠與展間</h2>
+      <dl class="info">
+        <div><dt>桃園工廠／展間</dt><dd>桃園市龜山區大華里忠義路二段 240 巷 7 號</dd></div>
+        <div><dt>台北展間</dt><dd>臺北市中山區遼寧街 63 巷 30 號地下一樓</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <Cta title="預約參觀工廠" body="預約諮詢時請提供院所地點與坪數，我們將於一個工作天內與您聯繫" />
+</Base>
+<style>
+  .info { display: grid; gap: 12px; margin: 0; }
+  .info div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .info dt { color: var(--ink-3); }
+  .info dd { margin: 0; color: var(--ink); }
+  @media (max-width: 560px) { .info div { grid-template-columns: 1fr; gap: 4px; } }
+  /* 多年經驗：深色底、置中標題、兩張外框數字卡（形式參考格霖官網） */
+  .exp { padding: 80px 0; color: var(--surface); text-align: center;
+    background: linear-gradient(135deg, var(--heading), var(--brand-deep)); }
+  .exp h2 { color: var(--surface); margin: 0; letter-spacing: .1em; }
+  .exp h2::after { content: ''; display: block; width: 56px; height: 2px; margin: 18px auto 0;
+    background: color-mix(in srgb, var(--surface) 70%, transparent); }
+  .exp-lead { margin: 16px 0 0; color: color-mix(in srgb, var(--surface) 80%, transparent); }
+  .exp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+  .exp-card { border: 1px solid color-mix(in srgb, var(--surface) 55%, transparent); padding: 56px 16px; }
+  .exp-card b { display: block; font-family: var(--sans); font-weight: 700; font-size: clamp(3.2rem, 8vw, 5.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .exp-card small { font-size: .8em; }
+  .exp-card > span { display: block; margin-top: 14px; font-size: 1.15rem; letter-spacing: .2em; }
+  @media (max-width: 560px) { .exp { padding: 56px 0; } .exp-grid { gap: 12px; } .exp-card { padding: 32px 8px; } }
+</style>

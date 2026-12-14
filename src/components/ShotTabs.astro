@@ -2,6 +2,7 @@
 // 首頁「看真實畫面」：點分頁切換畫面（沒有 JS 時全部依序顯示）
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Laptop from './Laptop.astro';
 
 interface Props { tabs: { label: string; file: string; caption: string }[] }
 const { tabs } = Astro.props;
@@ -14,8 +15,7 @@ const list = tabs.map((t) => ({ ...t, img: all[`../assets/shots/${t.file}.png`]?
   </div>
   {list.map((t, i) => (
     <figure class="panel" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} data-active={i === 0 ? 'true' : 'false'}>
-      <Image src={t.img!} alt={t.caption} quality={92} widths={[720, 1280, 1920, 2496, 2880]} sizes="(min-width: 1280px) 1248px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
-      <figcaption>{t.caption}<span class="muted">　示範診所，資料皆為虛構</span></figcaption>
+      <div class="stage"><Laptop><Image src={t.img!} alt={t.caption} quality={92} widths={[720, 1280, 1920, 2496, 2880]} sizes="(min-width: 1080px) 660px, 70vw" loading={i === 0 ? 'eager' : 'lazy'} /></Laptop></div>
     </figure>
   ))}
 </div>
@@ -24,8 +24,17 @@ const list = tabs.map((t) => ({ ...t, img: all[`../assets/shots/${t.file}.png`]?
   .tab-list button { font: inherit; font-weight: 600; font-size: .95rem; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
   .tab-list button[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: var(--surface); }
   .panel { margin: 0 0 24px; }
-  .panel :global(img) { border-radius: 20px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
-  .panel figcaption { margin-top: 12px; text-align: center; font-size: .93rem; color: var(--ink-2); }
+  /* 2026-12-01 起截圖包在筆電樣機（Laptop.astro）裡，外框樣式在那邊 */
+  /* 2026-12-01 Kelly：筆電縮小一點，後面加半圓色塊 */
+  .panel { max-width: 880px; margin-left: auto; margin-right: auto; }
+  .stage { position: relative; isolation: isolate; padding-top: 2%; }  /* 2026-12-01 Kelly：分頁選單貼近筆電 */
+  /* 半圓比筆電寬：不在這裡裁切（會切掉兩側），改由外層段落 #screens 以畫面寬度裁切 */
+  .stage::before { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 3%; transform: translateX(-50%);
+    width: 112%; aspect-ratio: 2 / 1; border-radius: 999px 999px 0 0;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--brand-bright) 22%, var(--surface)), color-mix(in srgb, var(--teal) 24%, var(--surface))); }
+  /* 2026-12-01 Kelly：手機版半圓縮小一點（原本 112% 會超出畫面兩側） */
+  @media (max-width: 600px) { .stage::before { width: 92%; } }
+  .panel figcaption { margin-top: 18px; text-align: center; font-size: .93rem; color: var(--ink-2); }
   :global(.js) .panel[data-active="false"] { display: none; }
   :global(.js) .panel[data-active="true"] { animation: fadeUp .45s ease; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
