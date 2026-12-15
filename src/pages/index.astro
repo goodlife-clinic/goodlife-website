@@ -102,43 +102,28 @@ const homeFaqs = companyFaqs;
     </div>
   </section>
 
-  <section class="section alt">
+  {/* 2026-12-15：原「服務項目」改名「從 0 到 100」，並接手 #process 錨點（導覽、按鈕「顧問流程」、/process 轉址都連到這裡）；
+       卡片底部按鈕刪除（整張卡片本來就可點） */}
+  <section class="section alt" id="process">
     <div class="wrap">
       {/* 2026-12-14 加入數位看板，標題由「四大服務」改為「服務項目」，五張卡片 */}
-      <div class="sec-head"><h2>服務項目</h2><p class="lead">各項服務內容詳見專頁</p></div>
+      <div class="sec-head"><h2>從 0 到 100</h2><p class="lead">自初次諮詢至正式開業，循序推進</p></div>
       <div class="grid svc-grid">
         {services.map((s) => (
-          <a class="card svc reveal" href={s.href}>
-            {svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} sizes="(min-width: 1180px) 240px, 100vw" /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}
+          <a class="card svc reveal" href={svcLink(s)}>
+            {svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} pos={svcPhoto[s.href]!.pos} sizes="(min-width: 1180px) 240px, 100vw" /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}
             <span class="tag">{s.title}</span>
             <h3>{s.headline}</h3>
             <p>{s.question}</p>
-            <span class="more btn btn-ghost btn-sm">{s.title}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 顧問流程：2026-12-01 Kelly 要求把原本的 /process 頁併到首頁這一區（導覽「顧問流程」連到 /#process），/process 已 301 轉來這裡 -->
-  <section class="section" id="process">
-    <div class="wrap">
-      <div class="sec-head"><h2>從 0 到 100</h2><p class="lead">自初次諮詢至正式開業，循序推進</p></div>
-      <ol class="steps">
-        {processSteps.map((s, i) => (
-          <li class="reveal">
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-            <a class="btn btn-ghost btn-sm" href={s.href}>{i === 0 ? '預約諮詢' : s.t}</a>
-          </li>
-        ))}
-      </ol>
-      <p class="center muted" style="margin-top:28px">各院所的起點不同，實際順序與時程將於初次諮詢時依院所狀況共同規劃。</p>
-    </div>
-  </section>
+  {/* 2026-12-15：原「從 0 到 100」六步驟流程區塊刪除（processSteps 資料仍留給 llms.txt 用）；之後的區塊底色深淺對調，維持交錯 */}
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap"><div class="sec-head"><h2>自有工廠</h2><p class="lead">本業為系統櫃工廠，自設計、加工至安裝皆自行完成</p></div></div>
     <div class="wrap split">
       <div>
@@ -149,7 +134,7 @@ const homeFaqs = companyFaqs;
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="wrap"><div class="sec-head"><h2>營運系統</h2><p class="lead">開業後，以單一系統整合全院營運</p></div></div>
     <div class="wrap split">
       <figure class="shot">
@@ -163,7 +148,7 @@ const homeFaqs = companyFaqs;
     </div>
   </section>
 
-  <section class="section alt" id="faq">
+  <section class="section" id="faq">
     <div class="wrap">
       <div class="sec-head"><h2>常見問答</h2><p class="lead">院長最常提出的問題</p></div>
       <Faq items={homeFaqs} />
@@ -289,17 +274,8 @@ const homeFaqs = companyFaqs;
   .proof-card p { margin: 0; color: var(--ink-2); font-size: .97rem; text-align: left; }
   .proof-note { font-size: .88rem; margin-top: 20px; }
   .svc p { flex: 1; }
-  .more { align-self: flex-start; color: var(--brand-deep); }
 
-  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
-  @media (min-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1080px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
-  .steps li a { margin-top: 12px; align-self: flex-start; }
   #process { scroll-margin-top: 80px; }
-  .steps .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
-  .steps h3 { margin: 6px 0 4px; }
-  .steps p { margin: 0; color: var(--ink-2); font-size: .97rem; flex: 1; }
 
   .split { display: grid; gap: 32px; align-items: center; }
   @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
