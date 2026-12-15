@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { brand, nav, services } from '../data/site';
+import { brand, nav, services, svcLink, svcUrl } from '../data/site';
 import ChannelLogo from '../components/ChannelLogo.astro';
 
 interface Props {
@@ -25,7 +25,7 @@ const org = {
   url: brand.url,
   logo: brand.url + '/brand/logo-square.png',
   description: brand.description,
-  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.body, url: brand.url + s.href } })),
+  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.body, url: svcUrl(s) } })),
 };
 const site = {
   '@context': 'https://schema.org',
@@ -117,7 +117,7 @@ const schemas = [org, site, ...jsonld];
         <p style="margin-top:10px;max-width:28em">{brand.nameZh}。醫美診所一條龍：品牌規劃、場域裝修、營運系統、行銷整合。本業為系統櫃工廠。</p>
       </div>
       <div>
-        {services.map((s) => <a href={s.href}>{s.title}</a>)}
+        {services.map((s) => <a href={svcLink(s)}>{s.title}</a>)}
         <a href="/">顧問流程</a>
         <a href="/about">關於我們</a>
       </div>

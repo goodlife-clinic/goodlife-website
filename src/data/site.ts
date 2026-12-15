@@ -21,6 +21,12 @@ export const brand = {
 
 // 2026-12-01 Kelly：首推系統，營運系統放導覽第一項（頁尾、手機選單同一份）；
 // 同日再改：「顧問流程」放最前面，點了回首頁最上方（原 /process 頁移除；首頁流程區的錨點是 /#process）
+// 2026-12-15：數位看板的按鈕與連結一律連到獨立網站
+export const signageSite = 'https://led.goodlife-clinic.tw/';
+// 服務的連結：有 link（外部網站）就用 link，否則用站內 href。href 仍是各服務的識別（頁面用 href 找資料）
+export const svcLink = (s: { href: string; link?: string }) => s.link ?? s.href;
+export const svcUrl = (s: { href: string; link?: string }) => s.link ?? brand.url + s.href;
+
 export const nav = [
   { href: '/', label: '顧問流程' },
   { href: '/system', label: '營運系統' },
@@ -28,7 +34,8 @@ export const nav = [
   { href: '/interior', label: '場域裝修' },
   { href: '/marketing', label: '行銷整合' },
   // 2026-12-14 Kelly：併入原霖境數位媒體網站（LED 廣告）並新增 LED 螢幕安裝，名稱「數位看板」
-  { href: '/signage', label: '數位看板' },
+  // 2026-12-15：數位看板改連到獨立網站 led.goodlife-clinic.tw（/signage 頁仍保留，只是站內不再連過去）
+  { href: signageSite, label: '數位看板' },
   { href: '/about', label: '關於我們' },
 ];
 
@@ -100,6 +107,7 @@ export const services = [
   // 價格、螢幕尺寸、曝光人數等數字業主確認前不放，一律引導到預約諮詢
   {
     href: '/signage', title: '數位看板',
+    link: signageSite,  // 2026-12-15：連到獨立網站
     en: 'SIGNAGE',
     story: '中正路大型 LED 看板刊登，以及戶外 LED 安裝。',  // 2026-12-14 Kelly：首頁敘述刪減到一行
     headline: 'LED 看板刊登與安裝',  // 2026-12-14 Kelly：原「把品牌放上城市的牆面」太土，改簡短具體

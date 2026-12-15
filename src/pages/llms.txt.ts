@@ -1,7 +1,7 @@
 // /llms.txt：給 AI 讀的站台摘要（格式見 llmstxt.org），內容從 site.ts 產生，和網頁保持一致
 // 2026-11-30 架構調整：改成好境品牌顧問一條龍；系統細節集中在 /system
 import type { APIRoute } from 'astro';
-import { brand, services, processSteps, companyFaqs, faqs, custom } from '../data/site';
+import { brand, services, svcUrl, processSteps, companyFaqs, faqs, custom } from '../data/site';
 
 export const GET: APIRoute = () => {
   const u = (p: string) => brand.url + p;
@@ -16,7 +16,7 @@ export const GET: APIRoute = () => {
 
 ## 四大服務
 
-${services.map((s) => `- [${s.title}](${u(s.href)})：${s.body}`).join('\n')}
+${services.map((s) => `- [${s.title}](${svcUrl(s)})：${s.body}`).join('\n')}
 
 ## 一條龍流程
 

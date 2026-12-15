@@ -7,6 +7,7 @@ GoodLife 好境品牌顧問的官網 https://goodlife-clinic.tw 。Astro 靜態�
 
 - 2026-11-30 架構調整：從單純販售系統，改為**好境一條龍**：品牌規劃、場域裝修、營運系統、行銷整合。
   導覽（2026-12-01 起）：顧問流程 /（回首頁最上方；流程內容在首頁 #process，原 /process 頁已移除並 301 轉到 /#process）、營運系統 /system、品牌規劃 /branding、場域裝修 /interior、行銷整合 /marketing、數位看板 /signage、關於我們 /about；按鈕「預約諮詢」/contact。
+- 2026-12-15：站內所有「數位看板」的連結（導覽、手機選單、首頁兩處、頁尾、llms、結構化標記）改連到獨立網站 https://led.goodlife-clinic.tw/（`site.ts` 的 `signageSite`；服務的 `link` 欄位，連結一律用 `svcLink`/`svcUrl`）。/signage 頁還在，只是站內不再連過去。
 - 2026-12-14 Kelly：併入原霖境數位媒體網站（linscape-media.vercel.app）的戶外 LED 廣告，加上 LED 螢幕安裝，成為第五項服務「數位看板」/signage（內容在 `site.ts` 的 `signage`）。
   對象可寫一般品牌（連鎖品牌、建案、新店與診所開幕）；公司只寫格霖，不寫承衡、霖境；價格、曝光人數業主確認前不放（看板位置、尺寸、解析度 Kelly 已要求放）；聯絡一律走 /contact。安裝只接戶外（室內 LED 螢幕已刪）。
 - 品牌名：**GoodLife 好境**；對外中文：**好境品牌顧問**（2026-12-01 Kelly 由「好境行銷」改名）；營運系統全名：**好境醫美診所營運系統**。標語、英文名待業主確認。

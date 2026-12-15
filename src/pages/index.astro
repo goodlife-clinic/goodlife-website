@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import ImgSlot from '../components/ImgSlot.astro';
-import { brand, services, processSteps, companyFaqs, proofStats } from '../data/site';
+import { brand, services, svcLink, companyFaqs, proofStats } from '../data/site';
 import { faqSchema } from '../data/schema';
 import perfDesktop from '../assets/shots/perf-desktop.png';
 import Laptop from '../components/Laptop.astro';
@@ -70,9 +70,9 @@ const homeFaqs = companyFaqs;
             <h3 id={`svc-${i}`}>{s.title}</h3>
             <p class="sp-sub">{s.headline}</p>
             <p class="sp-story">{s.story}</p>
-            <a class="sp-btn" href={s.href}>了解{s.title}</a>
+            <a class="sp-btn" href={svcLink(s)}>了解{s.title}</a>
           </div>
-          <div class="sp-media">{svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}</div>
+          <div class="sp-media">{svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} pos={svcPhoto[s.href]!.pos} /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}</div>
         </div>
       </section>
     ))}
