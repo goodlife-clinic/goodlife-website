@@ -579,6 +579,8 @@ import voice5 from '../assets/photos/voice-5.webp';
   .sec-key p { color: color-mix(in srgb, var(--surface) 88%, transparent); }
   .sec-fold summary { list-style: none; }
   .sec-fold summary::-webkit-details-marker { display: none; }
+  /* 2026-12-15：電腦版六格高度一致（兩排都跟最高的那格一樣高）；手機一欄、可折疊，不套用 */
+  @media (min-width: 720px) { #security .grid { grid-auto-rows: 1fr; } }
   @media (max-width: 600px) {
     .sec-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
     .sec-fold summary h3 { margin: 0; }
