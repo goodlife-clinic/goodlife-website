@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import ImgSlot from '../components/ImgSlot.astro';
-import { brand, services, processSteps, companyFaqs, proofStats } from '../data/site';
+import { brand, services, svcLink, companyFaqs, proofStats } from '../data/site';
 import { faqSchema } from '../data/schema';
 import perfDesktop from '../assets/shots/perf-desktop.png';
 import Laptop from '../components/Laptop.astro';
@@ -17,13 +17,17 @@ import svcSystem from '../assets/photos/svc-system.jpg';
 import svcBranding from '../assets/photos/svc-branding.jpg';
 import svcInterior from '../assets/photos/svc-interior.jpg';
 import svcMarketing from '../assets/photos/svc-marketing.jpg';
+import svcSignage from '../assets/photos/svc-signage.webp';
+// 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
+import caseLiving from '../assets/photos/case-living.jpg';
 // 四大服務代表圖（2026-12-01 Kelly 提供的示意圖，圖片需求 #18–21）
-// 2026-12-14 數位看板還沒有照片，用 ImgSlot（版位實景要真實照片）
-const svcPhoto: Record<string, { src: ImageMetadata; alt: string } | undefined> = {
+// 2026-12-15 數位看板代表圖：Kelly 提供的示意圖（寬幅，裁成 4:3 時保留右側看板畫面）。版位實景仍要真實照片，不能用這張冒充
+const svcPhoto: Record<string, { src: ImageMetadata; alt: string; pos?: string } | undefined> = {
   '/system': { src: svcSystem, alt: '櫃台人員在電腦上操作預約排程畫面的示意圖' },
   '/branding': { src: svcBranding, alt: '品牌色票、名片與 Logo 草稿攤在桌上的示意圖' },
   '/interior': { src: svcInterior, alt: '木質格柵與間接照明的診所櫃台空間示意圖' },
   '/marketing': { src: svcMarketing, alt: '手機上的診所社群版面與拍攝器材示意圖' },
+  '/signage': { src: svcSignage, alt: '街邊建築外牆上的大型戶外 LED 看板示意圖', pos: '80% center' },
 };
 
 // 系統相關的問答（價格等）留在 /system，首頁只放公司層級的，免得被讀成四項服務的價格
@@ -70,9 +74,9 @@ const homeFaqs = companyFaqs;
             <h3 id={`svc-${i}`}>{s.title}</h3>
             <p class="sp-sub">{s.headline}</p>
             <p class="sp-story">{s.story}</p>
-            <a class="sp-btn" href={s.href}>了解{s.title}</a>
+            <a class="sp-btn" href={svcLink(s)}>了解{s.title}</a>
           </div>
-          <div class="sp-media">{svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}</div>
+          <div class="sp-media">{svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} pos={svcPhoto[s.href]!.pos} /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}</div>
         </div>
       </section>
     ))}
@@ -98,54 +102,39 @@ const homeFaqs = companyFaqs;
     </div>
   </section>
 
-  <section class="section alt">
+  {/* 2026-12-15：原「服務項目」改名「從 0 到 100」，並接手 #process 錨點（導覽、按鈕「顧問流程」、/process 轉址都連到這裡）；
+       卡片底部按鈕刪除（整張卡片本來就可點） */}
+  <section class="section alt" id="process">
     <div class="wrap">
       {/* 2026-12-14 加入數位看板，標題由「四大服務」改為「服務項目」，五張卡片 */}
-      <div class="sec-head"><h2>服務項目</h2><p class="lead">各項服務內容詳見專頁</p></div>
+      <div class="sec-head"><h2>從 0 到 100</h2><p class="lead">自初次諮詢至正式開業，循序推進</p></div>
       <div class="grid svc-grid">
         {services.map((s) => (
-          <a class="card svc reveal" href={s.href}>
-            {svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} sizes="(min-width: 1180px) 240px, 100vw" /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}
+          <a class="card svc reveal" href={svcLink(s)}>
+            {svcPhoto[s.href] ? <Photo src={svcPhoto[s.href]!.src} alt={svcPhoto[s.href]!.alt} pos={svcPhoto[s.href]!.pos} sizes="(min-width: 1180px) 240px, 100vw" /> : <ImgSlot label={`${s.title}代表圖`} ratio="4 / 3" />}
             <span class="tag">{s.title}</span>
             <h3>{s.headline}</h3>
             <p>{s.question}</p>
-            <span class="more btn btn-ghost btn-sm">{s.title}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 顧問流程：2026-12-01 Kelly 要求把原本的 /process 頁併到首頁這一區（導覽「顧問流程」連到 /#process），/process 已 301 轉來這裡 -->
-  <section class="section" id="process">
-    <div class="wrap">
-      <div class="sec-head"><h2>從 0 到 100</h2><p class="lead">自初次諮詢至正式開業，循序推進</p></div>
-      <ol class="steps">
-        {processSteps.map((s, i) => (
-          <li class="reveal">
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-            <a class="btn btn-ghost btn-sm" href={s.href}>{i === 0 ? '預約諮詢' : s.t}</a>
-          </li>
-        ))}
-      </ol>
-      <p class="center muted" style="margin-top:28px">各院所的起點不同，實際順序與時程將於初次諮詢時依院所狀況共同規劃。</p>
-    </div>
-  </section>
+  {/* 2026-12-15：原「從 0 到 100」六步驟流程區塊刪除（processSteps 資料仍留給 llms.txt 用）；之後的區塊底色深淺對調，維持交錯 */}
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap"><div class="sec-head"><h2>自有工廠</h2><p class="lead">本業為系統櫃工廠，自設計、加工至安裝皆自行完成</p></div></div>
     <div class="wrap split">
       <div>
         <p class="lead">經營好境的{brand.company}為系統櫃工廠：於桃園龜山設有自有工廠，結合全自動設備與木工技術；進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝於工廠統一製作。</p>
         <div class="btn-row"><a class="btn btn-ghost" href="/interior">場域裝修</a><a class="btn btn-ghost" href="/about">關於我們</a></div>
       </div>
-      <ImgSlot label="桃園龜山工廠" ratio="4 / 3" />
+      <Photo src={caseLiving} alt="格霖施作的系統櫃實景：木紋收納櫃牆、展示層架與餐廳空間" />
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="wrap"><div class="sec-head"><h2>營運系統</h2><p class="lead">開業後，以單一系統整合全院營運</p></div></div>
     <div class="wrap split">
       <figure class="shot">
@@ -153,13 +142,13 @@ const homeFaqs = companyFaqs;
         <figcaption class="muted">資料為模擬數據。</figcaption>
       </figure>
       <div>
-        <p class="lead">預約、結帳、電子發票、套票儲值金、會計傳票、抽成薪資、庫存與經營報表，彼此自動連動。本系統於琢藝美學診所的日常營運中開發完成：1 個月完成導入，已穩定運作 6 個月，目前有 50 位以上員工每日使用。</p>
+        <p class="lead">預約、結帳、電子發票、套票儲值金、會計傳票、抽成薪資、庫存與經營報表，彼此自動連動。本系統於琢藝美學診所的日常營運中開發完成。</p>
         <div class="btn-row"><a class="btn btn-ghost" href="/system">系統介紹</a><a class="btn btn-ghost" href="/system#story">案例分享</a></div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="faq">
+  <section class="section" id="faq">
     <div class="wrap">
       <div class="sec-head"><h2>常見問答</h2><p class="lead">院長最常提出的問題</p></div>
       <Faq items={homeFaqs} />
@@ -285,17 +274,8 @@ const homeFaqs = companyFaqs;
   .proof-card p { margin: 0; color: var(--ink-2); font-size: .97rem; text-align: left; }
   .proof-note { font-size: .88rem; margin-top: 20px; }
   .svc p { flex: 1; }
-  .more { align-self: flex-start; color: var(--brand-deep); }
 
-  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
-  @media (min-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1080px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
-  .steps li a { margin-top: 12px; align-self: flex-start; }
   #process { scroll-margin-top: 80px; }
-  .steps .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
-  .steps h3 { margin: 6px 0 4px; }
-  .steps p { margin: 0; color: var(--ink-2); font-size: .97rem; flex: 1; }
 
   .split { display: grid; gap: 32px; align-items: center; }
   @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }

@@ -3,7 +3,10 @@
 // 2026-11-30 架構調整：開宗明義本業是裝修（格霖系統櫃工廠），好境改為醫美診所一條龍
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
-import ImgSlot from '../components/ImgSlot.astro';
+import Photo from '../components/Photo.astro';
+// 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
+import caseTvwall from '../assets/photos/case-tvwall.jpg';
+import showroomSamples from '../assets/photos/showroom-samples.jpg';
 import { brand } from '../data/site';
 import { breadcrumb } from '../data/schema';
 
@@ -35,8 +38,8 @@ const principles = [
 
   <section class="section tight">
     <div class="wrap grid c2">
-      <ImgSlot label="桃園龜山工廠" ratio="4 / 3" />
-      <ImgSlot label="台北展間" ratio="4 / 3" />
+      <Photo src={caseTvwall} alt="格霖施作的系統櫃實景：灰色牆面前的懸空弧形電視櫃與間接照明" sizes="(min-width: 720px) 50vw, 100vw" />
+      <Photo src={showroomSamples} alt="格霖板材展間：整面板材樣品牆、格柵板與門組展示" sizes="(min-width: 720px) 50vw, 100vw" />
     </div>
   </section>
 
@@ -50,10 +53,9 @@ const principles = [
   </section>
 
   <section class="section alt">
-    <div class="wrap narrow">
-      <h2>為什麼一條龍</h2>
-      <p class="lead">開設診所時，品牌、裝修、系統與行銷常分由不同廠商執行。格霖擁有自有工廠，並長期投入管理系統開發，好境將上述能力整合於同一團隊，使院所自籌備至開業僅需對接單一窗口。</p>
-      <p class="lead">營運系統於營業中的醫美診所內，與櫃台、諮詢師、醫師及會計共同打磨而成。我們的做法是：先了解現場作業方式，再讓空間與系統配合現場，而非要求現場配合我們。</p>
+    <div class="wrap">  {/* 2026-12-15：內頁區塊標題統一靠左，拿掉置中窄欄 */}
+      <h2>如何做到一條龍服務</h2>
+      <p class="lead">開設診所時，品牌、裝修、系統與行銷常分由不同廠商執行。好境將格霖的裝修與系統開發能力整合於同一團隊，使院所自籌備至開業僅需對接單一窗口。</p>
     </div>
   </section>
 
@@ -81,7 +83,6 @@ const principles = [
   <Cta />
 </Base>
 <style>
-  .narrow { max-width: 46em; }
   .info { display: grid; gap: 12px; margin: 0; }
   .info div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .info dt { color: var(--ink-3); }

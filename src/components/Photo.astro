@@ -4,11 +4,12 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
-interface Props { src: ImageMetadata; alt: string; ratio?: string; note?: string | false; sizes?: string; eager?: boolean }
-const { src, alt, ratio = '4 / 3', note = false, sizes = '(min-width: 1280px) 600px, 100vw', eager = false } = Astro.props;
+// pos：裁切時要保留的位置（object-position），例如寬幅圖裁成 4:3 時指定保留右側。2026-12-15 加
+interface Props { src: ImageMetadata; alt: string; ratio?: string; note?: string | false; sizes?: string; eager?: boolean; pos?: string }
+const { src, alt, ratio = '4 / 3', note = false, sizes = '(min-width: 1280px) 600px, 100vw', eager = false, pos } = Astro.props;
 ---
 <figure class="photo" style={`aspect-ratio:${ratio}`}>
-  <Image src={src} alt={alt} widths={[640, 1024, 1600, 2560].filter((w) => w <= src.width)} sizes={sizes} quality={85} loading={eager ? 'eager' : 'lazy'} />
+  <Image src={src} alt={alt} widths={[640, 1024, 1600, 2560].filter((w) => w <= src.width)} sizes={sizes} quality={85} loading={eager ? 'eager' : 'lazy'} style={pos ? `object-position:${pos}` : undefined} />
   {note && <figcaption class="photo-note">{note}</figcaption>}
 </figure>
 <style>

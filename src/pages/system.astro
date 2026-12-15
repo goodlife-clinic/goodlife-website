@@ -56,7 +56,7 @@ const impact = [
   // 2026-12-01 Kelly：改成 6 個月累積，與紙張、碳排同一期間（每月約 37 小時 × 6 個月 = 約 222 小時）
   { n: '約 222 小時', t: '累積節省工時', src: '依琢藝現場流程估算，每月約 37 小時 × 6 個月' },
 ];
-// 本頁只放五題，其餘在 /faq（「誰看得到病歷」2026-12-01 已搬進 site.ts 的 faqs）
+// 本頁只放三題，其餘在 /faq（「誰看得到病歷」2026-12-01 已搬進 site.ts 的 faqs）
 const topFaqs = topFaqQuestions.map((q) => faqs.find((f) => f.q === q)!).filter(Boolean);
 import Photo from '../components/Photo.astro';
 import zhuoyiLobby from '../assets/photos/zhuoyi-lobby.jpg';
@@ -579,6 +579,8 @@ import voice5 from '../assets/photos/voice-5.webp';
   .sec-key p { color: color-mix(in srgb, var(--surface) 88%, transparent); }
   .sec-fold summary { list-style: none; }
   .sec-fold summary::-webkit-details-marker { display: none; }
+  /* 2026-12-15：電腦版六格高度一致（兩排都跟最高的那格一樣高）；手機一欄、可折疊，不套用 */
+  @media (min-width: 720px) { #security .grid { grid-auto-rows: 1fr; } }
   @media (max-width: 600px) {
     .sec-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
     .sec-fold summary h3 { margin: 0; }
