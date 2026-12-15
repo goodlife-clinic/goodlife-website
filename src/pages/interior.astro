@@ -6,6 +6,9 @@ import Cta from '../components/Cta.astro';
 import ImgSlot from '../components/ImgSlot.astro';
 import Photo from '../components/Photo.astro';
 import heroInterior from '../assets/photos/hero-interior.jpg';
+// 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
+import caseGrille from '../assets/photos/case-grille.jpg';
+import caseDining from '../assets/photos/case-dining.jpg';
 import ServiceItems from '../components/ServiceItems.astro';
 import { brand } from '../data/site';
 import { breadcrumb } from '../data/schema';
@@ -67,8 +70,8 @@ const experience = [
         {how.map((h, i) => <div class:list={['card reveal', { hl: i === 0 }]}><h3>{h.t}</h3><p>{h.d}</p></div>)}
       </div>
       <div class="grid c2" style="margin-top:24px">
-        <ImgSlot label="桃園龜山工廠外觀" ratio="4 / 3" />
-        <ImgSlot label="工廠設備與加工現場" ratio="4 / 3" />
+        <Photo src={caseGrille} alt="格霖施作的系統櫃實景：木紋格柵隔屏與弧形展示龕" sizes="(min-width: 720px) 50vw, 100vw" />
+        <Photo src={caseDining} alt="格霖施作的系統櫃實景：木紋高櫃、灰色電視牆與餐廳空間" sizes="(min-width: 720px) 50vw, 100vw" />
       </div>
     </div>
   </section>
