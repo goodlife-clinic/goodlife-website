@@ -29,6 +29,8 @@ const experience = [
     <div class="wrap">
       {/* 2026-12-14 Kelly：原「本業是裝修」改掉；「醫美診所」也刪掉。開頭說明移到下方「自有工廠」區塊 */}
       <h1>設計與裝修</h1>
+      {/* 2026-12-15：大標下補一段說明（只用服務細項已寫的範圍，不另提自有工廠，避免與下方重複） */}
+      <p class="answer">場域裝修延續品牌規劃，從空間規劃、風格設計、工廠製作到施工驗收，皆由同一團隊完成。</p>
     </div>
   </header>
 
@@ -59,7 +61,7 @@ const experience = [
   <section class="section alt">
     <div class="wrap">
       <h2>自有工廠</h2>
-      <p class="lead">場域裝修是好境的本業。經營好境的<strong>{brand.company}</strong>為系統櫃工廠，於桃園龜山設有自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。</p>
+      {/* 2026-12-15：標題下的說明段落刪除（內容與下方格霖卡片重複） */}
       <div class="grid c4">
         {/* 2026-12-14 Kelly：第一格（格霖）跳色 */}
         {how.map((h, i) => <div class:list={['card reveal', { hl: i === 0 }]}><h3>{h.t}</h3><p>{h.d}</p></div>)}
@@ -101,20 +103,30 @@ const experience = [
   .info dt { color: var(--ink-3); }
   .info dd { margin: 0; color: var(--ink); }
   @media (max-width: 560px) { .info div { grid-template-columns: 1fr; gap: 4px; } }
-  /* 多年經驗：深色底、置中標題、兩張外框數字卡（形式參考格霖官網） */
-  .exp { padding: 80px 0; color: var(--surface); text-align: center;
+  /* 多年經驗：深色底、兩個數字（形式參考格霖官網）。
+     2026-12-15：內頁標題統一靠左後右半邊太空 → 改左右兩欄：左邊標題與說明，右邊數字（中間細線分隔）；手機改上下排 */
+  .exp { padding: 72px 0; color: var(--surface);
     background: linear-gradient(135deg, var(--heading), var(--brand-deep)); }
-  .exp h2 { color: var(--surface); margin: 0; letter-spacing: .1em; }
-  .exp h2::after { content: ''; display: block; width: 56px; height: 2px; margin: 18px auto 0;
+  .exp .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'title stats' 'lead stats'; column-gap: 64px; align-items: center; }
+  .exp h2 { grid-area: title; align-self: end; color: var(--surface); margin: 0; letter-spacing: .1em; }
+  .exp h2::after { content: ''; display: block; width: 56px; height: 2px; margin: 18px 0 0;
     background: color-mix(in srgb, var(--surface) 70%, transparent); }
-  .exp-lead { margin: 16px 0 0; color: color-mix(in srgb, var(--surface) 80%, transparent); }
-  /* 2026-12-14 Kelly：數字卡太大、框起來很怪 → 拿掉外框、縮小，兩個數字並排置中 */
-  .exp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; gap: 24px; margin-top: 32px; }
-  .exp-card { padding: 8px 16px; }
+  .exp-lead { grid-area: lead; align-self: start; margin: 16px 0 0; color: color-mix(in srgb, var(--surface) 80%, transparent); }
+  /* 2026-12-14 Kelly：數字卡太大、框起來很怪 → 拿掉外框、縮小 */
+  .exp-grid { grid-area: stats; display: flex; }
+  .exp-card { padding: 4px 48px; }
+  .exp-card:first-child { padding-left: 0; }
+  .exp-card:last-child { padding-right: 0; }
+  .exp-card + .exp-card { border-left: 1px solid color-mix(in srgb, var(--surface) 30%, transparent); }
   .exp-card b { display: block; font-family: var(--sans); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
   .exp-card small { font-size: .8em; }
   .exp-card > span { display: block; margin-top: 10px; font-size: 1rem; letter-spacing: .2em; color: color-mix(in srgb, var(--surface) 85%, transparent); }
-  @media (max-width: 560px) { .exp { padding: 56px 0; } .exp-grid { gap: 12px; } .exp-card { padding: 8px; } }
+  @media (max-width: 760px) {
+    .exp { padding: 56px 0; }
+    .exp .wrap { grid-template-columns: 1fr; grid-template-areas: 'title' 'lead' 'stats'; }
+    .exp-grid { margin-top: 32px; }
+    .exp-card { padding: 4px 28px; }
+  }
   /* 第一格（格霖）跳色：深藍漸層底、白字 */
   .card.hl { border: 0; color: var(--surface);
     background: radial-gradient(80% 120% at 100% 100%, color-mix(in srgb, var(--teal) 35%, transparent), transparent 70%), var(--heading);
