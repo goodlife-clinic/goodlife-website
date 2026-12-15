@@ -17,13 +17,17 @@ import svcSystem from '../assets/photos/svc-system.jpg';
 import svcBranding from '../assets/photos/svc-branding.jpg';
 import svcInterior from '../assets/photos/svc-interior.jpg';
 import svcMarketing from '../assets/photos/svc-marketing.jpg';
+import svcSignage from '../assets/photos/svc-signage.webp';
+// 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
+import caseLiving from '../assets/photos/case-living.jpg';
 // 四大服務代表圖（2026-12-01 Kelly 提供的示意圖，圖片需求 #18–21）
-// 2026-12-14 數位看板還沒有照片，用 ImgSlot（版位實景要真實照片）
-const svcPhoto: Record<string, { src: ImageMetadata; alt: string } | undefined> = {
+// 2026-12-15 數位看板代表圖：Kelly 提供的示意圖（寬幅，裁成 4:3 時保留右側看板畫面）。版位實景仍要真實照片，不能用這張冒充
+const svcPhoto: Record<string, { src: ImageMetadata; alt: string; pos?: string } | undefined> = {
   '/system': { src: svcSystem, alt: '櫃台人員在電腦上操作預約排程畫面的示意圖' },
   '/branding': { src: svcBranding, alt: '品牌色票、名片與 Logo 草稿攤在桌上的示意圖' },
   '/interior': { src: svcInterior, alt: '木質格柵與間接照明的診所櫃台空間示意圖' },
   '/marketing': { src: svcMarketing, alt: '手機上的診所社群版面與拍攝器材示意圖' },
+  '/signage': { src: svcSignage, alt: '街邊建築外牆上的大型戶外 LED 看板示意圖', pos: '80% center' },
 };
 
 // 系統相關的問答（價格等）留在 /system，首頁只放公司層級的，免得被讀成四項服務的價格
