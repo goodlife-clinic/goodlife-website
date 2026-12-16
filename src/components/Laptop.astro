@@ -2,137 +2,17 @@
 // 筆電樣機：系統的電腦版截圖放進寫實筆電圖的螢幕裡（2026-12-01 Kelly 要求系統畫面都用電腦樣機呈現）。
 // 樣機圖來源：Kelly 提供的 laptop_realistic（EPS／JPG，作者欄 Callum Smith），裁切後外圍去背存成 src/assets/device/laptop.png。
 // 螢幕位置是從原圖量的百分比；截圖建議 16:10 的電腦版畫面，比例不同會用 cover 裁掉邊緣
-// 2026-12-16 Kelly：畫面從筆電裡「飛出來」放大成全螢幕。電腦（有滑鼠）滑過螢幕停一下就跳出、滑鼠移出畫面就縮回；
-// 手機平板（觸控）用點的。按 Esc、捲動、點 × 也會縮回
 import { Image } from 'astro:assets';
 import laptop from '../assets/device/laptop.png';
 ---
 <div class="laptop">
   <Image class="lp-frame" src={laptop} alt="" widths={[800, 1400, 2400]} sizes="(min-width: 1280px) 1120px, 100vw" loading="lazy" />
-  <div class="lp-screen" role="button" tabindex="0" aria-label="放大檢視系統畫面"><slot /><span class="lp-hint" aria-hidden="true">點擊放大</span></div>
+  <div class="lp-screen"><slot /></div>
 </div>
 <style>
   .laptop { position: relative; width: 100%; }
   .laptop :global(.lp-frame) { display: block; width: 100%; height: auto; border: 0; box-shadow: none; border-radius: 0; }
   /* 螢幕白色區域：左 11.88%、上 6.85%、寬 76.24%、高 81.99%（以樣機圖量出） */
-  .lp-screen { position: absolute; left: 11.88%; top: 6.85%; width: 76.24%; height: 81.99%; overflow: hidden; background: var(--surface); cursor: zoom-in; }
+  .lp-screen { position: absolute; left: 11.88%; top: 6.85%; width: 76.24%; height: 81.99%; overflow: hidden; background: var(--surface); }
   .lp-screen :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; border: 0; border-radius: 0; box-shadow: none; }
-  .lp-hint { position: absolute; right: 12px; bottom: 12px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; color: var(--surface);
-    background: color-mix(in srgb, var(--heading) 70%, transparent); backdrop-filter: blur(4px); opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; pointer-events: none; }
-  .lp-screen:hover .lp-hint, .lp-screen:focus-visible .lp-hint { opacity: 1; transform: none; }
-  @media (hover: none) { .lp-hint { opacity: 1; transform: none; } }
-
-  /* 全螢幕層（由下方程式加到 body，所以用 :global） */
-  :global(.lp-zoom) { position: fixed; inset: 0; z-index: 1000; cursor: zoom-out; }
-  :global(.lp-zoom-bg) { position: absolute; inset: 0; background: color-mix(in srgb, var(--heading) 88%, transparent); backdrop-filter: blur(6px); }
-  :global(.lp-zoom-img) { position: absolute; left: 0; top: 0; transform-origin: 0 0; object-fit: cover; object-position: top center; border-radius: 10px;
-    box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .55); }
-  :global(.lp-zoom-close) { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--surface) 40%, transparent);
-    background: transparent; color: var(--surface); font-size: 1.4rem; line-height: 1; cursor: pointer; }
 </style>
-<script>
-  // 只綁一次：全站的筆電螢幕都用事件委派
-  if (!(window as any).__lpZoom) {
-    (window as any).__lpZoom = true;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let open: null | (() => void) = null;
-    const hoverable = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    let timer = 0;
-    let disarmed: HTMLElement | null = null;  // 剛縮回的螢幕：滑鼠先離開才會再觸發
-    let mx = -1, my = -1;
-    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    if (hoverable) document.querySelectorAll('.lp-hint').forEach((h) => (h.textContent = '滑過放大'));
-
-    const zoom = (screen: HTMLElement) => {
-      const src = screen.querySelector('img');
-      if (!src || open) return;
-      const from = screen.getBoundingClientRect();
-      // 目標：視窗內、保持截圖比例、四周留白
-      const ratio = (src.naturalWidth || 16) / (src.naturalHeight || 10);
-      const pad = Math.min(48, innerWidth * 0.04);
-      let w = innerWidth - pad * 2, h = w / ratio;
-      if (h > innerHeight - pad * 2) { h = innerHeight - pad * 2; w = h * ratio; }
-      const to = { left: (innerWidth - w) / 2, top: (innerHeight - h) / 2, width: w, height: h };
-
-      const layer = document.createElement('div');
-      layer.className = 'lp-zoom';
-      layer.setAttribute('role', 'dialog');
-      layer.setAttribute('aria-modal', 'true');
-      layer.setAttribute('aria-label', src.alt || '系統畫面');
-      const bg = document.createElement('div'); bg.className = 'lp-zoom-bg';
-      const img = document.createElement('img');
-      img.className = 'lp-zoom-img';
-      // 全螢幕用 srcset 裡最大的那張，避免放大後糊掉
-      const biggest = (src.getAttribute('srcset') || '').split(',').map((c) => c.trim().split(/\s+/)).filter((c) => c[0])
-        .sort((a, b) => parseInt(b[1] || '0') - parseInt(a[1] || '0'))[0]?.[0];
-      img.src = biggest || src.currentSrc || src.src; img.alt = src.alt;
-      img.style.width = to.width + 'px'; img.style.height = to.height + 'px';
-      img.style.left = to.left + 'px'; img.style.top = to.top + 'px';
-      const btn = document.createElement('button'); btn.className = 'lp-zoom-close'; btn.type = 'button'; btn.setAttribute('aria-label', '關閉'); btn.textContent = '×';
-      layer.append(bg, img, btn);
-      document.body.append(layer);
-      screen.style.visibility = 'hidden';
-
-      // 從筆電螢幕的位置與大小「飛」到全螢幕
-      const fromT = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
-      const dur = reduce ? 0 : 520;
-      const ease = 'cubic-bezier(.2, .8, .2, 1)';
-      img.animate([{ transform: fromT, borderRadius: '0px' }, { transform: 'none', borderRadius: '10px' }], { duration: dur, easing: ease });
-      bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 0.8, easing: 'ease-out' });
-      btn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay: dur * 0.5, fill: 'backwards' });
-      btn.focus({ preventScroll: true });
-
-      const close = () => {
-        if (!open) return;
-        open = null;
-        removeEventListener('keydown', onKey); removeEventListener('wheel', close); removeEventListener('touchmove', close);
-        const back = screen.getBoundingClientRect();
-        const backT = `translate(${back.left - to.left}px, ${back.top - to.top}px) scale(${back.width / to.width}, ${back.height / to.height})`;
-        const d = reduce ? 0 : 420;
-        bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: d, fill: 'forwards' });
-        btn.remove();
-        const a = img.animate([{ transform: 'none', borderRadius: '10px' }, { transform: backT, borderRadius: '0px' }], { duration: d, easing: ease, fill: 'forwards' });
-        a.onfinish = () => {
-          screen.style.visibility = ''; layer.remove(); if (!hoverable) screen.focus({ preventScroll: true });
-          // 縮回時滑鼠若還停在筆電螢幕上，要先移開才會再跳出（避免一縮回又馬上放大）
-          const r = screen.getBoundingClientRect();
-          disarmed = mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom ? screen : null;
-        };
-      };
-      const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-      layer.addEventListener('click', close);
-      // 滑鼠移出放大後的畫面就縮回（等動畫跑完才開始偵測，避免一打開就關掉）
-      if (hoverable) setTimeout(() => img.addEventListener('mouseleave', close), dur);
-      addEventListener('keydown', onKey);
-      addEventListener('wheel', close, { passive: true });
-      addEventListener('touchmove', close, { passive: true });
-      open = close;
-    };
-
-    if (hoverable) {
-      // 滑過停 0.3 秒才跳出，避免只是滑過去就整個蓋住；捲動中不觸發
-      document.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse' || open) return;
-        const s = (e.target as HTMLElement).closest?.('.lp-screen') as HTMLElement | null;
-        if (disarmed && s !== disarmed) disarmed = null;  // 滑鼠已離開剛縮回的螢幕，解除鎖定
-        if (!s || s === disarmed || timer) return;
-        timer = window.setTimeout(() => { timer = 0; if (s.matches(':hover')) zoom(s); }, 300);
-      });
-      document.addEventListener('pointerout', (e) => {
-        const s = (e.target as HTMLElement).closest?.('.lp-screen') as HTMLElement | null;
-        if (!s || s.contains(e.relatedTarget as Node)) return;
-        clearTimeout(timer); timer = 0;
-        if (s === disarmed) disarmed = null;
-      });
-      addEventListener('scroll', () => { clearTimeout(timer); timer = 0; }, { passive: true });
-    }
-    document.addEventListener('click', (e) => {
-      const s = (e.target as HTMLElement).closest?.('.lp-screen') as HTMLElement | null;
-      if (s) zoom(s);
-    });
-    document.addEventListener('keydown', (e) => {
-      const s = (e.target as HTMLElement).closest?.('.lp-screen') as HTMLElement | null;
-      if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zoom(s); }
-    });
-  }
-</script>
