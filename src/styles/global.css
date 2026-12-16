@@ -163,8 +163,12 @@ p { margin: 0 0 1em; }
 /* 2026-12-01 Kelly：各分頁頁首統一成首頁主視覺的樣式——置中、上方品牌漸層短線＋「GoodLife 好境」、
    大標題由深藍漸變到品牌藍、湖水藍，背景淡淡的光暈 */
 .page-head { position: relative; isolation: isolate; overflow: hidden; padding: 48px 0 28px; text-align: center; }  /* 2026-12-16 Kelly：上方留白縮小（原 96px） */
-.page-head::before { content: ''; position: absolute; z-index: -1; inset: -30% -10% auto; height: 130%; pointer-events: none; filter: blur(20px);
-  background: radial-gradient(40% 50% at 30% 30%, var(--brand-glow), transparent 70%), radial-gradient(35% 45% at 75% 20%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%); }
+/* 2026-12-16 Kelly：頁首光暈改畫在整頁最上方（從導覽列後面一路延伸到第一個區塊、往下慢慢淡掉），
+   原本畫在頁首裡，上緣（導覽列下方）和下緣（接第一區塊）各有一條切線 */
+body:has(.page-head)::before { content: ''; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 1100px; pointer-events: none; filter: blur(20px);
+  background: radial-gradient(40% 30% at 30% 14%, var(--brand-glow), transparent 70%), radial-gradient(35% 26% at 75% 8%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent); }
+body:has(.page-head) { position: relative; }
 .page-head .wrap::before { content: 'GoodLife 好境'; display: block; padding-top: 17px; margin-bottom: 18px;
   background: var(--grad) top center / 44px 5px no-repeat; background-clip: border-box;
   font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 700; letter-spacing: .08em; color: var(--brand); }
