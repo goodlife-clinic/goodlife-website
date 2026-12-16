@@ -65,6 +65,15 @@ const homeFaqs = companyFaqs;
 
   <!-- 四大服務整頁式呈現（2026-11-30 Kelly，參考整頁專案展示）：每項一整頁，電腦版往下捲時下一頁疊上來；
        進場時英文大字、數字、標題、圖片依序滑入。內容來自 site.ts 的 services -->
+  {/* 2026-12-16 Kelly：英文字改用濾鏡描外框——字型筆畫有重疊，用 text-stroke 會把字裡面的重疊筆畫也描出來 */}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="sp-outline" x="-5%" y="-5%" width="110%" height="110%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="grow" />
+      <feComposite in="grow" in2="SourceAlpha" operator="out" result="ring" />
+      <feFlood style="flood-color: var(--surface); flood-opacity: .8" />
+      <feComposite in2="ring" operator="in" />
+    </filter>
+  </svg>
   <div class="svc-stage">
     {services.map((s, i) => (
       <section class={`svc-panel sp${i + 1}`} aria-labelledby={`svc-${i}`}>
@@ -223,7 +232,7 @@ const homeFaqs = companyFaqs;
   /* 背景直線格線 2026-12-01 Kelly 要求刪除 */
   /* 內框細線也一起刪（同上） */
   .sp-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 40px; pointer-events: none; z-index: 2; }  /* 2026-12-16 Kelly：原 96px，色塊壓緊後跟著上移；英文字改壓在圖片上 */
-  .sp-word { font: 600 clamp(3rem, 11vw, 10rem)/1 'Geologica', var(--sans); letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--surface) 80%, transparent); white-space: nowrap;  /* 2026-12-16 Kelly：線框細一點、壓在圖片上（空心，不遮圖） */ transform: translateX(6%); }
+  .sp-word { font: 600 clamp(3rem, 11vw, 10rem)/1 'Geologica', var(--sans); letter-spacing: .02em; color: var(--surface); filter: url(#sp-outline); white-space: nowrap;  /* 2026-12-16 Kelly：細線外框、壓在圖片上（空心，不遮圖）；外框由上方 SVG 濾鏡產生，字裡不會出現重疊筆畫 */ transform: translateX(6%); }
   .sp-inner { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 140px 28px 72px; display: grid; gap: 36px; align-items: end; }
   .sp-num { display: block; font: 600 clamp(4.5rem, 10vw, 8.5rem)/1 'Geologica', var(--sans); color: var(--bg); -webkit-text-stroke: 3px var(--surface); paint-order: stroke fill; }
   /* 數字填色動畫：平常是外框，滑鼠移到數字上時白色由下往上填滿，移開再退回外框。
@@ -276,9 +285,9 @@ const homeFaqs = companyFaqs;
       var(--bg); }  /* 2026-12-01 Kelly：底下不要漸層（拿掉右下湖水藍柔光與往下變色），只留左上柔光 */
   .proof-lead { margin: 0 auto; }
   /* 2026-12-16 Kelly：工廠自營區的兩個按鈕改明顯一點（品牌藍框、白底、箭頭；滑過填滿） */
-  .strong-btns .btn { background: #fff; color: var(--brand-deep); border: 1.5px solid var(--brand); box-shadow: 0 6px 18px -10px var(--brand-glow); }
+  .strong-btns .btn { background: var(--surface); color: var(--brand-deep); border: 1.5px solid var(--brand); box-shadow: 0 6px 18px -10px var(--brand-glow); }
   .strong-btns .btn span { transition: transform .2s; }
-  .strong-btns .btn:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .strong-btns .btn:hover { background: var(--brand); color: var(--surface); border-color: var(--brand); }
   .strong-btns .btn:hover span { transform: translateX(3px); }
   /* 2026-12-16 Kelly：工廠自營、營運系統的說明改成條列 */
   .facts-intro { margin: 0 0 14px; font-size: .95rem; font-weight: 600; letter-spacing: .08em; color: var(--brand-deep); }
