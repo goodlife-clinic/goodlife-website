@@ -19,7 +19,8 @@ import svcInterior from '../assets/photos/svc-interior.jpg';
 import svcMarketing from '../assets/photos/svc-marketing.jpg';
 import svcSignage from '../assets/photos/svc-signage.webp';
 // 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
-import caseLiving from '../assets/photos/case-living.jpg';
+// 2026-12-16 Kelly：實景照改用格霖施作的醫美診所照片（wetransfer 醫美商空）；不寫診所名稱
+import clinicLoungeBench from '../assets/photos/clinic-lounge-bench.jpg';
 // 四大服務代表圖（2026-12-01 Kelly 提供的示意圖，圖片需求 #18–21）
 // 2026-12-15 數位看板代表圖：Kelly 提供的示意圖（寬幅，裁成 4:3 時保留右側看板畫面）。版位實景仍要真實照片，不能用這張冒充
 const svcPhoto: Record<string, { src: ImageMetadata; alt: string; pos?: string } | undefined> = {
@@ -130,7 +131,7 @@ const homeFaqs = companyFaqs;
         <p class="lead">經營好境的{brand.company}為系統櫃工廠：於桃園龜山設有自有工廠，結合全自動設備與木工技術；進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝於工廠統一製作。</p>
         <div class="btn-row"><a class="btn btn-ghost" href="/interior">場域裝修</a><a class="btn btn-ghost" href="/about">關於我們</a></div>
       </div>
-      <Photo src={caseLiving} alt="格霖施作的系統櫃實景：木紋收納櫃牆、展示層架與餐廳空間" />
+      <Photo src={clinicLoungeBench} alt="格霖施作的醫美診所實景：白色弧形候診沙發座與底部間接照明、展示層架" />
     </div>
   </section>
 
@@ -206,7 +207,7 @@ const homeFaqs = companyFaqs;
   /* 2026-12-16 Kelly：背景英文字縮小（原最大 14rem／15vw） */
   /* 背景直線格線 2026-12-01 Kelly 要求刪除 */
   /* 內框細線也一起刪（同上） */
-  .sp-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 64px; pointer-events: none; }  /* 2026-12-16 Kelly：原 96px，色塊壓緊後跟著上移 */
+  .sp-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 40px; pointer-events: none; }  /* 2026-12-16 Kelly：原 96px，色塊壓緊後跟著上移 */
   .sp-word { font: 600 clamp(3rem, 11vw, 10rem)/1 'Geologica', var(--sans); letter-spacing: .02em; color: var(--bg); -webkit-text-stroke: 3px color-mix(in srgb, var(--surface) 45%, transparent); paint-order: stroke fill; white-space: nowrap; transform: translateX(6%); }
   .sp-inner { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 140px 28px 72px; display: grid; gap: 36px; align-items: end; }
   .sp-num { display: block; font: 600 clamp(4.5rem, 10vw, 8.5rem)/1 'Geologica', var(--sans); color: var(--bg); -webkit-text-stroke: 3px var(--surface); paint-order: stroke fill; }
@@ -226,7 +227,7 @@ const homeFaqs = companyFaqs;
   .sp-media :global(.img-slot) { background: color-mix(in srgb, var(--surface) 10%, transparent); border-color: color-mix(in srgb, var(--surface) 35%, transparent); color: color-mix(in srgb, var(--surface) 75%, transparent); }
   .sp-media :global(.img-slot b) { color: var(--surface); }
   @media (min-width: 900px) {
-    .sp-inner { grid-template-columns: 5fr 6fr; gap: 56px; padding: 150px 48px 64px; }  /* 2026-12-16 Kelly：色塊壓緊（原 22vh／10vh） */
+    .sp-inner { grid-template-columns: 5fr 6fr; gap: 56px; padding: 110px 48px 100px; }  /* 2026-12-16 Kelly：色塊壓緊（原 22vh／10vh）；再改上方少、下方多 */
   }
   /* 電腦版：每頁佔滿一個畫面，往下捲時下一頁疊上來 */
   @media (min-width: 900px) and (min-height: 640px) {

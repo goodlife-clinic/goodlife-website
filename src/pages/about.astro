@@ -5,7 +5,8 @@ import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import Photo from '../components/Photo.astro';
 // 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
-import caseTvwall from '../assets/photos/case-tvwall.jpg';
+// 2026-12-16 Kelly：實景照改用格霖施作的醫美診所照片；不寫診所名稱
+import clinicArchCabinet from '../assets/photos/clinic-arch-cabinet.jpg';
 import showroomSamples from '../assets/photos/showroom-samples.jpg';
 import { brand } from '../data/site';
 import { breadcrumb } from '../data/schema';
@@ -14,9 +15,9 @@ const title = '關於我們';
 const description = `GoodLife 好境由${brand.company}經營。格霖本業為系統櫃工廠，桃園龜山自有工廠；好境將裝修本業延伸為醫美診所的一條龍服務：品牌規劃、場域裝修、營運系統、行銷整合。`;
 // 2026-12-16 Kelly：「格霖在做的事」改有高級感的版面，拿掉 GoodLife 好境那一格；文案只潤飾、不加新的事實或數字；標題 Kelly 改為工廠自營／板材代理／機械代理／ERP 開發／媒合平台
 const lines = [
-  { en: 'Factory', t: '工廠自營', d: '桃園龜山自有工廠，全自動設備與木工技術並行，從設計、加工到安裝，一廠完成。' },
+  { en: 'Factory', t: '工廠自營', d: '工廠全自動設備與木工技術並行，從設計、加工到安裝，一廠完成。' },
   { en: 'Materials', t: '板材代理', d: '進口板材原廠直送；格柵板、弧形門板、門組等特殊工藝，皆於工廠統一製作。' },
-  { en: 'Machinery', t: '機械代理', d: '代理工廠機械設備。' },
+  { en: 'Machinery', t: '機械代理', d: '代理工廠機械設備，以自營工廠的實際產線經驗把關，引進真正合用的設備。' },
   { en: 'Software', t: 'ERP 開發', d: '專為製造業開發的 ERP 管理系統。' },
   { en: 'Platform', t: '媒合平台', d: '職人到府媒合平台的開發與營運。' },
 ];
@@ -38,7 +39,7 @@ const principles = [
 
   <section class="section tight">
     <div class="wrap grid c2">
-      <Photo src={caseTvwall} alt="格霖施作的系統櫃實景：灰色牆面前的懸空弧形電視櫃與間接照明" sizes="(min-width: 720px) 50vw, 100vw" />
+      <Photo src={clinicArchCabinet} alt="格霖施作的醫美診所實景：弧形發光展示櫃與拱門布簾入口" sizes="(min-width: 720px) 50vw, 100vw" />
       <Photo src={showroomSamples} alt="格霖板材展間：整面板材樣品牆、格柵板與門組展示" sizes="(min-width: 720px) 50vw, 100vw" />
     </div>
   </section>
