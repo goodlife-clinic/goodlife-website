@@ -1,6 +1,6 @@
 ---
 // 服務頁共用：問題式引言 + 服務細項 + 費用與時程說明（內容在 site.ts 的 services）
-// 2026-12-16 Kelly：改得「厲害一點」——比照關於我們「格霖事業版圖」：深藍底、空心大編號、細線分隔（品牌規劃、場域裝修、行銷整合三頁共用）
+// 2026-12-16 Kelly：改得「厲害一點」——比照關於我們「格霖事業版圖」：空心大編號、細線分隔；同日再改淺色底深色字（品牌規劃、場域裝修、行銷整合三頁共用）
 import { services } from '../data/site';
 interface Props { href: string; alt?: boolean }
 const { href } = Astro.props;
@@ -26,23 +26,24 @@ const s = services.find((x) => x.href === href)!;
   </div>
 </section>
 <style>
-  .svc-items { position: relative; overflow: hidden; background: var(--heading); color: var(--surface); }
+  /* 2026-12-16 Kelly：改淺色底、深色內容（版型不變：空心大編號、細線分隔） */
+  .svc-items { position: relative; overflow: hidden; background: var(--surface); color: var(--ink); }
   .svc-items::before { content: ''; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 120%; pointer-events: none; filter: blur(40px);
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-bright) 22%, transparent), transparent); }
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-bright) 10%, transparent), transparent); }
   .svc-items .wrap { position: relative; }
   .si-head { display: grid; gap: 10px; margin-bottom: 48px; }
-  .si-eyebrow { font: 600 .8rem/1 'Geologica', var(--sans); letter-spacing: .32em; color: var(--teal); }
-  .si-head h2 { margin: 0; color: var(--surface); }
-  .si-q { margin: 4px 0 0; font-size: 1.12rem; color: color-mix(in srgb, var(--surface) 78%, transparent); }
-  .si-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--surface) 18%, transparent); }
-  .si-row { position: relative; display: grid; grid-template-columns: 1fr; gap: 6px 40px; padding: 28px 0; border-bottom: 1px solid color-mix(in srgb, var(--surface) 18%, transparent); }
-  .si-row::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 0; height: 1px; background: var(--grad); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .si-eyebrow { font: 600 .8rem/1 'Geologica', var(--sans); letter-spacing: .32em; color: var(--teal-ink); }
+  .si-head h2 { margin: 0; color: var(--heading); }
+  .si-q { margin: 4px 0 0; font-size: 1.12rem; color: var(--ink-2); }
+  .si-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .si-row { position: relative; display: grid; grid-template-columns: 1fr; gap: 6px 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .si-row::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 0; height: 2px; background: var(--grad); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
   .si-row:hover::after { width: 100%; }
-  .si-num { font: 600 clamp(2.4rem, 4vw, 3.4rem)/1 'Geologica', var(--sans); color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--surface) 55%, transparent); transition: -webkit-text-stroke-color .3s; }
-  .si-row:hover .si-num { -webkit-text-stroke-color: var(--teal); }
-  .si-row h3 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--surface); letter-spacing: .08em; }
-  .si-row p { margin: 0; color: color-mix(in srgb, var(--surface) 72%, transparent); line-height: 1.9; }
-  .si-fee { margin: 28px 0 0; font-size: .95rem; color: color-mix(in srgb, var(--surface) 60%, transparent); }
+  .si-num { font: 600 clamp(2.4rem, 4vw, 3.4rem)/1 'Geologica', var(--sans); color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--heading) 40%, transparent); transition: -webkit-text-stroke-color .3s; }
+  .si-row:hover .si-num { -webkit-text-stroke-color: var(--brand); }
+  .si-row h3 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--heading); letter-spacing: .08em; }
+  .si-row p { margin: 0; color: var(--ink-2); line-height: 1.9; }
+  .si-fee { margin: 28px 0 0; font-size: .95rem; color: var(--ink-3); }
   @media (min-width: 820px) {
     .si-row { grid-template-columns: 7rem 13rem 1fr; align-items: center; padding: 34px 0; }
   }
