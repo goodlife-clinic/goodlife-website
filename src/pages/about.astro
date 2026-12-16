@@ -12,13 +12,13 @@ import { breadcrumb } from '../data/schema';
 
 const title = '關於我們';
 const description = `GoodLife 好境由${brand.company}經營。格霖本業為系統櫃工廠，桃園龜山自有工廠；好境將裝修本業延伸為醫美診所的一條龍服務：品牌規劃、場域裝修、營運系統、行銷整合。`;
+// 2026-12-16 Kelly：「格霖在做的事」改有高級感的版面，拿掉 GoodLife 好境那一格；文案只潤飾、不加新的事實或數字
 const lines = [
-  { t: '系統櫃工廠', d: '桃園龜山自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。' },
-  { t: '系統板材', d: '進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝於工廠統一製作。' },
-  { t: '工廠機械', d: '工廠機械設備相關的開發與營運。' },
-  { t: '製造業 ERP', d: '為製造業開發的 ERP 管理系統。' },
-  { t: '職人到府', d: '職人到府服務的開發與營運。' },
-  { t: 'GoodLife 好境', d: '醫美診所一條龍：品牌規劃、場域裝修、營運系統、行銷整合。' },
+  { en: 'Cabinetry', t: '系統櫃工廠', d: '桃園龜山自有工廠，全自動設備與木工技術並行，從設計、加工到安裝，一廠完成。' },
+  { en: 'Materials', t: '系統板材', d: '進口板材原廠直送；格柵板、弧形門板、門組等特殊工藝，皆於工廠統一製作。' },
+  { en: 'Machinery', t: '工廠機械', d: '投入工廠機械設備的開發與營運。' },
+  { en: 'Software', t: '製造業 ERP', d: '專為製造業開發的 ERP 管理系統。' },
+  { en: 'Craftsmen', t: '職人到府', d: '職人到府服務的開發與營運。' },
 ];
 // 2026-11-30 Kelly：參考樂衍「我們的承諾」的形式，先寫抽象版的做法，不做具體承諾
 const principles = [
@@ -43,12 +43,21 @@ const principles = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section biz">
     <div class="wrap">
-      <h2>格霖在做的事</h2>
-      <div class="grid c3">
-        {lines.map((l) => <div class="card"><h3>{l.t}</h3><p>{l.d}</p></div>)}
+      <div class="biz-head">
+        <span class="biz-eyebrow">OUR BUSINESS</span>
+        <h2>格霖事業版圖</h2>
       </div>
+      <ol class="biz-list">
+        {lines.map((l, i) => (
+          <li class="biz-row reveal">
+            <span class="biz-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="biz-title"><span class="biz-en">{l.en}</span><h3>{l.t}</h3></div>
+            <p>{l.d}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -83,6 +92,27 @@ const principles = [
   <Cta />
 </Base>
 <style>
+  /* 格霖事業版圖：深藍底、細線分隔的條列，數字用外框字 */
+  .biz { position: relative; overflow: hidden; background: var(--heading); color: var(--surface); }
+  .biz::before { content: ''; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 120%; pointer-events: none; filter: blur(40px);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-bright) 22%, transparent), transparent); }
+  .biz .wrap { position: relative; }
+  .biz-head { display: grid; gap: 10px; margin-bottom: 48px; }
+  .biz-eyebrow { font: 600 .8rem/1 'Geologica', var(--sans); letter-spacing: .32em; color: var(--teal); }
+  .biz-head h2 { margin: 0; color: var(--surface); }
+  .biz-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--surface) 18%, transparent); }
+  .biz-row { position: relative; display: grid; grid-template-columns: 1fr; gap: 6px 40px; padding: 28px 0; border-bottom: 1px solid color-mix(in srgb, var(--surface) 18%, transparent); }
+  .biz-row::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 0; height: 1px; background: var(--grad); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .biz-row:hover::after { width: 100%; }
+  .biz-num { font: 600 clamp(2.4rem, 4vw, 3.4rem)/1 'Geologica', var(--sans); color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--surface) 55%, transparent); transition: -webkit-text-stroke-color .3s; }
+  .biz-row:hover .biz-num { -webkit-text-stroke-color: var(--teal); }
+  .biz-title { display: grid; gap: 6px; align-content: start; }
+  .biz-en { font: 600 .72rem/1 'Geologica', var(--sans); letter-spacing: .28em; text-transform: uppercase; color: color-mix(in srgb, var(--surface) 55%, transparent); }
+  .biz-title h3 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--surface); letter-spacing: .08em; }
+  .biz-row p { margin: 0; color: color-mix(in srgb, var(--surface) 72%, transparent); line-height: 1.9; }
+  @media (min-width: 820px) {
+    .biz-row { grid-template-columns: 7rem 15rem 1fr; align-items: center; padding: 34px 0; }
+  }
   .info { display: grid; gap: 12px; margin: 0; }
   .info div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .info dt { color: var(--ink-3); }
