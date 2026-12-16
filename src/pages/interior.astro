@@ -57,7 +57,7 @@ const experience = [
       <div class="exp-grid">
         {experience.map((e) => (
           <div class="exp-card reveal">
-            <b><span data-count={e.n}>{e.n}</span><small>+</small></b>
+            <b><span data-count={e.n} style={`min-width:${String(e.n).length}ch`}>{e.n}</span><small>+</small></b>
             <span>{e.t}</span>
           </div>
         ))}
@@ -85,9 +85,18 @@ const experience = [
       <h2>診所空間案例</h2>
       <p class="lead">照片經客戶同意後公開</p>
       <div class="grid c3">
-        <Photo src={clinicCounter} alt="醫美診所櫃台：木紋檯面、大理石櫃台與發光層架" sizes="(min-width: 720px) 33vw, 100vw" />
-        <Photo src={clinicConsult} alt="醫美診所諮詢室：黑鐵發光層架、諮詢桌與橘色座椅" sizes="(min-width: 720px) 33vw, 100vw" />
-        <Photo src={clinicTreatment} alt="醫美診所療程室：白色系統櫃、洗手檯與療程床" sizes="(min-width: 720px) 33vw, 100vw" />
+        <div class="case-item">
+          <Photo src={clinicCounter} alt="醫美診所櫃台：木紋檯面、大理石櫃台與發光層架" sizes="(min-width: 720px) 33vw, 100vw" />
+          <p class="case-cap">櫃台與候診區</p>
+        </div>
+        <div class="case-item">
+          <Photo src={clinicConsult} alt="醫美診所諮詢室：黑鐵發光層架、諮詢桌與橘色座椅" sizes="(min-width: 720px) 33vw, 100vw" />
+          <p class="case-cap">諮詢室</p>
+        </div>
+        <div class="case-item">
+          <Photo src={clinicTreatment} alt="醫美診所療程室：白色系統櫃、洗手檯與療程床" sizes="(min-width: 720px) 33vw, 100vw" />
+          <p class="case-cap">療程室</p>
+        </div>
       </div>
     </div>
   </section>
@@ -126,7 +135,9 @@ const experience = [
   .exp-card:last-child { padding-right: 0; }
   .exp-card + .exp-card { border-left: 1px solid color-mix(in srgb, var(--surface) 30%, transparent); }
   .exp-card b { display: block; font-family: var(--sans); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .exp-card b span { display: inline-block; text-align: right; }  /* 2026-12-16 Kelly：數字跳動時先保留最終位數的寬度，下方文字不跟著移動 */
   .exp-card small { font-size: .8em; }
+  .case-cap { margin: 12px 0 0; font-weight: 600; color: var(--heading); letter-spacing: .06em; }  /* 2026-12-16 Kelly：診所空間案例照片下標註場域 */
   .exp-card > span { display: block; margin-top: 10px; font-size: 1rem; letter-spacing: .2em; color: color-mix(in srgb, var(--surface) 85%, transparent); }
   @media (max-width: 760px) {
     .exp { padding: 56px 0; }
