@@ -37,7 +37,7 @@ const homeFaqs = companyFaqs;
 <Base title={brand.tagline} description={brand.description} jsonld={[faqSchema(homeFaqs)]}>
 
   <section class="hero">
-    <div class="glow" aria-hidden="true"></div>
+    {/* 2026-12-16 Kelly：主視覺光暈改用全站共用的頁面頂部漸層（global.css body::before），這裡原本的光暈被主視覺區塊裁切、上下有切線 */}
     <div class="wrap hero-inner">
       <div class="eyebrow hero-brand">GoodLife 好境</div>
       <h1 class="hero-title">
@@ -143,7 +143,7 @@ const homeFaqs = companyFaqs;
           <div><dt>工廠</dt><dd>桃園龜山工廠自營</dd></div>
           <div><dt>技術</dt><dd>全自動設備結合木工技術</dd></div>
           <div><dt>板材</dt><dd>進口板材原廠直送</dd></div>
-          <div><dt>工藝</dt><dd>格柵板、弧形門板、門組等特殊工藝，於工廠統一製作</dd></div>
+          <div><dt>工藝</dt><dd>格柵板、弧形門板、門組等特殊工藝</dd></div>
         </dl>
         <div class="btn-row strong-btns"><a class="btn btn-ghost" href="/interior">場域裝修<span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/about">關於我們<span aria-hidden="true">→</span></a></div>
       </div>
@@ -160,7 +160,6 @@ const homeFaqs = companyFaqs;
       </figure>
       <div>
         {/* 2026-12-16 Kelly：比照上方「工廠自營」改成條列與明顯按鈕 */}
-        <p class="facts-intro">於琢藝美學診所的日常營運中開發完成</p>
         <dl class="facts">
           <div><dt>櫃台</dt><dd>預約、結帳、電子發票</dd></div>
           <div><dt>會員</dt><dd>套票與儲值金</dd></div>
@@ -185,8 +184,6 @@ const homeFaqs = companyFaqs;
 
 <style>
   .hero { position: relative; padding: 48px 0 24px; overflow: hidden; }  /* 2026-12-16 Kelly：上方留白縮小（原 96px） */
-  .glow { position: absolute; inset: -30% -10% auto; height: 120%; background: radial-gradient(40% 50% at 30% 30%, var(--brand-glow), transparent 70%), radial-gradient(35% 45% at 75% 20%, rgba(25, 199, 190, .16), transparent 70%); filter: blur(20px); animation: drift 22s ease-in-out infinite alternate; pointer-events: none; }
-  @keyframes drift { to { transform: translate3d(4%, 6%, 0) scale(1.08); } }
   .hero-inner { position: relative; text-align: center; }
   .hero-inner .eyebrow::before { margin: 0 auto 12px; }
   .hero-brand { font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: .08em; margin-bottom: 18px; }
