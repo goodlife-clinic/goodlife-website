@@ -11,6 +11,12 @@ import { breadcrumb } from '../data/schema';
 
 const s = services.find((x) => x.href === '/branding')!;
 const title = s.title;
+const designSteps = [
+  { k: '點', t: '單件設計', d: '名片、DM、海報等單一物件，依用途個別設計。' },
+  { k: '線', t: '串成識別', d: '以 Logo、標準色與字體貫穿每件物件，風格前後一致。' },
+  { k: '面', t: '整合應用', d: '招牌、印刷品與社群版型全面整合，讓顧客一眼認出院所。' },
+];
+const designItems = ['Logo 與識別系統', '標準色與字體', '名片', '信封與信紙', 'DM 與海報', '型錄與價目表', '衛教單張', '招牌與指標', '社群版型', '禮券與提袋'];
 const description = '品牌規劃是好境一條龍的第一步：釐清醫美診所的定位、命名與視覺識別，後續場域裝修與行銷整合皆依循同一標準。';
 ---
 <Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/branding' }])]}>
@@ -27,6 +33,31 @@ const description = '品牌規劃是好境一條龍的第一步：釐清醫美�
   </section>
 
   <ServiceItems href="/branding" />
+
+  {/* 2026-12-16 Kelly：參考久大行銷品牌設計頁，補上可承接的品牌設計項目（文字自寫，不照抄）。點→線→面：單件設計、串成識別、整合應用 */}
+  <section class="section bd-sec" aria-labelledby="bd-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="bd-title">品牌設計</h2></div>
+      <ol class="bd-steps">
+        {designSteps.map((st) => (
+          <li class="bd-step reveal">
+            <svg class="bd-ico" viewBox="0 0 64 40" aria-hidden="true">
+              {st.k === '點' && <g>{[12, 32, 52].map((x) => <circle cx={x} cy="20" r="5" />)}</g>}
+              {st.k === '線' && <g><line x1="6" y1="20" x2="58" y2="20" /><circle cx="6" cy="20" r="4" /><circle cx="58" cy="20" r="4" /></g>}
+              {st.k === '面' && <g>{[8, 20, 32].map((y) => [12, 32, 52].map((x) => <circle cx={x} cy={y} r="3.5" />))}<path d="M12 8H52V32H12Z" class="bd-grid" /><path d="M32 8V32M12 20H52" class="bd-grid" /></g>}
+            </svg>
+            <span class="bd-k">{st.k}</span>
+            <h3>{st.t}</h3>
+            <p>{st.d}</p>
+          </li>
+        ))}
+      </ol>
+      <ul class="bd-tags" aria-label="可設計項目">
+        {designItems.map((t) => <li>{t}</li>)}
+      </ul>
+      <p class="bd-note">可單項委託，也可從品牌識別到全套物件一次規劃。</p>
+    </div>
+  </section>
 
   <section class="section alt">
     <div class="wrap">
@@ -53,6 +84,19 @@ const description = '品牌規劃是好境一條龍的第一步：釐清醫美�
   <Cta />
 </Base>
 <style>
+  /* 品牌設計：點、線、面三格＋可設計項目標籤 */
+  .bd-sec { background: var(--surface); }
+  .bd-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  @media (min-width: 820px) { .bd-steps { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  .bd-step { position: relative; padding: 28px 26px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); }
+  .bd-ico { display: block; width: 64px; height: 40px; margin-bottom: 18px; fill: var(--brand); stroke: var(--brand); stroke-width: 2; }
+  .bd-ico .bd-grid { fill: none; stroke-width: 1.2; opacity: .5; }
+  .bd-k { position: absolute; top: 20px; right: 24px; font-size: 2.2rem; font-weight: 800; line-height: 1; color: color-mix(in srgb, var(--brand) 16%, transparent); }  /* 實心淡字：中文字用描邊會描出字裡重疊的筆畫 */
+  .bd-step h3 { margin: 0 0 8px; font-size: 1.25rem; color: var(--heading); }
+  .bd-step p { margin: 0; color: var(--ink-2); }
+  .bd-tags { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .bd-tags li { padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 999px; background: var(--brand-soft); color: var(--brand-deep); font-weight: 600; font-size: .95rem; }
+  .bd-note { margin: 18px 0 0; color: var(--ink-3); font-size: .93rem; }
   .fcard { text-decoration: none; transition: border-color .2s; }
   .fcard:hover { border-color: var(--brand); }
 </style>
