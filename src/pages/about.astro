@@ -6,7 +6,7 @@ import Cta from '../components/Cta.astro';
 import Photo from '../components/Photo.astro';
 // 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
 // 2026-12-16 Kelly：實景照改用格霖施作的醫美診所照片；不寫診所名稱
-import clinicArchCabinet from '../assets/photos/clinic-arch-cabinet.jpg';
+import clinicBenchCorner from '../assets/photos/clinic-bench-corner.jpg';  // 2026-12-16 Kelly：左圖改用指定的 DSC00163-HDR
 import clinicReceptionWhite from '../assets/photos/clinic-reception-white.jpg';  // 2026-12-16 Kelly：展間照換成診所實景（指定 DSC00170-HDR；照片上有該診所 Logo，文字不寫名稱）
 import { brand } from '../data/site';
 import { breadcrumb } from '../data/schema';
@@ -39,7 +39,7 @@ const principles = [
 
   <section class="section tight">
     <div class="wrap grid c2">
-      <Photo src={clinicArchCabinet} alt="格霖施作的醫美診所實景：弧形發光展示櫃與拱門布簾入口" sizes="(min-width: 720px) 50vw, 100vw" />
+      <Photo src={clinicBenchCorner} alt="格霖施作的醫美診所實景：白色弧牆、L 型候診座椅與底部間接照明" sizes="(min-width: 720px) 50vw, 100vw" />
       <Photo src={clinicReceptionWhite} alt="格霖施作的醫美診所實景：白色弧形直紋櫃台、發光展示櫃與環形天花照明" sizes="(min-width: 720px) 50vw, 100vw" />
     </div>
   </section>
