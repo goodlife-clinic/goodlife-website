@@ -25,7 +25,7 @@ const lines = [
 const principles = [
   { t: '先了解現場，再規劃執行', d: '先了解院所的目標客群與團隊作業方式，再決定空間、系統與行銷的配合方式。' },
   { t: '單一窗口，全程負責', d: '自初次諮詢至開業，由同一團隊對接，無須在多家廠商之間協調。' },
-  { t: '只承諾做得到的事', d: '服務範圍、所需時程與費用，皆於開始前說明清楚。' },
+  { t: '一條龍服務', d: '品牌、裝修、系統與行銷由同一團隊整合執行，不必分頭找不同廠商。' },  // 2026-12-16 Kelly：原「只承諾做得到的事」
 ];
 ---
 <Base title={title} description={description} jsonld={[breadcrumb([{ name: title, path: '/about' }])]}>
@@ -62,13 +62,7 @@ const principles = [
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="wrap">  {/* 2026-12-15：內頁區塊標題統一靠左，拿掉置中窄欄 */}
-      <h2>如何做到一條龍服務</h2>
-      <p class="lead">開設診所時，品牌、裝修、系統與行銷常分由不同廠商執行。好境將格霖的裝修與系統開發能力整合於同一團隊，使院所自籌備至開業僅需對接單一窗口。</p>
-    </div>
-  </section>
-
+  {/* 2026-12-16 Kelly：「如何做到一條龍服務」區塊刪除，改放進下方「我們的做法」第三格 */}
   <section class="section">
     <div class="wrap">
       <h2>我們的做法</h2>
