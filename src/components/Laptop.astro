@@ -2,7 +2,8 @@
 // 筆電樣機：系統的電腦版截圖放進寫實筆電圖的螢幕裡（2026-12-01 Kelly 要求系統畫面都用電腦樣機呈現）。
 // 樣機圖來源：Kelly 提供的 laptop_realistic（EPS／JPG，作者欄 Callum Smith），裁切後外圍去背存成 src/assets/device/laptop.png。
 // 螢幕位置是從原圖量的百分比；截圖建議 16:10 的電腦版畫面，比例不同會用 cover 裁掉邊緣
-// 2026-12-16 Kelly：點螢幕，畫面從筆電裡「飛出來」放大成全螢幕；再點一下、按 Esc 或捲動就縮回筆電
+// 2026-12-16 Kelly：畫面從筆電裡「飛出來」放大成全螢幕。電腦（有滑鼠）滑過螢幕停一下就跳出、滑鼠移出畫面就縮回；
+// 手機平板（觸控）用點的。按 Esc、捲動、點 × 也會縮回
 import { Image } from 'astro:assets';
 import laptop from '../assets/device/laptop.png';
 ---
@@ -35,6 +36,12 @@ import laptop from '../assets/device/laptop.png';
     (window as any).__lpZoom = true;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let open: null | (() => void) = null;
+    const hoverable = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let timer = 0;
+    let disarmed: HTMLElement | null = null;  // 剛縮回的螢幕：滑鼠先離開才會再觸發
+    let mx = -1, my = -1;
+    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    if (hoverable) document.querySelectorAll('.lp-hint').forEach((h) => (h.textContent = '滑過放大'));
 
     const zoom = (screen: HTMLElement) => {
       const src = screen.querySelector('img');
@@ -85,16 +92,40 @@ import laptop from '../assets/device/laptop.png';
         bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: d, fill: 'forwards' });
         btn.remove();
         const a = img.animate([{ transform: 'none', borderRadius: '10px' }, { transform: backT, borderRadius: '0px' }], { duration: d, easing: ease, fill: 'forwards' });
-        a.onfinish = () => { screen.style.visibility = ''; layer.remove(); (screen as HTMLElement).focus({ preventScroll: true }); };
+        a.onfinish = () => {
+          screen.style.visibility = ''; layer.remove(); if (!hoverable) screen.focus({ preventScroll: true });
+          // 縮回時滑鼠若還停在筆電螢幕上，要先移開才會再跳出（避免一縮回又馬上放大）
+          const r = screen.getBoundingClientRect();
+          disarmed = mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom ? screen : null;
+        };
       };
       const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
       layer.addEventListener('click', close);
+      // 滑鼠移出放大後的畫面就縮回（等動畫跑完才開始偵測，避免一打開就關掉）
+      if (hoverable) setTimeout(() => img.addEventListener('mouseleave', close), dur);
       addEventListener('keydown', onKey);
       addEventListener('wheel', close, { passive: true });
       addEventListener('touchmove', close, { passive: true });
       open = close;
     };
 
+    if (hoverable) {
+      // 滑過停 0.3 秒才跳出，避免只是滑過去就整個蓋住；捲動中不觸發
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || open) return;
+        const s = (e.target as HTMLElement).closest?.('.lp-screen') as HTMLElement | null;
+        if (disarmed && s !== disarmed) disarmed = null;  // 滑鼠已離開剛縮回的螢幕，解除鎖定
+        if (!s || s === disarmed || timer) return;
+        timer = window.setTimeout(() => { timer = 0; if (s.matches(':hover')) zoom(s); }, 300);
+      });
+      document.addEventListener('pointerout', (e) => {
+        const s = (e.target as HTMLElement).closest?.('.lp-screen') as HTMLElement | null;
+        if (!s || s.contains(e.relatedTarget as Node)) return;
+        clearTimeout(timer); timer = 0;
+        if (s === disarmed) disarmed = null;
+      });
+      addEventListener('scroll', () => { clearTimeout(timer); timer = 0; }, { passive: true });
+    }
     document.addEventListener('click', (e) => {
       const s = (e.target as HTMLElement).closest?.('.lp-screen') as HTMLElement | null;
       if (s) zoom(s);
