@@ -59,7 +59,7 @@ const homeFaqs = companyFaqs;
   <section class="section svc-intro">
     <div class="wrap manifesto">
       <h2 class="center">服務範疇</h2>
-      <p class="lead center">開設醫美診所所需的品牌、空間、系統與行銷，皆可由好境統籌執行</p>
+      {/* 2026-12-16 Kelly：標題下的說明句刪除 */}
     </div>
   </section>
 
@@ -189,6 +189,7 @@ const homeFaqs = companyFaqs;
   /* 四大服務整頁式：深色底、細直格線、內框、英文外框大字、外框數字。
      外框字用 Geologica（Kelly 2026-11-30 選的）；字母內部填底色、描邊畫在底下（paint-order），只露出外框，看不到字母內部的接縫線，Inter 是可變字型，描邊時字母內部會看到交錯的線 */
   .svc-intro { padding-bottom: 48px; }
+  @media (max-width: 719px) { .svc-intro { padding: 32px 0 24px; } .svc-intro h2 { margin-bottom: 0; } }  /* 2026-12-16 Kelly：手機版這塊留白減少 */
   .svc-stage { position: relative; }
   .svc-panel { --bg: var(--heading); --hair: color-mix(in srgb, var(--surface) 14%, transparent); position: relative; display: grid; align-items: center; overflow: hidden; color: var(--surface);
     /* 漸層：上半部維持純色（英文大字與數字的內部填的是 --bg，要對得上），下半部漸到 --bg2，再加兩團品牌色光暈，跟首頁上方的風格一致 */
