@@ -37,7 +37,7 @@ const homeFaqs = companyFaqs;
 <Base title={brand.tagline} description={brand.description} jsonld={[faqSchema(homeFaqs)]}>
 
   <section class="hero">
-    <div class="glow" aria-hidden="true"></div>
+    {/* 2026-12-16 Kelly：主視覺光暈改用全站共用的頁面頂部漸層（global.css body::before），這裡原本的光暈被主視覺區塊裁切、上下有切線 */}
     <div class="wrap hero-inner">
       <div class="eyebrow hero-brand">GoodLife 好境</div>
       <h1 class="hero-title">
@@ -184,8 +184,6 @@ const homeFaqs = companyFaqs;
 
 <style>
   .hero { position: relative; padding: 48px 0 24px; overflow: hidden; }  /* 2026-12-16 Kelly：上方留白縮小（原 96px） */
-  .glow { position: absolute; inset: -30% -10% auto; height: 120%; background: radial-gradient(40% 50% at 30% 30%, var(--brand-glow), transparent 70%), radial-gradient(35% 45% at 75% 20%, rgba(25, 199, 190, .16), transparent 70%); filter: blur(20px); animation: drift 22s ease-in-out infinite alternate; pointer-events: none; }
-  @keyframes drift { to { transform: translate3d(4%, 6%, 0) scale(1.08); } }
   .hero-inner { position: relative; text-align: center; }
   .hero-inner .eyebrow::before { margin: 0 auto 12px; }
   .hero-brand { font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: .08em; margin-bottom: 18px; }
