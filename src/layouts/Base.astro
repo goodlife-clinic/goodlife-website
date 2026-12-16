@@ -137,10 +137,27 @@ const schemas = [org, site, ...jsonld];
   <script is:inline>
     (function () {
       var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mobile-menu');
-      if (btn) btn.addEventListener('click', function () {
-        var open = menu.classList.toggle('open');
+      function setMenu(open) {
+        menu.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
+      }
+      // 2026-12-15 Kelly：電腦（有滑鼠）滑到 ☰ 就打開選單，滑鼠離開導覽列和選單 0.3 秒後收起；手機（觸控）維持點 ☰ 開關
+      var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+      var closeTimer = null;
+      function cancelClose() { clearTimeout(closeTimer); }
+      function closeSoon() { cancelClose(); closeTimer = setTimeout(function () { setMenu(false); }, 300); }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          // 有滑鼠時，滑過已經打開了，點一下不要反而關掉
+          setMenu(hoverable.matches ? true : !menu.classList.contains('open'));
+        });
+        btn.addEventListener('mouseenter', function () { if (hoverable.matches) { cancelClose(); setMenu(true); } });
+        [document.querySelector('.nav'), menu].forEach(function (el) {
+          el.addEventListener('mouseenter', function () { if (hoverable.matches) cancelClose(); });
+          el.addEventListener('mouseleave', function () { if (hoverable.matches && menu.classList.contains('open')) closeSoon(); });
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); } });
+      }
       // 2026-12-14 Kelly：往下捲時導覽列縮成 logo＋選單；在頁面最上方或最下方才展開完整導覽
       var bar = document.querySelector('.nav'), ticking = false;
       function navState() {

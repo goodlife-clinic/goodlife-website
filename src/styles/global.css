@@ -16,7 +16,7 @@
   --serif: 'Inter', 'Noto Sans TC', -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   --sans: 'Inter', 'Noto Sans TC', -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   --mono: 'Inter', ui-monospace, monospace;
-  --wrap: 1280px;
+  --wrap: 1120px;  /* 2026-12-15 Kelly：原 1280px，內容太開不好讀，往中間收 */
   color-scheme: light;
 }
 

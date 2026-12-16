@@ -17,7 +17,7 @@ const list = items.map((i) => ({ ...i, img: find(i.file) })).filter((i) => i.img
       <div class={'shots' + (list.length > 1 ? ' two' : '')}>
         {list.map((i) => (
           <figure class={i.img!.width < i.img!.height ? 'phone' : 'wide'}>
-            <Image src={i.img!} alt={i.caption} quality={92} widths={i.img!.width < i.img!.height ? [300, 600, 780] : [640, 960, 1280, 1920, 2560]} sizes={i.img!.width < i.img!.height ? '300px' : '(min-width: 1280px) 1248px, 100vw'} />
+            <Image src={i.img!} alt={i.caption} quality={92} widths={i.img!.width < i.img!.height ? [300, 600, 780] : [640, 960, 1280, 1920, 2560]} sizes={i.img!.width < i.img!.height ? '300px' : '(min-width: 1120px) 1056px, 100vw'} />
             <figcaption>{i.caption}</figcaption>
           </figure>
         ))}
