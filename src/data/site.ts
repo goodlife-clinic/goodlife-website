@@ -110,7 +110,7 @@ export const services = [
     link: signageSite,  // 2026-12-15：連到獨立網站
     en: 'SIGNAGE',
     story: '中正路大型 LED 看板刊登，以及戶外 LED 安裝。',  // 2026-12-14 Kelly：首頁敘述刪減到一行
-    headline: 'LED 看板刊登與安裝',  // 2026-12-14 Kelly：原「把品牌放上城市的牆面」太土，改簡短具體
+    headline: '看板刊登與安裝',  // 2026-12-14 Kelly：原「把品牌放上城市的牆面」太土，改簡短具體；2026-12-16 Kelly：刪掉「LED」
     question: '開幕、新品或建案公開，如何讓周邊的人看見？',
     body: '戶外 LED 看板廣告刊登，以及戶外 LED 招牌與大型看板的安裝。',
     items: [
