@@ -1,31 +1,50 @@
 ---
-// 服務頁共用：問題式引言 + 服務細項卡片 + 費用與時程說明（內容在 site.ts 的 services）
+// 服務頁共用：問題式引言 + 服務細項 + 費用與時程說明（內容在 site.ts 的 services）
+// 2026-12-16 Kelly：改得「厲害一點」——比照關於我們「格霖事業版圖」：空心大編號、細線分隔；同日再改淺色底深色字（品牌規劃、場域裝修、行銷整合三頁共用）
 import { services } from '../data/site';
 interface Props { href: string; alt?: boolean }
-const { href, alt = false } = Astro.props;
+const { href } = Astro.props;
 const s = services.find((x) => x.href === href)!;
 ---
-<section class={'section' + (alt ? ' alt' : '')}>
+<section class="section svc-items">
   <div class="wrap">
-    <h2>服務內容</h2>
-    <p class="lead">{s.question}</p>
-    <ol class="grid c2 items">
+    <div class="si-head">
+      <span class="si-eyebrow">SERVICES</span>
+      <h2>服務內容</h2>
+      <p class="si-q">{s.question}</p>
+    </div>
+    <ol class="si-list">
       {s.items.map((it, i) => (
-        <li class="card reveal">
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <li class="si-row reveal">
+          <span class="si-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{it.t}</h3>
           <p>{it.d}</p>
         </li>
       ))}
     </ol>
-    <p class="muted fee">費用與時程依院所規模與範圍而定，將於諮詢時一併確認。</p>
+    <p class="si-fee">費用與時程依院所規模與範圍而定，將於諮詢時一併確認。</p>
   </div>
 </section>
 <style>
-  .items { list-style: none; padding: 0; margin: 24px 0 0; }
-  .num { color: var(--teal-ink); font-weight: 700; font-size: .9rem; }
-  .items h3 { margin: 6px 0 4px; }
-  /* 細項是單數時，最後一張占滿整排，不留半邊空位 */
-  .items li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .fee { margin: 20px 0 0; font-size: .95rem; }
+  /* 2026-12-16 Kelly：改淺色底、深色內容（版型不變：空心大編號、細線分隔） */
+  .svc-items { position: relative; overflow: hidden; background: var(--surface); color: var(--ink); }
+  .svc-items::before { content: ''; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 120%; pointer-events: none; filter: blur(40px);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-bright) 10%, transparent), transparent); }
+  .svc-items .wrap { position: relative; }
+  .si-head { display: grid; gap: 10px; margin-bottom: 48px; }
+  .si-eyebrow { font: 600 .8rem/1 'Geologica', var(--sans); letter-spacing: .32em; color: var(--teal-ink); }
+  .si-head h2 { margin: 0; color: var(--heading); }
+  .si-q { margin: 4px 0 0; font-size: 1.12rem; color: var(--ink-2); }
+  .si-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .si-row { position: relative; display: grid; grid-template-columns: 1fr; gap: 6px 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .si-row::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 0; height: 2px; background: var(--grad); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .si-row:hover::after { width: 100%; }
+  .si-num { font: 600 clamp(2.4rem, 4vw, 3.4rem)/1 'Geologica', var(--sans); color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--heading) 40%, transparent); transition: -webkit-text-stroke-color .3s; }
+  .si-row:hover .si-num { -webkit-text-stroke-color: var(--brand); }
+  .si-row h3 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--heading); letter-spacing: .08em; }
+  .si-row p { margin: 0; color: var(--ink-2); line-height: 1.9; }
+  .si-fee { margin: 28px 0 0; font-size: .95rem; color: var(--ink-3); }
+  @media (min-width: 820px) {
+    .si-row { grid-template-columns: 7rem 13rem 1fr; align-items: center; padding: 34px 0; }
+  }
 </style>

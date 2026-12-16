@@ -15,13 +15,13 @@ import { faqSchema, softwareSchema, breadcrumb } from '../data/schema';
 const title = '營運系統';
 const description = brand.systemDescription;
 const fmt = (n: number) => 'NT$ ' + n.toLocaleString('zh-TW');
-const security = [
-  { t: '各院所獨立資料庫', d: '各院所使用專屬的資料庫與網址，資料不與其他院所共用。' },
-  { t: '連線與儲存全程加密', d: '瀏覽器至系統全程採 HTTPS 加密，資料庫儲存亦經加密處理。' },
-  { t: '角色權限逐項設定', d: '各功能可使用的職務，可於權限表逐項開啟或關閉。' },
-  { t: '資料庫層級的存取控制', d: '資料庫本身即驗證登入者職務，未經授權的資料無法讀取。' },
-  { t: '重要操作留存稽核紀錄', d: '退費、改價、改金額、作廢等操作，均記錄操作人員、時間與修改內容，紀錄僅能新增、不可修改。' },
-  { t: '病歷僅開放醫事人員', d: '病歷相關功能僅能開放予醫師與護理師，其他職務的病歷權限為鎖定狀態。' },
+const security = [  // 2026-12-16 Kelly：字太多，說明縮成一句
+  { t: '各院所獨立資料庫', d: '專屬資料庫與網址，不與他院共用。' },
+  { t: '連線與儲存全程加密', d: 'HTTPS 連線，資料加密儲存。' },
+  { t: '角色權限逐項設定', d: '每項功能可依職務開關。' },
+  { t: '資料庫層級的存取控制', d: '未經授權，資料無法讀取。' },
+  { t: '重要操作留存稽核紀錄', d: '退費、改價、作廢皆留紀錄，不可修改。' },
+  { t: '病歷僅開放醫事人員', d: '僅醫師與護理師可開啟病歷。' },
 ];
 // 琢藝的數字：業主 2026-11-06 同意公開，不要自己加新數字（統計期間與計算方式見原客戶故事頁的註解）
 // 導入 1 個月／使用 6 個月／50 位員工三張數字卡已在首頁數字牆，2026-12-01 Kelly 要求從本頁拿掉
@@ -256,7 +256,7 @@ import voice5 from '../assets/photos/voice-5.webp';
         <div class="zy-photo"><Photo src={zhuoyiLobby} alt="琢藝美學診所候診區：弧形落地窗旁的長沙發、單人沙發與圓形茶几" ratio="16 / 9" sizes="(min-width: 1280px) 680px, 100vw" /></div>
       </div>
       {/* 「導入前後的主要差異」2026-12-01 Kelly 要求刪除，六個月成效移到這裡 */}
-      <h3 style="margin-top:40px">導入 6 個月的成效</h3>  {/* 統計期間 2026-05-06 至 11-06，2026-12-01 Kelly 要求標題不寫日期 */}
+      <h3 class="impact-title">導入 6 個月的成效</h3>  {/* 統計期間 2026-05-06 至 11-06，2026-12-01 Kelly 要求標題不寫日期 */}
       <div class="grid c3 impact">
         {impact.map((m) => <div class="card"><b class="big">{m.n}</b><p>{m.t}</p></div>)}
       </div>
@@ -440,6 +440,7 @@ import voice5 from '../assets/photos/voice-5.webp';
   .inherit-box { border: 1px solid var(--brand); border-radius: 999px; padding: 2px 12px; font-size: .88rem; line-height: 1.6; color: var(--brand-deep); font-weight: 600; background: var(--brand-soft); }
   .plus { font-family: var(--sans); font-weight: 800; letter-spacing: .12em; color: var(--brand); font-size: .85rem; }
   .billing-link { margin: 28px 0 0; }
+  #pricing { padding-bottom: 48px; }  /* 2026-12-16 Kelly：價格方案下方留白減少（原 88px） */
   .faq-more { margin: 24px 0 0; }
   .more { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
   .more .card { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 84px; padding: 18px 16px; }
@@ -633,6 +634,7 @@ import voice5 from '../assets/photos/voice-5.webp';
   #story { overflow-x: clip; }
   .voices-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; }
   .voices-head h3 { margin: 0; }
+  .impact-title { margin: 48px 0 16px; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; color: var(--heading); }  /* 2026-12-16 Kelly：標題大一點 */
   .voices-viewport { --s: 300px; --L: 440px; --g: 20px; margin-top: 16px; }
   .voices { display: flex; align-items: flex-start; gap: var(--g); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .voice { position: relative; flex: none; width: var(--L); height: var(--L); margin: 0; border-radius: var(--radius); overflow: hidden; scroll-snap-align: start; isolation: isolate; cursor: pointer;

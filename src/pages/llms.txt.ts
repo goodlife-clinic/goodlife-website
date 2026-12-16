@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
 > ${brand.description}
 
 - 經營公司：${brand.company}
-- 本業：系統櫃工廠，桃園龜山自有工廠，台北另有展間
+- 本業：系統櫃工廠，桃園龜山工廠自營，台北另有展間
 - 服務對象：台灣自費醫美診所
 - 更新日期：${brand.updated}
 
@@ -26,7 +26,7 @@ ${processSteps.map((s, i) => `${i + 1}. ${s.t}：${s.d}`).join('\n')}
 
 - [首頁](${u('/')})
 - [品牌規劃](${u('/branding')})
-- [場域裝修](${u('/interior')})：本業，自有工廠從設計、加工到安裝
+- [場域裝修](${u('/interior')})：本業，工廠自營，從設計、加工到安裝
 - [營運系統](${u('/system')})：${brand.systemName}的功能、角色、導入、價格、資安、案例分享與常見問答（價格純文字版：${u('/pricing.md')}）
 - [行銷整合](${u('/marketing')})
 - [顧問流程](${u('/#process')})

@@ -7,16 +7,20 @@ import ImgSlot from '../components/ImgSlot.astro';
 import Photo from '../components/Photo.astro';
 import heroInterior from '../assets/photos/hero-interior.jpg';
 // 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
-import caseGrille from '../assets/photos/case-grille.jpg';
-import caseDining from '../assets/photos/case-dining.jpg';
+// 2026-12-16 Kelly：實景照與診所空間案例改用格霖施作的醫美診所照片（wetransfer 醫美商空）；不寫診所名稱
+import clinicGrilleWall from '../assets/photos/clinic-grille-wall.jpg';
+import clinicArchCorridor from '../assets/photos/clinic-arch-corridor.jpg';
+import clinicCounter from '../assets/photos/clinic-counter.jpg';
+import clinicConsult from '../assets/photos/clinic-consult.jpg';
+import clinicTreatment from '../assets/photos/clinic-treatment.jpg';
 import ServiceItems from '../components/ServiceItems.astro';
 import { brand } from '../data/site';
 import { breadcrumb } from '../data/schema';
 
 const title = '場域裝修';
-const description = `場域裝修是好境的本業：${brand.company}為系統櫃工廠，桃園龜山自有工廠，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。`;
+const description = `場域裝修是好境的本業：${brand.company}為系統櫃工廠，桃園龜山工廠自營，結合全自動設備與木工技術，自設計、加工至安裝一條龍完成。`;
 const how = [
-  { t: brand.company, d: '桃園龜山自有工廠，結合全自動設備與木工技術。' },  // 2026-12-14 Kelly：第一格標題放格霖名稱
+  { t: brand.company, d: '桃園龜山工廠自營，結合全自動設備與木工技術。' },  // 2026-12-14 Kelly：第一格標題放格霖名稱
   { t: '從設計到安裝', d: '設計、工廠加工與現場安裝皆由同一團隊負責。' },
   { t: '進口板材原廠直送', d: '系統板材由原廠直送工廠，統一加工。' },
   { t: '特殊工藝工廠統一製作', d: '格柵板、弧形門板與門組。' },  // 2026-12-14 Kelly：縮成一行
@@ -53,7 +57,7 @@ const experience = [
       <div class="exp-grid">
         {experience.map((e) => (
           <div class="exp-card reveal">
-            <b><span data-count={e.n}>{e.n}</span><small>+</small></b>
+            <b><span data-count={e.n} style={`min-width:${String(e.n).length}ch`}>{e.n}</span><small>+</small></b>
             <span>{e.t}</span>
           </div>
         ))}
@@ -63,15 +67,15 @@ const experience = [
 
   <section class="section alt">
     <div class="wrap">
-      <h2>自有工廠</h2>
+      <h2>工廠自營</h2>
       {/* 2026-12-15：標題下的說明段落刪除（內容與下方格霖卡片重複） */}
       <div class="grid c4">
         {/* 2026-12-14 Kelly：第一格（格霖）跳色 */}
         {how.map((h, i) => <div class:list={['card reveal', { hl: i === 0 }]}><h3>{h.t}</h3><p>{h.d}</p></div>)}
       </div>
       <div class="grid c2" style="margin-top:24px">
-        <Photo src={caseGrille} alt="格霖施作的系統櫃實景：木紋格柵隔屏與弧形展示龕" sizes="(min-width: 720px) 50vw, 100vw" />
-        <Photo src={caseDining} alt="格霖施作的系統櫃實景：木紋高櫃、灰色電視牆與餐廳空間" sizes="(min-width: 720px) 50vw, 100vw" />
+        <Photo src={clinicGrilleWall} alt="格霖施作的醫美診所實景：弧形木紋格柵牆與白色弧牆走道" sizes="(min-width: 720px) 50vw, 100vw" />
+        <Photo src={clinicArchCorridor} alt="格霖施作的醫美診所實景：拱門布簾療程室入口與壁燈走道" sizes="(min-width: 720px) 50vw, 100vw" />
       </div>
     </div>
   </section>
@@ -81,9 +85,18 @@ const experience = [
       <h2>診所空間案例</h2>
       <p class="lead">照片經客戶同意後公開</p>
       <div class="grid c3">
-        <ImgSlot label="櫃台與候診區" ratio="4 / 3" />
-        <ImgSlot label="諮詢室" ratio="4 / 3" />
-        <ImgSlot label="療程室" ratio="4 / 3" />
+        <div class="case-item">
+          <Photo src={clinicCounter} alt="醫美診所櫃台：木紋檯面、大理石櫃台與發光層架" sizes="(min-width: 720px) 33vw, 100vw" />
+          <p class="case-cap">櫃台與候診區</p>
+        </div>
+        <div class="case-item">
+          <Photo src={clinicConsult} alt="醫美診所諮詢室：黑鐵發光層架、諮詢桌與橘色座椅" sizes="(min-width: 720px) 33vw, 100vw" />
+          <p class="case-cap">諮詢室</p>
+        </div>
+        <div class="case-item">
+          <Photo src={clinicTreatment} alt="醫美診所療程室：白色系統櫃、洗手檯與療程床" sizes="(min-width: 720px) 33vw, 100vw" />
+          <p class="case-cap">療程室</p>
+        </div>
       </div>
     </div>
   </section>
@@ -122,7 +135,9 @@ const experience = [
   .exp-card:last-child { padding-right: 0; }
   .exp-card + .exp-card { border-left: 1px solid color-mix(in srgb, var(--surface) 30%, transparent); }
   .exp-card b { display: block; font-family: var(--sans); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .exp-card b span { display: inline-block; text-align: right; }  /* 2026-12-16 Kelly：數字跳動時先保留最終位數的寬度，下方文字不跟著移動 */
   .exp-card small { font-size: .8em; }
+  .case-cap { margin: 12px 0 0; font-weight: 600; color: var(--heading); letter-spacing: .06em; }  /* 2026-12-16 Kelly：診所空間案例照片下標註場域 */
   .exp-card > span { display: block; margin-top: 10px; font-size: 1rem; letter-spacing: .2em; color: color-mix(in srgb, var(--surface) 85%, transparent); }
   @media (max-width: 760px) {
     .exp { padding: 56px 0; }

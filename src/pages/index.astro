@@ -19,7 +19,8 @@ import svcInterior from '../assets/photos/svc-interior.jpg';
 import svcMarketing from '../assets/photos/svc-marketing.jpg';
 import svcSignage from '../assets/photos/svc-signage.webp';
 // 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
-import caseLiving from '../assets/photos/case-living.jpg';
+// 2026-12-16 Kelly：實景照改用格霖施作的醫美診所照片（wetransfer 醫美商空）；不寫診所名稱
+import clinicLoungeBench from '../assets/photos/clinic-lounge-bench.jpg';
 // 四大服務代表圖（2026-12-01 Kelly 提供的示意圖，圖片需求 #18–21）
 // 2026-12-15 數位看板代表圖：Kelly 提供的示意圖（寬幅，裁成 4:3 時保留右側看板畫面）。版位實景仍要真實照片，不能用這張冒充
 const svcPhoto: Record<string, { src: ImageMetadata; alt: string; pos?: string } | undefined> = {
@@ -58,12 +59,21 @@ const homeFaqs = companyFaqs;
   <section class="section svc-intro">
     <div class="wrap manifesto">
       <h2 class="center">服務範疇</h2>
-      <p class="lead center">開設醫美診所所需的品牌、空間、系統與行銷，皆可由好境統籌執行</p>
+      {/* 2026-12-16 Kelly：標題下的說明句刪除 */}
     </div>
   </section>
 
   <!-- 四大服務整頁式呈現（2026-11-30 Kelly，參考整頁專案展示）：每項一整頁，電腦版往下捲時下一頁疊上來；
        進場時英文大字、數字、標題、圖片依序滑入。內容來自 site.ts 的 services -->
+  {/* 2026-12-16 Kelly：英文字改用濾鏡描外框——字型筆畫有重疊，用 text-stroke 會把字裡面的重疊筆畫也描出來 */}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="sp-outline" x="-5%" y="-5%" width="110%" height="110%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="grow" />
+      <feComposite in="grow" in2="SourceAlpha" operator="out" result="ring" />
+      <feFlood style="flood-color: var(--surface); flood-opacity: .8" />
+      <feComposite in2="ring" operator="in" />
+    </filter>
+  </svg>
   <div class="svc-stage">
     {services.map((s, i) => (
       <section class={`svc-panel sp${i + 1}`} aria-labelledby={`svc-${i}`}>
@@ -124,33 +134,47 @@ const homeFaqs = companyFaqs;
   {/* 2026-12-15：原「從 0 到 100」六步驟流程區塊刪除（processSteps 資料仍留給 llms.txt 用）；之後的區塊底色深淺對調，維持交錯 */}
 
   <section class="section">
-    <div class="wrap"><div class="sec-head"><h2>自有工廠</h2><p class="lead">本業為系統櫃工廠，自設計、加工至安裝皆自行完成</p></div></div>
+    <div class="wrap"><div class="sec-head"><h2>工廠自營</h2></div>{/* 2026-12-16 Kelly：標題下說明刪除 */}</div>
     <div class="wrap split">
       <div>
-        <p class="lead">經營好境的{brand.company}為系統櫃工廠：於桃園龜山設有自有工廠，結合全自動設備與木工技術；進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝於工廠統一製作。</p>
-        <div class="btn-row"><a class="btn btn-ghost" href="/interior">場域裝修</a><a class="btn btn-ghost" href="/about">關於我們</a></div>
+        {/* 2026-12-16 Kelly：長段落改成條列（標籤＋一句話），較好閱讀 */}
+        <p class="facts-intro">{brand.company}｜系統櫃工廠</p>
+        <dl class="facts">
+          <div><dt>工廠</dt><dd>桃園龜山工廠自營</dd></div>
+          <div><dt>技術</dt><dd>全自動設備結合木工技術</dd></div>
+          <div><dt>板材</dt><dd>進口板材原廠直送</dd></div>
+          <div><dt>工藝</dt><dd>格柵板、弧形門板、門組等特殊工藝，於工廠統一製作</dd></div>
+        </dl>
+        <div class="btn-row strong-btns"><a class="btn btn-ghost" href="/interior">場域裝修<span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/about">關於我們<span aria-hidden="true">→</span></a></div>
       </div>
-      <Photo src={caseLiving} alt="格霖施作的系統櫃實景：木紋收納櫃牆、展示層架與餐廳空間" />
+      <Photo src={clinicLoungeBench} alt="格霖施作的醫美診所實景：白色弧形候診沙發座與底部間接照明、展示層架" />
     </div>
   </section>
 
   <section class="section alt">
-    <div class="wrap"><div class="sec-head"><h2>營運系統</h2><p class="lead">開業後，以單一系統整合全院營運</p></div></div>
+    <div class="wrap"><div class="sec-head"><h2>營運系統</h2></div>{/* 2026-12-16 Kelly：標題下說明刪除 */}</div>
     <div class="wrap split">
       <figure class="shot">
         <Laptop><Image src={perfDesktop} alt="好境營運系統的業績總表：一個月的業績合計與每位人員的個人業績、產品業績，示範資料" quality={90} widths={[720, 1280]} sizes="(min-width: 1080px) 540px, 88vw" /></Laptop>
         <figcaption class="muted">資料為模擬數據。</figcaption>
       </figure>
       <div>
-        <p class="lead">預約、結帳、電子發票、套票儲值金、會計傳票、抽成薪資、庫存與經營報表，彼此自動連動。本系統於琢藝美學診所的日常營運中開發完成。</p>
-        <div class="btn-row"><a class="btn btn-ghost" href="/system">系統介紹</a><a class="btn btn-ghost" href="/system#story">案例分享</a></div>
+        {/* 2026-12-16 Kelly：比照上方「工廠自營」改成條列與明顯按鈕 */}
+        <p class="facts-intro">於琢藝美學診所的日常營運中開發完成</p>
+        <dl class="facts">
+          <div><dt>櫃台</dt><dd>預約、結帳、電子發票</dd></div>
+          <div><dt>會員</dt><dd>套票與儲值金</dd></div>
+          <div><dt>財務</dt><dd>會計傳票、抽成薪資</dd></div>
+          <div><dt>管理</dt><dd>庫存與經營報表，各項資料彼此自動連動</dd></div>
+        </dl>
+        <div class="btn-row strong-btns"><a class="btn btn-ghost" href="/system">系統介紹<span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/system#story">案例分享<span aria-hidden="true">→</span></a></div>
       </div>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap">
-      <div class="sec-head"><h2>常見問答</h2><p class="lead">院長最常提出的問題</p></div>
+      <div class="sec-head"><h2>常見問答</h2></div>{/* 2026-12-16 Kelly：標題下說明刪除 */}
       <Faq items={homeFaqs} />
       <p style="margin-top:24px"><a class="btn btn-ghost btn-sm" href="/faq">全部常見問答</a></p>
     </div>
@@ -160,7 +184,7 @@ const homeFaqs = companyFaqs;
 </Base>
 
 <style>
-  .hero { position: relative; padding: 96px 0 24px; overflow: hidden; }
+  .hero { position: relative; padding: 48px 0 24px; overflow: hidden; }  /* 2026-12-16 Kelly：上方留白縮小（原 96px） */
   .glow { position: absolute; inset: -30% -10% auto; height: 120%; background: radial-gradient(40% 50% at 30% 30%, var(--brand-glow), transparent 70%), radial-gradient(35% 45% at 75% 20%, rgba(25, 199, 190, .16), transparent 70%); filter: blur(20px); animation: drift 22s ease-in-out infinite alternate; pointer-events: none; }
   @keyframes drift { to { transform: translate3d(4%, 6%, 0) scale(1.08); } }
   .hero-inner { position: relative; text-align: center; }
@@ -188,6 +212,7 @@ const homeFaqs = companyFaqs;
   /* 四大服務整頁式：深色底、細直格線、內框、英文外框大字、外框數字。
      外框字用 Geologica（Kelly 2026-11-30 選的）；字母內部填底色、描邊畫在底下（paint-order），只露出外框，看不到字母內部的接縫線，Inter 是可變字型，描邊時字母內部會看到交錯的線 */
   .svc-intro { padding-bottom: 48px; }
+  @media (max-width: 719px) { .svc-intro { padding: 32px 0 24px; } .svc-intro h2 { margin-bottom: 0; } }  /* 2026-12-16 Kelly：手機版這塊留白減少 */
   .svc-stage { position: relative; }
   .svc-panel { --bg: var(--heading); --hair: color-mix(in srgb, var(--surface) 14%, transparent); position: relative; display: grid; align-items: center; overflow: hidden; color: var(--surface);
     /* 漸層：上半部維持純色（英文大字與數字的內部填的是 --bg，要對得上），下半部漸到 --bg2，再加兩團品牌色光暈，跟首頁上方的風格一致 */
@@ -203,10 +228,11 @@ const homeFaqs = companyFaqs;
   /* 服務卡片 5 張：手機一欄、平板兩欄（第 5 張占整排）、寬螢幕一排 5 張 */
   @media (min-width: 720px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } .svc-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
   @media (min-width: 1180px) { .svc-grid { grid-template-columns: repeat(5, 1fr); } .svc-grid > :last-child:nth-child(odd) { grid-column: auto; } }
+  /* 2026-12-16 Kelly：背景英文字縮小（原最大 14rem／15vw） */
   /* 背景直線格線 2026-12-01 Kelly 要求刪除 */
   /* 內框細線也一起刪（同上） */
-  .sp-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 96px; pointer-events: none; }
-  .sp-word { font: 600 clamp(3.6rem, 15vw, 14rem)/1 'Geologica', var(--sans); letter-spacing: .02em; color: var(--bg); -webkit-text-stroke: 3px color-mix(in srgb, var(--surface) 45%, transparent); paint-order: stroke fill; white-space: nowrap; transform: translateX(6%); }
+  .sp-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 40px; pointer-events: none; z-index: 2; }  /* 2026-12-16 Kelly：原 96px，色塊壓緊後跟著上移；英文字改壓在圖片上 */
+  .sp-word { font: 600 clamp(3rem, 11vw, 10rem)/1 'Geologica', var(--sans); letter-spacing: .02em; color: var(--surface); filter: url(#sp-outline); white-space: nowrap;  /* 2026-12-16 Kelly：細線外框、壓在圖片上（空心，不遮圖）；外框由上方 SVG 濾鏡產生，字裡不會出現重疊筆畫 */ transform: translateX(6%); }
   .sp-inner { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 140px 28px 72px; display: grid; gap: 36px; align-items: end; }
   .sp-num { display: block; font: 600 clamp(4.5rem, 10vw, 8.5rem)/1 'Geologica', var(--sans); color: var(--bg); -webkit-text-stroke: 3px var(--surface); paint-order: stroke fill; }
   /* 數字填色動畫：平常是外框，滑鼠移到數字上時白色由下往上填滿，移開再退回外框。
@@ -225,11 +251,11 @@ const homeFaqs = companyFaqs;
   .sp-media :global(.img-slot) { background: color-mix(in srgb, var(--surface) 10%, transparent); border-color: color-mix(in srgb, var(--surface) 35%, transparent); color: color-mix(in srgb, var(--surface) 75%, transparent); }
   .sp-media :global(.img-slot b) { color: var(--surface); }
   @media (min-width: 900px) {
-    .sp-inner { grid-template-columns: 5fr 6fr; gap: 56px; padding: 22vh 48px 10vh; }
+    .sp-inner { grid-template-columns: 5fr 6fr; gap: 56px; padding: 110px 48px 100px; }  /* 2026-12-16 Kelly：色塊壓緊（原 22vh／10vh）；再改上方少、下方多 */
   }
   /* 電腦版：每頁佔滿一個畫面，往下捲時下一頁疊上來 */
   @media (min-width: 900px) and (min-height: 640px) {
-    .svc-panel { position: sticky; top: 0; height: 100vh; }
+    .svc-panel { position: sticky; top: 0; }  /* 2026-12-16 Kelly：不再撐滿整個畫面（原 height: 100vh），高度跟內容走 */
   }
   /* 進場動畫：有 JS 才先藏起來，捲到該頁時依序滑入 */
   :global(.js) .sp-word { opacity: 0; transform: translateX(18%); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
@@ -252,13 +278,24 @@ const homeFaqs = companyFaqs;
   .sec-head .lead { margin: 0 auto; }
 
   /* 數字牆 */
-  .proof-sec { padding: 128px 0 136px;
+  .proof-sec { padding: 80px 0 88px;  /* 2026-12-16 Kelly：上下留白減少（原 128/136px） */
     /* 2026-12-01 Kelly：加漸層。左上亮藍、右下湖水藍的柔光，底色由淺到淡藍 */
     background:
       radial-gradient(55% 70% at 8% 0%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%),
       var(--bg); }  /* 2026-12-01 Kelly：底下不要漸層（拿掉右下湖水藍柔光與往下變色），只留左上柔光 */
   .proof-lead { margin: 0 auto; }
-  @media (max-width: 719px) { .proof-sec { padding: 88px 0 96px; } }
+  /* 2026-12-16 Kelly：工廠自營區的兩個按鈕改明顯一點（品牌藍框、白底、箭頭；滑過填滿） */
+  .strong-btns .btn { background: var(--surface); color: var(--brand-deep); border: 1.5px solid var(--brand); box-shadow: 0 6px 18px -10px var(--brand-glow); }
+  .strong-btns .btn span { transition: transform .2s; }
+  .strong-btns .btn:hover { background: var(--brand); color: var(--surface); border-color: var(--brand); }
+  .strong-btns .btn:hover span { transform: translateX(3px); }
+  /* 2026-12-16 Kelly：工廠自營、營運系統的說明改成條列 */
+  .facts-intro { margin: 0 0 14px; font-size: .95rem; font-weight: 600; letter-spacing: .08em; color: var(--brand-deep); }
+  .facts { margin: 0 0 28px; border-top: 1px solid var(--line); }
+  .facts > div { display: grid; grid-template-columns: 4.5em 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-weight: 700; color: var(--heading); letter-spacing: .1em; }
+  .facts dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 719px) { .proof-sec { padding: 56px 0 64px; } }
   .proof { display: grid; gap: 16px; margin-top: 32px; }
   @media (min-width: 900px) { .proof { grid-template-columns: repeat(3, 1fr); } }
   .proof-card { position: relative; overflow: hidden; text-align: center; padding: 32px 24px 28px; border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 20px; }
