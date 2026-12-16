@@ -160,11 +160,14 @@ const schemas = [org, site, ...jsonld];
       }
       // 2026-12-14 Kelly：往下捲時導覽列縮成 logo＋選單；在頁面最上方或最下方才展開完整導覽
       var bar = document.querySelector('.nav'), ticking = false;
+      // 2026-12-16 Kelly：電腦版（有滑鼠、寬 1080 以上）縮成膠囊後不放 ☰，滑鼠碰到膠囊就展開整條導覽，離開 0.3 秒後縮回
+      var navHover = false, navTimer = null;
+      function wideDesk() { return hoverable.matches && window.innerWidth >= 1080; }
       function navState() {
         ticking = false;
         var y = window.scrollY, edge = 80;
         var atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - edge;
-        var compact = y > edge && !atBottom;
+        var compact = y > edge && !atBottom && !(navHover && wideDesk());
         if (bar.classList.contains('compact') === compact) return;
         bar.classList.toggle('compact', compact);
         bar.classList.toggle('expanded', !compact);  // 展開時中間導覽淡入（首次載入不加，避免一進頁就閃）
@@ -176,6 +179,12 @@ const schemas = [org, site, ...jsonld];
       if (bar) {
         window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(navState); } }, { passive: true });
         window.addEventListener('resize', navState);
+        function navEnter() { clearTimeout(navTimer); if (!navHover && wideDesk()) { navHover = true; navState(); } }
+        function navLeave() { clearTimeout(navTimer); navTimer = setTimeout(function () { navHover = false; navState(); }, 300); }
+        bar.addEventListener('mouseenter', navEnter);
+        bar.addEventListener('mouseleave', navLeave);
+        bar.addEventListener('focusin', navEnter);  // 用鍵盤 Tab 進導覽也展開
+        bar.addEventListener('focusout', function (e) { if (!bar.contains(e.relatedTarget)) navLeave(); });
         navState();
       }
       var els = document.querySelectorAll('.reveal');
