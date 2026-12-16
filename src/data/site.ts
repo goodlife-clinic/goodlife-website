@@ -28,7 +28,7 @@ export const svcLink = (s: { href: string; link?: string }) => s.link ?? s.href;
 export const svcUrl = (s: { href: string; link?: string }) => s.link ?? brand.url + s.href;
 
 export const nav = [
-  { href: '/', label: '顧問流程' },
+  { href: '/', label: '品牌顧問' },  // 2026-12-16 Kelly：導覽「顧問流程」改名「品牌顧問」（首頁按鈕「顧問流程」不變）
   { href: '/system', label: '營運系統' },
   { href: '/branding', label: '品牌規劃' },
   { href: '/interior', label: '場域裝修' },
