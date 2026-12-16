@@ -7,7 +7,7 @@ import Photo from '../components/Photo.astro';
 // 2026-12-15 Kelly：不放工廠照片，改用格霖官網案例照（D:\05 格霖\格霖廣告參考\官網案例照）中的系統櫃實景，住宅案例，不可當診所案例
 // 2026-12-16 Kelly：實景照改用格霖施作的醫美診所照片；不寫診所名稱
 import clinicArchCabinet from '../assets/photos/clinic-arch-cabinet.jpg';
-import showroomSamples from '../assets/photos/showroom-samples.jpg';
+import clinicVanity from '../assets/photos/clinic-vanity.jpg';  // 2026-12-16 Kelly：展間照換成與左圖風格相近的診所實景
 import { brand } from '../data/site';
 import { breadcrumb } from '../data/schema';
 
@@ -40,7 +40,7 @@ const principles = [
   <section class="section tight">
     <div class="wrap grid c2">
       <Photo src={clinicArchCabinet} alt="格霖施作的醫美診所實景：弧形發光展示櫃與拱門布簾入口" sizes="(min-width: 720px) 50vw, 100vw" />
-      <Photo src={showroomSamples} alt="格霖板材展間：整面板材樣品牆、格柵板與門組展示" sizes="(min-width: 720px) 50vw, 100vw" />
+      <Photo src={clinicVanity} alt="格霖施作的醫美診所實景：燈泡化妝鏡、化妝檯與拱形層架" sizes="(min-width: 720px) 50vw, 100vw" />
     </div>
   </section>
 
