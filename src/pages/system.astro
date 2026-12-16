@@ -256,7 +256,7 @@ import voice5 from '../assets/photos/voice-5.webp';
         <div class="zy-photo"><Photo src={zhuoyiLobby} alt="琢藝美學診所候診區：弧形落地窗旁的長沙發、單人沙發與圓形茶几" ratio="16 / 9" sizes="(min-width: 1280px) 680px, 100vw" /></div>
       </div>
       {/* 「導入前後的主要差異」2026-12-01 Kelly 要求刪除，六個月成效移到這裡 */}
-      <h3 style="margin-top:40px">導入 6 個月的成效</h3>  {/* 統計期間 2026-05-06 至 11-06，2026-12-01 Kelly 要求標題不寫日期 */}
+      <h3 class="impact-title">導入 6 個月的成效</h3>  {/* 統計期間 2026-05-06 至 11-06，2026-12-01 Kelly 要求標題不寫日期 */}
       <div class="grid c3 impact">
         {impact.map((m) => <div class="card"><b class="big">{m.n}</b><p>{m.t}</p></div>)}
       </div>
@@ -634,6 +634,7 @@ import voice5 from '../assets/photos/voice-5.webp';
   #story { overflow-x: clip; }
   .voices-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; }
   .voices-head h3 { margin: 0; }
+  .impact-title { margin: 48px 0 16px; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; color: var(--heading); }  /* 2026-12-16 Kelly：標題大一點 */
   .voices-viewport { --s: 300px; --L: 440px; --g: 20px; margin-top: 16px; }
   .voices { display: flex; align-items: flex-start; gap: var(--g); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .voice { position: relative; flex: none; width: var(--L); height: var(--L); margin: 0; border-radius: var(--radius); overflow: hidden; scroll-snap-align: start; isolation: isolate; cursor: pointer;
