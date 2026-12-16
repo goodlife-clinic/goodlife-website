@@ -128,8 +128,15 @@ const homeFaqs = companyFaqs;
     <div class="wrap"><div class="sec-head"><h2>工廠自營</h2><p class="lead">本業為系統櫃工廠，自設計、加工至安裝皆自行完成</p></div></div>
     <div class="wrap split">
       <div>
-        <p class="lead">{brand.company}為系統櫃工廠：桃園龜山工廠自營，結合全自動設備與木工技術；進口板材原廠直送，格柵板、弧形門板、門組等特殊工藝於工廠統一製作。</p>
-        <div class="btn-row factory-btns"><a class="btn btn-ghost" href="/interior">場域裝修<span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/about">關於我們<span aria-hidden="true">→</span></a></div>
+        {/* 2026-12-16 Kelly：長段落改成條列（標籤＋一句話），較好閱讀 */}
+        <p class="facts-intro">{brand.company}｜系統櫃工廠</p>
+        <dl class="facts">
+          <div><dt>工廠</dt><dd>桃園龜山工廠自營</dd></div>
+          <div><dt>技術</dt><dd>全自動設備結合木工技術</dd></div>
+          <div><dt>板材</dt><dd>進口板材原廠直送</dd></div>
+          <div><dt>工藝</dt><dd>格柵板、弧形門板、門組等特殊工藝，於工廠統一製作</dd></div>
+        </dl>
+        <div class="btn-row strong-btns"><a class="btn btn-ghost" href="/interior">場域裝修<span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/about">關於我們<span aria-hidden="true">→</span></a></div>
       </div>
       <Photo src={clinicLoungeBench} alt="格霖施作的醫美診所實景：白色弧形候診沙發座與底部間接照明、展示層架" />
     </div>
@@ -143,8 +150,15 @@ const homeFaqs = companyFaqs;
         <figcaption class="muted">資料為模擬數據。</figcaption>
       </figure>
       <div>
-        <p class="lead">預約、結帳、電子發票、套票儲值金、會計傳票、抽成薪資、庫存與經營報表，彼此自動連動。本系統於琢藝美學診所的日常營運中開發完成。</p>
-        <div class="btn-row"><a class="btn btn-ghost" href="/system">系統介紹</a><a class="btn btn-ghost" href="/system#story">案例分享</a></div>
+        {/* 2026-12-16 Kelly：比照上方「工廠自營」改成條列與明顯按鈕 */}
+        <p class="facts-intro">於琢藝美學診所的日常營運中開發完成</p>
+        <dl class="facts">
+          <div><dt>櫃台</dt><dd>預約、結帳、電子發票</dd></div>
+          <div><dt>會員</dt><dd>套票與儲值金</dd></div>
+          <div><dt>財務</dt><dd>會計傳票、抽成薪資</dd></div>
+          <div><dt>管理</dt><dd>庫存與經營報表，各項資料彼此自動連動</dd></div>
+        </dl>
+        <div class="btn-row strong-btns"><a class="btn btn-ghost" href="/system">系統介紹<span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/system#story">案例分享<span aria-hidden="true">→</span></a></div>
       </div>
     </div>
   </section>
@@ -262,10 +276,16 @@ const homeFaqs = companyFaqs;
       var(--bg); }  /* 2026-12-01 Kelly：底下不要漸層（拿掉右下湖水藍柔光與往下變色），只留左上柔光 */
   .proof-lead { margin: 0 auto; }
   /* 2026-12-16 Kelly：工廠自營區的兩個按鈕改明顯一點（品牌藍框、白底、箭頭；滑過填滿） */
-  .factory-btns .btn { background: #fff; color: var(--brand-deep); border: 1.5px solid var(--brand); box-shadow: 0 6px 18px -10px var(--brand-glow); }
-  .factory-btns .btn span { transition: transform .2s; }
-  .factory-btns .btn:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
-  .factory-btns .btn:hover span { transform: translateX(3px); }
+  .strong-btns .btn { background: #fff; color: var(--brand-deep); border: 1.5px solid var(--brand); box-shadow: 0 6px 18px -10px var(--brand-glow); }
+  .strong-btns .btn span { transition: transform .2s; }
+  .strong-btns .btn:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .strong-btns .btn:hover span { transform: translateX(3px); }
+  /* 2026-12-16 Kelly：工廠自營、營運系統的說明改成條列 */
+  .facts-intro { margin: 0 0 14px; font-size: .95rem; font-weight: 600; letter-spacing: .08em; color: var(--brand-deep); }
+  .facts { margin: 0 0 28px; border-top: 1px solid var(--line); }
+  .facts > div { display: grid; grid-template-columns: 4.5em 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-weight: 700; color: var(--heading); letter-spacing: .1em; }
+  .facts dd { margin: 0; color: var(--ink-2); }
   @media (max-width: 719px) { .proof-sec { padding: 56px 0 64px; } }
   .proof { display: grid; gap: 16px; margin-top: 32px; }
   @media (min-width: 900px) { .proof { grid-template-columns: repeat(3, 1fr); } }
