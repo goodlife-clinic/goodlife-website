@@ -12,7 +12,8 @@ export const GET: APIRoute = () => {
 ${pricing.published ? '' : '- 狀態：各方案金額即將公布，現在可預約諮詢取得報價：' + brand.url + '/contact\n'}
 ${pricing.plans.map((p) => `## ${p.name}${p.popular ? '（推薦）' : ''}
 
-- 月費：${pricing.published && p.price ? 'NT$ ' + p.price.toLocaleString('en-US') + (p.from ? ' 起' : '') + '／月（未稅）' : '即將公布'}
+- 月費（兩年約）：${pricing.published && p.price ? 'NT$ ' + p.price.toLocaleString('en-US') + (p.from ? ' 起' : '') + '／月（未稅）' : '即將公布'}
+- 月費（一年約）：${pricing.published && p.price1y ? 'NT$ ' + p.price1y.toLocaleString('en-US') + (p.from ? ' 起' : '') + '／月（未稅）' : '即將公布'}
 - 導入費：${pricing.published && p.setup ? 'NT$ ' + p.setup.toLocaleString('en-US') + (p.from ? ' 起' : '') + '（一次）' : '依資料量報價'}
 - 適合：${p.for}
 - 包含：${p.items.join('、')}`).join('\n\n')}

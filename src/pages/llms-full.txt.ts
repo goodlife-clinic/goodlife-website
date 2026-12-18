@@ -70,7 +70,7 @@ ${custom.scope}
 - ${pricing.unit}
 ${pricing.notes.map((n) => `- ${n}`).join('\n')}
 - ${pricing.pilot}
-${pricing.plans.map((p) => `- ${p.name}方案（${p.for}）：${pricing.published && p.price ? '月費 NT$ ' + p.price.toLocaleString('en-US') + (p.from ? ' 起' : '') + '（未稅），導入費 NT$ ' + (p.setup || 0).toLocaleString('en-US') + (p.from ? ' 起' : '') : '金額即將公布'}；包含 ${p.items.join('、')}`).join('\n')}
+${pricing.plans.map((p) => `- ${p.name}方案（${p.for}）：${pricing.published && p.price ? '兩年約月費 NT$ ' + p.price.toLocaleString('en-US') + (p.from ? ' 起' : '') + '、一年約月費 NT$ ' + (p.price1y || 0).toLocaleString('en-US') + (p.from ? ' 起' : '') + '（未稅），導入費 NT$ ' + (p.setup || 0).toLocaleString('en-US') + (p.from ? ' 起' : '') : '金額即將公布'}；包含 ${p.items.join('、')}`).join('\n')}
 
 ## 資安與個資
 

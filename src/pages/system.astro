@@ -236,7 +236,9 @@ import voice5 from '../assets/photos/voice-5.webp';
             {p.popular && <span class="tag">推薦</span>}
             <h3 class="plan-name">{p.name}</h3>
             <p class="muted">{p.for}</p>
-            <p class="price">{pricing.published && p.price ? <>{fmt(p.price)}<small>／月{p.from ? '起' : ''}</small></> : <span class="muted">金額即將公布</span>}</p>
+            {/* 2026-12-18 業主：表列是兩年約月費，下面多一行一年約 */}
+            <p class="price">{pricing.published && p.price ? <>{fmt(p.price)}<small>／月{p.from ? '起' : ''}（兩年約）</small></> : <span class="muted">金額即將公布</span>}</p>
+            {pricing.published && p.price1y && <p class="term">一年約 {fmt(p.price1y)}／月{p.from ? '起' : ''}</p>}
             {pricing.published && p.setup && <p class="setup">一次性導入費 {fmt(p.setup)}{p.from ? ' 起' : ''}</p>}
             {/* 「X 的全部功能」加框、後面接 PLUS（2026-12-01 Kelly），其餘照一般清單 */}
             {/* 2026-12-01 Kelly：手機版功能條列改折疊（預設收起，點「方案內容」展開）；電腦版一律展開、不顯示折疊標題 */}
@@ -457,6 +459,7 @@ import voice5 from '../assets/photos/voice-5.webp';
   .plan-name { font-size: 1.5rem; margin: 8px 0 0; color: var(--heading); }
   .price { font-size: 1.7rem; font-weight: 700; margin: 12px 0 0; color: var(--heading); }
   .price small { font-size: .9rem; font-weight: 500; color: var(--ink-3); }
+  .term { color: var(--ink-2); font-size: .95rem; font-weight: 600; margin: 4px 0 0; }
   .setup { color: var(--ink-3); font-size: .92rem; margin: 2px 0 16px; }
   .plan ul { padding-left: 1.2em; margin: 0; color: var(--ink-2); }
   .plan li.inherit { list-style: none; margin: 0 0 10px -1.2em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
