@@ -9,7 +9,7 @@ import ImgSlot from '../components/ImgSlot.astro';
 import Todo from '../components/Todo.astro';
 import RoleIcon from '../components/RoleIcon.astro';
 import ChannelLogo from '../components/ChannelLogo.astro';
-import { brand, moneyFlow, features, roles, faqs, custom, pricing, moreFeatures, messageCenter, topFaqQuestions } from '../data/site';
+import { brand, moneyFlow, features, roles, faqs, custom, pricing, moreFeatures, messageCenter, lineConnect, topFaqQuestions } from '../data/site';
 import { faqSchema, softwareSchema, breadcrumb } from '../data/schema';
 
 const title = '營運系統';
@@ -173,6 +173,29 @@ import voice5 from '../assets/photos/voice-5.webp';
             <div class="mc-row"><ChannelLogo name="line" /><div><b>王小姐</b><small>請問週六下午還有空檔嗎？</small></div></div>
             <div class="mc-row"><ChannelLogo name="fb" /><div><b>陳先生</b><small>想了解療程的價格</small></div></div>
             <div class="mc-row"><ChannelLogo name="ig" /><div><b>林小姐</b><small>已幫您預約 12/6 14:00</small></div></div>
+          </div>
+        </div>
+      </div>
+      {/* LINE 串接（2026-12-18 業主：LINE 自動提醒、顧客 LINE 綁定也要寫上官網）。版型沿用訊息中心 .mc，電腦版圖在左、字在右，跟上一塊錯開 */}
+      <div class="mc mc-flip reveal" id="line">
+        <div class="mc-text">
+          <h3>{lineConnect.title}</h3>
+          <p class="mc-lead">{lineConnect.lead}</p>
+          <ul class="mc-points">
+            {lineConnect.points.map((p) => <li><details class="m-fold" open><summary><b>{p.t}</b></summary><span>{p.d}</span></details></li>)}
+          </ul>
+        </div>
+        <div class="mc-visual" aria-hidden="true">
+          <div class="mc-inbox lc-chat">
+            <div class="mc-inbox-head lc-head"><ChannelLogo name="line" size={28} /><span>院所官方帳號</span></div>
+            <div class="lc-body">
+              <div class="lc-bubble">
+                王小姐您好，提醒您明天 12/6（六）14:00 於本院所有預約。
+                <div class="lc-btns"><span>會準時到</span><span>我要改時間</span></div>
+              </div>
+              <div class="lc-bubble lc-me">會準時到</div>
+              <div class="lc-note"><b>櫃台提醒名單</b><small>王小姐　12/6 14:00　顧客已確認</small></div>
+            </div>
           </div>
         </div>
       </div>
@@ -475,6 +498,17 @@ import voice5 from '../assets/photos/voice-5.webp';
   .mc-row:last-child { border-bottom: 0; }
   .mc-row b { display: block; font-size: .92rem; line-height: 1.35; }  /* 2026-12-01 Kelly：名字和訊息靠近一點 */
   .mc-row small { display: block; margin-top: 2px; font-size: .82rem; line-height: 1.4; color: var(--ink-3); }
+  /* LINE 串接區（2026-12-18 業主）：沿用 .mc；電腦版圖在左；右邊是一則提醒訊息的示意 */
+  @media (min-width: 900px) { .mc-flip { grid-template-columns: 1fr 1.1fr; } .mc-flip .mc-visual { order: -1; } }
+  .lc-head { display: flex; align-items: center; gap: 8px; }
+  .lc-body { display: grid; gap: 10px; padding: 14px 16px 16px; background: var(--bg); }
+  .lc-bubble { max-width: 88%; padding: 10px 12px; border-radius: 4px 14px 14px 14px; background: var(--surface); border: 1px solid var(--line); font-size: .88rem; line-height: 1.5; color: var(--ink); }
+  .lc-btns { display: flex; gap: 8px; margin-top: 8px; }
+  .lc-btns span { flex: 1; padding: 6px 8px; border-radius: 8px; text-align: center; font-size: .82rem; font-weight: 600; color: var(--brand-deep); background: var(--brand-soft); }
+  .lc-me { justify-self: end; border-radius: 14px 4px 14px 14px; background: var(--c-line); border-color: var(--c-line); color: var(--surface); font-weight: 600; }
+  .lc-note { display: grid; gap: 2px; padding: 8px 12px; border-radius: 10px; background: var(--teal-soft); border-left: 3px solid var(--teal); }
+  .lc-note b { font-size: .8rem; color: var(--teal-ink); }
+  .lc-note small { font-size: .82rem; color: var(--ink-2); }
   /* 琢藝簡介 */
   .zy { display: grid; gap: 28px; align-items: center; margin-top: 8px; }
   @media (min-width: 900px) { .zy { grid-template-columns: 1.3fr 1fr; gap: 40px; } .zy-photo { order: -1; } }  /* 2026-12-01 Kelly：照片加寬、高度維持；電腦版照片移到左邊、文字在右 */

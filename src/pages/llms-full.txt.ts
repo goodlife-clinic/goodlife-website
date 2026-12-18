@@ -1,6 +1,6 @@
 // /llms-full.txt：完整文字內容，給需要細節的 AI 一次讀完
 import type { APIRoute } from 'astro';
-import { brand, features, moneyFlow, roles, pricing, faqs, custom, services, svcUrl, processSteps, companyFaqs, moreFeatures } from '../data/site';
+import { brand, features, moneyFlow, roles, pricing, faqs, custom, services, svcUrl, processSteps, companyFaqs, moreFeatures, lineConnect } from '../data/site';
 
 export const GET: APIRoute = () => {
   const body = `# ${brand.name}（${brand.nameZh}）
@@ -42,6 +42,12 @@ ${moneyFlow.map((m, i) => `${i + 1}. ${m.title}：${m.body}`).join('\n')}
 ## 八大模組
 
 ${features.map((f) => `- ${f.title}：${f.body}`).join('\n')}
+
+### ${lineConnect.title}
+
+${lineConnect.lead}
+
+${lineConnect.points.map((p) => `- ${p.t}：${p.d}`).join('\n')}
 
 ### 更多功能
 
