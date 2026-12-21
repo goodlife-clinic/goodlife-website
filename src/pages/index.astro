@@ -166,6 +166,8 @@ const homeFaqs = companyFaqs;
           <div><dt>財務</dt><dd>會計傳票、抽成薪資</dd></div>
           <div><dt>管理</dt><dd>庫存與經營報表，各項資料彼此自動連動</dd></div>
         </dl>
+        {/* 2026-12-21 業主：首頁也加一行「預約諮詢即可試用」，連到營運系統頁的試用區塊 */}
+        <p class="trial-note">預約諮詢即可免費試用 14 天，<a href="/system#trial">了解試用方式</a></p>
         <div class="btn-row strong-btns"><a class="btn btn-ghost" href="/system">系統介紹<span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/system#story">案例分享<span aria-hidden="true">→</span></a></div>
       </div>
     </div>
@@ -289,6 +291,8 @@ const homeFaqs = companyFaqs;
   /* 2026-12-16 Kelly：工廠自營、營運系統的說明改成條列 */
   .facts-intro { margin: 0 0 14px; font-size: .95rem; font-weight: 600; letter-spacing: .08em; color: var(--brand-deep); }
   .facts { margin: 0 0 28px; border-top: 1px solid var(--line); }
+  .trial-note { margin: -8px 0 24px; padding: 12px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--heading); font-weight: 600; }
+  .trial-note a { font-weight: 600; white-space: nowrap; }
   .facts > div { display: grid; grid-template-columns: 4.5em 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .facts dt { font-weight: 700; color: var(--heading); letter-spacing: .1em; }
   .facts dd { margin: 0; color: var(--ink-2); }
