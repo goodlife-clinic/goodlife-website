@@ -242,12 +242,12 @@ import voice5 from '../assets/photos/voice-5.webp';
           <li class="tp-cta"><a class="btn btn-primary" href="/contact">預約諮詢，申請試用</a></li>
         </ol>
       </div>
-      <div class="tut-headrow"><h3 class="tut-head">教學影片內容</h3><span class="muted">共 {trialKit.videos.length} 支，左右滑動看全部</span></div>
-      <ul class="tut-strip" aria-label="13 支教學影片">
+      <div class="tut-headrow"><h3 class="tut-head">教學影片內容</h3><span class="muted">左右滑動看全部</span></div>
+      <ul class="tut-strip" aria-label="教學影片">
         {trialKit.videos.map((v, i) => (
           <li>
-            <Image src={tutShots[i]} alt={`教學影片 ${i + 1}：${v}`} widths={[320, 480]} sizes="240px" loading="lazy" />
-            <p><span>{String(i + 1).padStart(2, '0')}</span>{v}</p>
+            <Image src={tutShots[i]} alt={`教學影片：${v}`} widths={[320, 480]} sizes="240px" loading="lazy" />
+            <p>{v}</p>
           </li>
         ))}
       </ul>
@@ -454,7 +454,6 @@ import voice5 from '../assets/photos/voice-5.webp';
   .tut-strip li { scroll-snap-align: start; min-width: 0; }
   .tut-strip :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
   .tut-strip p { margin: 8px 0 0; font-size: .88rem; line-height: 1.45; color: var(--ink-2); }
-  .tut-strip p span { display: inline-block; margin-right: 6px; font-weight: 700; color: var(--brand-deep); }
 
   /* 頁首的系統特色（2026-12-01 Kelly） */
   .highlights { list-style: none; padding: 0; margin: 22px auto 0; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
