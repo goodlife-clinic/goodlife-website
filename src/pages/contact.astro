@@ -53,6 +53,8 @@ const plans = pricing.plans.map((p) => ({ name: p.name, price: p.price, from: p.
         <p class="consent-note">送出即表示同意{brand.company}使用以上資料與您聯繫並安排諮詢（<a href="/privacy" target="_blank" rel="noopener">隱私權政策</a>）</p>
         <p class="msg" role="status" aria-live="polite"></p>
       </form>
+      {/* 2026-12-22 業主：官網加需求對焦表入口 */}
+      <p class="needs-note">想先整理院所的分工與流程？可以先填<a href="/needs">需求對焦表</a>，諮詢時直接對焦。</p>
     </div>
   </section>
 </Base>
@@ -60,6 +62,8 @@ const plans = pricing.plans.map((p) => ({ name: p.name, price: p.price, from: p.
   /* 2026-12-01 Kelly：表單置中（原本左文右表單兩欄），標題與說明置中在表單上方 */
   .demo { display: grid; gap: 28px; max-width: 640px; margin: 0 auto; text-align: center; }
   .demo .form { text-align: left; }
+  .needs-note { margin: 0; color: var(--ink-3); font-size: .95rem; }
+  .needs-note a { font-weight: 600; white-space: nowrap; }
   .demo h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
   .form { display: grid; gap: 16px; padding: 28px; }
   .form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }

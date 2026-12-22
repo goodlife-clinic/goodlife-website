@@ -225,6 +225,11 @@ import voice5 from '../assets/photos/voice-5.webp';
           </li>
         ))}
       </ol>
+      {/* 2026-12-22 業主：官網加需求對焦表入口 */}
+      <div class="onb-needs reveal">
+        <p><b>想先整理需求？</b>需求對焦表可以先自己填，也可以預約諮詢時由我們一題一題陪您填。</p>
+        <a class="btn btn-ghost" href="/needs">打開需求對焦表</a>
+      </div>
       {/* custom.scope（導入費說明）2026-12-01 Kelly 要求從本段刪除；計費說明頁、常見問答仍有 */}
     </div>
   </section>
@@ -438,6 +443,10 @@ import voice5 from '../assets/photos/voice-5.webp';
   }
 </script>
 <style>
+  /* 2026-12-22 業主：需求對焦表入口 */
+  .onb-needs { margin-top: 36px; padding: 20px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .onb-needs p { margin: 0; color: var(--ink-3); flex: 1 1 320px; min-width: 0; }
+  .onb-needs b { color: var(--heading); margin-right: 6px; }
   /* 2026-12-21 業主：試用＋教學影片區塊 */
   .trial-top { display: grid; gap: 32px; align-items: center; margin-top: 40px; }
   @media (min-width: 980px) { .trial-top { grid-template-columns: 1.15fr 1fr; gap: 48px; } }
