@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>需求對焦表｜GoodLife 診所系統</title>
+<meta name="description" content="導入前先對焦你們的團隊分工與流程：看系統預設怎麼做，不一樣的地方寫下來，我們照你們的做法調整。">
+<meta property="og:title" content="需求對焦表｜GoodLife 好境診所系統">
+<meta property="og:description" content="約 40 分鐘，可以分幾次填；答案只存在你的電腦，填完下載傳給我們。">
+<meta property="og:image" content="https://goodlife-clinic.tw/og.png">
+<!--
+  GoodLife 診所系統・需求對焦表（業主 2026-11-05 決定 1A；2026-12-22 改名、取代導入前問卷：簽約前就填，先對焦團隊與流程再填設定）
+  · 兩種填法：客人自己填，或業務陪同（打開「業務陪同填寫」會顯示每題的業務問法）。官網 /needs 放的是這一頁（scripts/publish-needs-form.js 複製過去）。
+  · 獨立頁面：直接用瀏覽器打開檔案，或放在任何網站都能用；不屬於任何一家診所的建置輸出（scripts/build.js 不會帶它）。
+  · 題目全部在 questions.js（唯一一份）；這頁只負責畫畫面、檢查、存在這台電腦、下載答案檔。
+  · ⛔ 不連任何網路、不送出任何資料：答案只存在這台電腦的瀏覽器（localStorage），按「下載答案檔」存成 JSON，客戶自己 email 給我們。
+-->
+<style>
+  :root {
+    --ink: #1E2A2B; --ink-2: #4A5658; --ink-3: #7A8587; --line: #DCE2E1; --line-2: #ECF0EF;
+    --bg: #F6F8F7; --card: #FFFFFF; --brand: #2F6B5E; --brand-ink: #FFFFFF; --brand-soft: #EAF3F0;
+    --warn-bg: #FFF6E5; --warn-line: #F0D59A; --warn-ink: #6B4E12; --err: #B3261E; --err-soft: #FDECEA; --ok: #2E7D4F;
+    --radius: 14px; --shadow: 0 1px 2px rgba(20, 30, 30, .06), 0 4px 16px rgba(20, 30, 30, .05);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px 120px; }
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(246, 248, 247, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line-2); }
+  header.top .wrap { padding-top: 12px; padding-bottom: 10px; }
+  .brandline { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brandline b { font-size: 15px; letter-spacing: .02em; }
+  .brandline span { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+  .bar { height: 6px; background: var(--line-2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; transition: width .25s; }
+  .steps { display: flex; gap: 4px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+  .steps::-webkit-scrollbar { display: none; }
+  .steps button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 99px; padding: 3px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .steps button.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .steps button.err { border-color: var(--err); color: var(--err); }
+  .notice { margin: 16px 0 4px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; }
+  .notice b { display: block; margin-bottom: 2px; }
+  h1 { font-size: 22px; line-height: 1.3; margin: 22px 0 4px; }
+  .sdesc { color: var(--ink-2); margin: 0 0 14px; font-size: 14.5px; }
+  .q { background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 14px 16px; margin: 12px 0; }
+  .q.bad { border-color: var(--err); }
+  .q label.ql { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.45; }
+  .q .req { color: var(--err); margin-left: 2px; }
+  .q .help { color: var(--ink-3); font-size: 13.5px; margin: 4px 0 10px; }
+  /* 2026-12-22 業主「眼花撩亂」：說明收起來，看不懂再點開 */
+  details.more-help { margin: 2px 0 8px; font-size: 13.5px; color: var(--ink-3); }
+  details.more-help summary { cursor: pointer; color: var(--brand); font-size: 13px; list-style: none; display: inline-block; padding: 2px 0; }
+  details.more-help summary::-webkit-details-marker { display: none; }
+  details.more-help summary::before { content: '＋ '; }
+  details.more-help[open] summary::before { content: '－ '; }
+  details.more-help > div { margin-top: 4px; }
+  details.more-help ul { margin: 0; padding-left: 18px; }
+  .q .msg { color: var(--err); font-size: 13.5px; margin-top: 8px; display: none; }
+  .q.bad .msg { display: block; }
+  input[type=text], input[type=number], input[type=date], input[type=time], textarea, select {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #FFF; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px;
+  }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  .unitrow { display: flex; align-items: center; gap: 8px; }
+  .unitrow input { max-width: 160px; }
+  .unitrow span { color: var(--ink-2); }
+  .opts { display: grid; gap: 8px; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: #FFF; min-height: 44px; }
+  .opt input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--brand); flex: 0 0 auto; }
+  .opt.on { border-color: var(--brand); background: var(--brand-soft); }
+  .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .yn button { font: inherit; border: 1px solid var(--line); background: #FFF; color: var(--ink); border-radius: 10px; min-height: 44px; cursor: pointer; }
+  .yn button.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); font-weight: 600; }
+  .tt { display: grid; gap: 6px; }
+  .tt .row { display: grid; grid-template-columns: 40px 60px minmax(0, 1fr) 10px minmax(0, 1fr); align-items: center; gap: 6px; }
+  .tt .row input[type=time] { min-width: 0; width: 100%; }
+  .tt .row b { font-weight: 600; font-size: 14.5px; }
+  .tt .row label { display: flex; align-items: center; gap: 4px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+  .tt .row label input { width: 17px; height: 17px; accent-color: var(--brand); }
+  .tt .row input[type=time] { padding: 8px 6px; min-height: 40px; font-size: 15px; }
+  .tt .row.closed input[type=time] { opacity: .35; }
+  .tt .dash { text-align: center; color: var(--ink-3); }
+  .colorrow { display: flex; gap: 10px; align-items: center; }
+  .colorrow input[type=color] { width: 52px; height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 2px; background: #FFF; flex: 0 0 auto; }
+  .colorrow input[type=text] { max-width: 140px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .swatches i { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,.08); display: inline-block; }
+  .preview { margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .preview .pbtn { color: #FFF; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+  .preview .ptag { border-radius: 99px; padding: 3px 10px; font-size: 13px; border: 1px solid; }
+  .preview .cwarn { font-size: 13px; color: var(--err); }
+  .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
+  .navbar .wrap { display: flex; gap: 10px; align-items: center; padding-bottom: 0; }
+  .btn { font: inherit; font-weight: 600; border-radius: 12px; min-height: 46px; padding: 0 18px; border: 1px solid var(--line); background: #FFF; color: var(--ink); cursor: pointer; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); flex: 1; }
+  .btn.ghost { background: transparent; border-color: transparent; color: var(--ink-2); font-weight: 500; padding: 0 8px; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .saved { font-size: 12.5px; color: var(--ink-3); margin-top: 18px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .saved button { font: inherit; font-size: 12.5px; color: var(--ink-2); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0; }
+  .errbox { background: var(--err-soft); color: var(--err); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; margin: 12px 0; display: none; }
+  .rv-sec { background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: var(--shadow); margin: 12px 0; overflow: hidden; }
+  .rv-sec h2 { margin: 0; font-size: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line-2); background: #FBFCFC; }
+  .rv-sec h2 button { font: inherit; font-size: 13.5px; color: var(--brand); background: none; border: 0; cursor: pointer; font-weight: 600; padding: 4px 0 4px 8px; }
+  .rv-row { padding: 10px 14px; border-bottom: 1px solid var(--line-2); }
+  .rv-row:last-child { border-bottom: 0; }
+  .rv-row .k { font-size: 13px; color: var(--ink-3); }
+  .rv-row .v { white-space: pre-wrap; word-break: break-word; font-size: 15px; }
+  .rv-row .v.empty { color: var(--ink-3); }
+  .rv-row.bad .v { color: var(--err); }
+  .rv-actions { display: grid; gap: 10px; margin: 18px 0; }
+  .rv-actions .btn { width: 100%; }
+  .rv-note { font-size: 13.5px; color: var(--ink-2); background: var(--brand-soft); border-radius: var(--radius); padding: 12px 14px; }
+  .print-only { display: none; }
+  .intro { margin: 16px 0 0; font-size: 15px; color: var(--ink-2); }
+  .notice.slim { margin: 8px 0 0; padding: 0; background: none; border: 0; color: var(--ink-3); font-size: 13px; }
+  .intro b { color: var(--ink); }
+  .mode { display: inline-grid; grid-template-columns: auto auto; gap: 0; margin: 12px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .mode button { font: inherit; font-size: 13px; border: 0; background: #FFF; color: var(--ink-2); min-height: 36px; padding: 0 14px; cursor: pointer; }
+  .mode button.on { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  .salesrow { margin-top: 8px; display: none; }
+  body.interview .salesrow { display: block; }
+  .ask { display: none; margin: 6px 0 10px; background: #FFF8E8; border-left: 3px solid #E0A93B; border-radius: 6px; padding: 8px 10px; font-size: 13.5px; color: #5B4512; }
+  body.interview .ask { display: block; }
+  .ask b { margin-right: 4px; }
+  .role { border-top: 1px solid var(--line-2); padding: 10px 0 2px; margin-top: 6px; }
+  .role:first-of-type { border-top: 0; }
+  .role .rhead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; min-width: 0; }
+  .role h3 { margin: 0; font-size: 15px; flex: 0 0 auto; }
+  .role .rd { color: var(--ink-3); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .seg3 button { font: inherit; font-size: 14px; line-height: 1.3; border: 1px solid var(--line); background: #FFF; color: var(--ink); border-radius: 10px; min-height: 44px; padding: 4px 6px; cursor: pointer; white-space: nowrap; }
+  .seg3 button.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); font-weight: 600; }
+  .role .more { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; margin-top: 8px; align-items: center; }
+  .role .more[hidden] { display: none; }
+  .flowsteps { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 6px; counter-reset: fs; }
+  .flowsteps li { display: grid; grid-template-columns: 26px auto minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: 14.5px; }
+  .flowsteps li::before { counter-increment: fs; content: counter(fs); width: 22px; height: 22px; border-radius: 99px; background: var(--brand-soft); color: var(--brand); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .flowsteps .who { font-size: 12.5px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+
+  .flownote { margin-top: 8px; }
+  .flownote textarea { min-height: 64px; }
+  .addnote { font: inherit; font-size: 13px; color: var(--brand); background: none; border: 0; padding: 8px 0 0; cursor: pointer; }
+  .flownote label { display: block; font-size: 13.5px; color: var(--ink-2); margin-bottom: 4px; }
+  @media (min-width: 720px) { h1 { font-size: 24px; } }
+  @media print {
+    body { background: #FFF; font-size: 12pt; }
+    header.top, .navbar, .notice, .saved, .rv-actions, .rv-sec h2 button, .no-print, .mode { display: none !important; }
+    .print-only { display: block; }
+    .wrap { max-width: none; padding: 0; }
+    .rv-sec { box-shadow: none; break-inside: avoid; border-color: #CCC; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandline"><b>GoodLife 診所系統・需求對焦表</b><span id="stepNo"></span></div>
+    <div class="bar"><i id="barFill" style="width:0"></i></div>
+    <nav class="steps" id="stepNav" aria-label="章節"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro no-print">對照系統預設的做法，跟你們不一樣的寫下來，我們照你們的方式調整。約 40 分鐘，可以分次填。</p>
+  <div class="notice slim" role="note"><b>金鑰、密碼不要填在這裡。</b>答案只存在這台電腦、不會送出；填完下載答案檔傳給我們。</div>
+  <div class="mode no-print" role="group" aria-label="誰在填">
+    <button type="button" id="modeSelf">自己填</button>
+    <button type="button" id="modeSales">業務陪同填寫</button>
+  </div>
+  <div class="salesrow no-print"><input type="text" id="salesName" maxlength="20" placeholder="業務姓名（會記在答案檔裡）" autocomplete="off"></div>
+  <div class="print-only"><h1>需求對焦表・答案</h1><p id="printMeta"></p></div>
+  <div id="view"></div>
+  <div class="errbox" id="errbox"></div>
+  <div class="saved no-print">
+    <span id="savedTxt">還沒有填任何答案</span>
+    <span>
+      <button type="button" id="btnLoad">載入之前下載的答案檔</button>
+      ・
+      <button type="button" id="btnReset">清除重填</button>
+    </span>
+    <input type="file" id="fileIn" accept="application/json,.json" hidden>
+  </div>
+</main>
+
+<div class="navbar">
+  <div class="wrap">
+    <button type="button" class="btn ghost" id="btnPrev">上一步</button>
+    <button type="button" class="btn primary" id="btnNext">下一步</button>
+  </div>
+</div>
+
+<script src="/needs-questions.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = window.ZyOnboardingQuestions;
+  var STORE = 'goodlife_onboarding_v1';
+  var view = document.getElementById('view');
+  var steps = Q.SECTIONS.map(function (s) { return s.id; }).concat(['review']);
+  var state = { step: 0, answers: Q.defaults(), touched: {}, savedAt: null, mode: 'self', sales: '' };
+
+  // ── 存在這台電腦（每個瀏覽器自己的；讀寫失敗也照常可以填，只是不會自動存）──
+  function save() {
+    try {
+      state.savedAt = new Date().toISOString();
+      localStorage.setItem(STORE, JSON.stringify({ v: Q.VERSION, step: state.step, answers: state.answers, savedAt: state.savedAt, mode: state.mode, sales: state.sales }));
+      setSaved('已自動存在這台電腦（' + new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }) + '）');
+    } catch (_e) { setSaved('這個瀏覽器不能自動存，請填完直接下載答案檔'); }
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.answers && typeof o.answers === 'object') {
+        state.answers = Object.assign(Q.defaults(), o.answers);
+        state.step = Math.max(0, Math.min(steps.length - 1, Number(o.step) || 0));
+        if (o.mode === 'sales') state.mode = 'sales';
+        if (typeof o.sales === 'string') state.sales = o.sales.slice(0, 20);
+        setSaved('已載入上次填到一半的答案');
+      }
+    } catch (_e) { /* 讀不到就從頭填 */ }
+  }
+  function setSaved(t) { document.getElementById('savedTxt').textContent = t; }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'class') e.className = attrs[k]; else if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]);
+    });
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function setAns(id, v) { state.answers[id] = v; state.touched[id] = true; save(); }
+
+  // ── 每種題型的輸入 ──
+  function inputFor(q) {
+    var v = state.answers[q.id];
+    var box = el('div');
+    var t = q.type;
+    if (t === 'text' || t === 'date' || t === 'number') {
+      var inp = el('input', { type: t === 'number' ? 'number' : (t === 'date' ? 'date' : 'text'), id: 'in_' + q.id, autocomplete: 'off' });
+      if (t === 'number') { inp.inputMode = 'decimal'; if (q.min != null) inp.min = q.min; if (q.max != null) inp.max = q.max; inp.step = q.step || 1; }
+      if (q.maxLength) inp.maxLength = q.maxLength;
+      if (q.pattern === 'email') inp.inputMode = 'email';
+      if (q.pattern === 'url' || q.pattern === 'https-origin') inp.inputMode = 'url';
+      inp.value = v == null ? '' : v;
+      inp.addEventListener('input', function () { setAns(q.id, t === 'number' ? (inp.value === '' ? '' : Number(inp.value)) : inp.value); refreshDeps(q.id); });
+      inp.addEventListener('blur', function () { showErr(q); });
+      if (q.unit) { var r = el('div', { class: 'unitrow' }); r.appendChild(inp); r.appendChild(el('span', { text: q.unit })); box.appendChild(r); }
+      else box.appendChild(inp);
+    } else if (t === 'textarea' || t === 'list') {
+      var ta = el('textarea', { id: 'in_' + q.id, rows: t === 'list' ? 5 : 4 });
+      if (q.maxLength) ta.maxLength = q.maxLength;
+      if (t === 'list' && q.listFields) ta.placeholder = q.listFields.join('｜');
+      ta.value = t === 'list' ? (Array.isArray(v) ? v.join('\n') : '') : (v == null ? '' : v);
+      ta.addEventListener('input', function () {
+        setAns(q.id, t === 'list' ? ta.value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean) : ta.value);
+        refreshDeps(q.id);
+      });
+      ta.addEventListener('blur', function () { showErr(q); });
+      box.appendChild(ta);
+    } else if (t === 'select' || t === 'multi') {
+      var wrap = el('div', { class: 'opts', role: t === 'select' ? 'radiogroup' : 'group' });
+      (q.options || []).forEach(function (o, i) {
+        var on = t === 'select' ? v === o.value : (Array.isArray(v) && v.indexOf(o.value) >= 0);
+        var lab = el('label', { class: 'opt' + (on ? ' on' : '') });
+        var inp2 = el('input', { type: t === 'select' ? 'radio' : 'checkbox', name: 'in_' + q.id, value: o.value });
+        inp2.checked = on;
+        inp2.addEventListener('change', function () {
+          if (t === 'select') setAns(q.id, o.value);
+          else {
+            var cur = Array.isArray(state.answers[q.id]) ? state.answers[q.id].slice() : [];
+            var k = cur.indexOf(o.value);
+            if (inp2.checked && k < 0) cur.push(o.value); if (!inp2.checked && k >= 0) cur.splice(k, 1);
+            // 照選項順序存
+            setAns(q.id, q.options.map(function (x) { return x.value; }).filter(function (x) { return cur.indexOf(x) >= 0; }));
+          }
+          Array.prototype.forEach.call(wrap.querySelectorAll('.opt'), function (x) { x.classList.toggle('on', x.querySelector('input').checked); });
+          showErr(q); refreshDeps(q.id);
+        });
+        lab.appendChild(inp2); lab.appendChild(el('span', { text: o.label }));
+        wrap.appendChild(lab);
+      });
+      box.appendChild(wrap);
+    } else if (t === 'bool') {
+      var yn = el('div', { class: 'yn' });
+      [[true, '是'], [false, '否']].forEach(function (p) {
+        var b = el('button', { type: 'button', class: v === p[0] ? 'on' : '', 'aria-pressed': String(v === p[0]) }, esc(p[1]));
+        b.addEventListener('click', function () {
+          setAns(q.id, p[0]);
+          Array.prototype.forEach.call(yn.children, function (x, i) { var on = (i === 0) === p[0]; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+          showErr(q); refreshDeps(q.id);
+        });
+        yn.appendChild(b);
+      });
+      box.appendChild(yn);
+    } else if (t === 'color') {
+      var row = el('div', { class: 'colorrow' });
+      var pick = el('input', { type: 'color', 'aria-label': '選顏色' });
+      var hex = el('input', { type: 'text', maxlength: 7, 'aria-label': '色碼' });
+      pick.value = /^#[0-9A-Fa-f]{6}$/.test(v || '') ? v : '#3E7C78'; hex.value = v || '';
+      var prev = el('div', { class: 'preview' });
+      var sw = el('div', { class: 'swatches' });
+      var paint = function () {
+        var c = state.answers[q.id];
+        prev.innerHTML = ''; sw.innerHTML = '';
+        if (!/^#[0-9A-Fa-f]{6}$/.test(c || '')) return;
+        var th = Q.deriveTheme(c);
+        ['primary', 'primaryHover', 'accent', 'primaryBorder', 'primarySoft', 'primaryDark'].forEach(function (k) { var i = el('i', { title: k }); i.style.background = th[k]; sw.appendChild(i); });
+        var b = el('span', { class: 'pbtn', text: '預約' }); b.style.background = th.primary;
+        var tg = el('span', { class: 'ptag', text: '未完成建檔' }); tg.style.background = th.primarySoft; tg.style.borderColor = th.primaryBorder; tg.style.color = th.primaryDeep;
+        prev.appendChild(b); prev.appendChild(tg);
+        if (Q.contrastWithWhite(c) < 3) prev.appendChild(el('span', { class: 'cwarn', text: '這個顏色比較淺，按鈕上的白字可能看不清楚，建議選深一點' }));
+      };
+      pick.addEventListener('input', function () { hex.value = pick.value.toUpperCase(); setAns(q.id, hex.value); paint(); showErr(q); });
+      hex.addEventListener('input', function () { var x = hex.value.trim(); if (x && x[0] !== '#') x = '#' + x; setAns(q.id, x.toUpperCase()); if (/^#[0-9A-Fa-f]{6}$/.test(x)) pick.value = x; paint(); });
+      hex.addEventListener('blur', function () { showErr(q); });
+      row.appendChild(pick); row.appendChild(hex);
+      box.appendChild(row); box.appendChild(sw); box.appendChild(prev);
+      paint();
+    } else if (t === 'time-table') {
+      var tt = el('div', { class: 'tt' });
+      var cur = v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : {};
+      for (var w = 1; w <= 7; w++) (function (d) {   // 週一排第一個
+        var day = cur[d] !== undefined ? cur[d] : cur[String(d)];
+        var r = el('div', { class: 'row' + (day ? '' : ' closed') });
+        var cb = el('input', { type: 'checkbox' }); cb.checked = !day;
+        var lab = el('label'); lab.appendChild(cb); lab.appendChild(document.createTextNode('公休'));
+        var s = el('input', { type: 'time', step: 300, 'aria-label': Q.WEEKDAYS[d] + '開門' });
+        var e = el('input', { type: 'time', step: 300, 'aria-label': Q.WEEKDAYS[d] + '關門' });
+        s.value = day ? day.start : '11:00'; e.value = day ? day.end : '20:00';
+        s.disabled = e.disabled = !day;
+        var upd = function () {
+          var o = JSON.parse(JSON.stringify(state.answers[q.id] || {}));
+          o[String(d)] = cb.checked ? null : { start: s.value, end: e.value };
+          s.disabled = e.disabled = cb.checked; r.classList.toggle('closed', cb.checked);
+          setAns(q.id, o); showErr(q);
+        };
+        cb.addEventListener('change', upd); s.addEventListener('change', upd); e.addEventListener('change', upd);
+        r.appendChild(el('b', { text: Q.WEEKDAYS[d] })); r.appendChild(lab); r.appendChild(s); r.appendChild(el('span', { class: 'dash', text: '–' })); r.appendChild(e);
+        tt.appendChild(r);
+      })(w % 7);
+      box.appendChild(tt);
+    } else if (t === 'roles') {
+      var cur2 = v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : {};
+      var put = function () { setAns(q.id, JSON.parse(JSON.stringify(cur2))); recheck(q); paintRoles(); };
+      var rows = {};
+      var paintRoles = function () {
+        Q.ROLES.forEach(function (r) {
+          var x = cur2[r.code] || {}, R = rows[r.code];
+          Array.prototype.forEach.call(R.seg.children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === x.has); });
+          R.yes.hidden = x.has !== 'yes'; R.mg.hidden = x.has !== 'merge';
+          var opts = '<option value="">選一個</option>' + Q.ROLES.filter(function (o) { return o.code !== r.code && cur2[o.code] && cur2[o.code].has === 'yes'; })
+            .map(function (o) { return '<option value="' + o.code + '"' + (x.with === o.code ? ' selected' : '') + '>' + esc(o.name) + ((cur2[o.code].title) ? '（' + esc(cur2[o.code].title) + '）' : '') + '</option>'; }).join('');
+          if (R.sel.getAttribute('data-o') !== opts) { R.sel.innerHTML = opts; R.sel.setAttribute('data-o', opts); }
+        });
+      };
+      Q.ROLES.forEach(function (r) {
+        var card = el('div', { class: 'role', id: 'role_' + r.code });
+        var rh = el('div', { class: 'rhead' });
+        rh.appendChild(el('h3', { text: r.name })); rh.appendChild(el('span', { class: 'rd', text: r.desc, title: r.desc }));
+        card.appendChild(rh);
+        var seg = el('div', { class: 'seg3', role: 'group', 'aria-label': r.name });
+        Q.ROLE_HAS.forEach(function (o) {
+          var b = el('button', { type: 'button', 'data-v': o.value, text: o.label });
+          b.addEventListener('click', function () { cur2[r.code] = Object.assign({}, cur2[r.code] || {}, { has: o.value }); put(); });
+          seg.appendChild(b);
+        });
+        card.appendChild(seg);
+        var yes = el('div', { class: 'more' });
+        var cnt = el('input', { type: 'number', min: 1, max: 200, placeholder: '幾位', 'aria-label': r.name + '人數' }); cnt.inputMode = 'numeric';
+        var ttl = el('input', { type: 'text', maxlength: 20, placeholder: '你們的叫法（選填）', 'aria-label': r.name + '職稱' });
+        var x0 = cur2[r.code] || {}; cnt.value = x0.count == null ? '' : x0.count; ttl.value = x0.title || '';
+        cnt.addEventListener('input', function () { cur2[r.code] = Object.assign({}, cur2[r.code] || {}, { count: cnt.value === '' ? '' : Number(cnt.value) }); setAns(q.id, JSON.parse(JSON.stringify(cur2))); });
+        ttl.addEventListener('input', function () { cur2[r.code] = Object.assign({}, cur2[r.code] || {}, { title: ttl.value }); setAns(q.id, JSON.parse(JSON.stringify(cur2))); });
+        cnt.addEventListener('blur', function () { recheck(q); }); ttl.addEventListener('blur', function () { recheck(q); paintRoles(); });
+        yes.appendChild(cnt); yes.appendChild(ttl);
+        var mg = el('div', { class: 'more' });
+        mg.appendChild(el('span', { class: 'rd', text: '誰兼？' }));
+        var sel = el('select', { 'aria-label': r.name + '由誰兼' });
+        sel.addEventListener('change', function () { cur2[r.code] = Object.assign({}, cur2[r.code] || {}, { with: sel.value }); put(); });
+        mg.appendChild(sel);
+        card.appendChild(yes); card.appendChild(mg);
+        rows[r.code] = { seg: seg, yes: yes, mg: mg, sel: sel };
+        box.appendChild(card);
+      });
+      paintRoles();
+    } else if (t === 'flow') {
+      var fv = v && typeof v === 'object' ? { v: v.v, note: v.note || '' } : { v: null, note: '' };
+      if (q.steps && q.steps.length) {
+        var ol = el('ol', { class: 'flowsteps' });
+        q.steps.forEach(function (st) { var li = el('li'); li.appendChild(el('span', { class: 'who', text: st.who })); li.appendChild(el('span', { text: st.do })); ol.appendChild(li); });
+        box.appendChild(ol);
+      }
+      if (q.adjust && q.adjust.length) {
+        var ad = el('details', { class: 'more-help' });
+        ad.appendChild(el('summary', { text: '哪些地方可以照你們的做法設定' }));
+        var ul = el('ul'); q.adjust.forEach(function (a) { ul.appendChild(el('li', { text: a })); });
+        var adw = el('div'); adw.appendChild(ul); ad.appendChild(adw);
+        box.appendChild(ad);
+      }
+      var seg2 = el('div', { class: 'seg3', role: 'radiogroup', 'aria-label': q.label });
+      var nl = el('label', { for: 'in_' + q.id });
+      var note = el('textarea', { id: 'in_' + q.id, rows: 2, maxlength: 600 });
+      var nb = el('div', { class: 'flownote' }); nb.appendChild(nl); nb.appendChild(note);
+      var addBtn = el('button', { type: 'button', class: 'addnote', text: '＋ 補充' });
+      addBtn.addEventListener('click', function () { nb.setAttribute('data-open', '1'); paintFlow(); note.focus(); });
+      note.value = fv.note;
+      var paintFlow = function () {
+        Array.prototype.forEach.call(seg2.children, function (b) { var on = b.getAttribute('data-v') === fv.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+        // 選「不一樣」才直接出現輸入框；一樣／沒有這流程收成「＋ 補充」，要寫再點
+        var openNote = fv.v === 'diff' || (fv.v && (String(fv.note || '').trim() || nb.getAttribute('data-open')));
+        nb.hidden = !openNote; addBtn.hidden = !fv.v || !!openNote;
+        nl.textContent = fv.v === 'diff' ? '你們怎麼做？（必填）' : '補充（選填）';
+        note.placeholder = fv.v === 'diff' ? '例：我們沒有諮詢師，櫃台直接開單收款；折扣由院長口頭同意' : '';
+      };
+      Q.FLOW_CHOICES.forEach(function (o) {
+        var b = el('button', { type: 'button', 'data-v': o.value, text: o.label });
+        b.addEventListener('click', function () { fv.v = o.value; setAns(q.id, { v: fv.v, note: fv.note }); paintFlow(); recheck(q); });
+        seg2.appendChild(b);
+      });
+      note.addEventListener('input', function () { fv.note = note.value; setAns(q.id, { v: fv.v, note: fv.note }); recheck(q); });
+      note.addEventListener('blur', function () { showErr(q); });
+      box.appendChild(seg2); box.appendChild(addBtn); box.appendChild(nb);
+      paintFlow();
+    }
+    return box;
+  }
+
+  function qCard(q) {
+    var c = el('div', { class: 'q', id: 'q_' + q.id, 'data-qid': q.id });
+    var lab = el('label', { class: 'ql', for: 'in_' + q.id });
+    lab.textContent = q.label;
+    if (q.required) lab.appendChild(el('span', { class: 'req', text: '＊', 'aria-label': '必填' }));
+    c.appendChild(lab);
+    if (q.help) { var dh = el('details', { class: 'more-help' }); dh.appendChild(el('summary', { text: '說明' })); dh.appendChild(el('div', { text: q.help })); c.appendChild(dh); }
+    if (q.ask) { var ak = el('div', { class: 'ask' }); ak.appendChild(el('b', { text: '業務問法' })); ak.appendChild(document.createTextNode(q.ask)); c.appendChild(ak); }
+    c.appendChild(inputFor(q));
+    c.appendChild(el('div', { class: 'msg', role: 'alert' }));
+    if (!Q.visible(q, state.answers)) c.hidden = true;
+    return c;
+  }
+  // 職位對照、流程對焦這種一張卡要點很多下的：填的過程不標紅，已經標紅的（按過下一步）才隨填隨更新
+  function recheck(q) { var c = document.getElementById('q_' + q.id); if (c && c.classList.contains('bad')) showErr(q, true); }
+  function showErr(q, force) {
+    var c = document.getElementById('q_' + q.id);
+    if (!c) return null;
+    if (!Q.visible(q, state.answers)) { c.classList.remove('bad'); return null; }
+    var m = Q.checkOne(q, state.answers[q.id]);
+    if (m && !force && !state.touched[q.id]) return m;
+    c.classList.toggle('bad', !!m);
+    c.querySelector('.msg').textContent = m || '';
+    return m;
+  }
+  // 別題的答案改了：有 showIf 的題目重新決定顯不顯示
+  function refreshDeps() {
+    Q.QUESTIONS.forEach(function (q) {
+      if (!q.showIf) return;
+      var c = document.getElementById('q_' + q.id);
+      if (c) c.hidden = !Q.visible(q, state.answers);
+    });
+  }
+
+  function sectionErrors(sid) {
+    return Q.validate(state.answers).errors.filter(function (e) { return e.section === sid; });
+  }
+
+  function renderNav() {
+    var nav = document.getElementById('stepNav');
+    nav.innerHTML = '';
+    var allErr = Q.validate(state.answers).errors;
+    steps.forEach(function (sid, i) {
+      var sec = Q.SECTIONS[i];
+      var b = el('button', { type: 'button', class: (i === state.step ? 'on' : '') }, esc(sec ? sec.title : '檢查與下載'));
+      if (sec && i < state.step && allErr.some(function (e) { return e.section === sid; })) b.classList.add('err');
+      b.addEventListener('click', function () { go(i); });
+      nav.appendChild(b);
+    });
+    var on = nav.children[state.step];
+    if (on && on.scrollIntoView) try { on.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (_e) {}
+    document.getElementById('barFill').style.width = Math.round((state.step / (steps.length - 1)) * 100) + '%';
+    document.getElementById('stepNo').textContent = (state.step + 1) + ' / ' + steps.length;
+    document.getElementById('btnPrev').disabled = state.step === 0;
+    var nx = document.getElementById('btnNext');
+    nx.hidden = state.step === steps.length - 1;
+    nx.textContent = state.step === steps.length - 2 ? '檢查答案' : '下一步';
+  }
+
+  function render() {
+    renderNav();
+    view.innerHTML = '';
+    document.getElementById('errbox').style.display = 'none';
+    var sid = steps[state.step];
+    if (sid === 'review') return renderReview();
+    var sec = Q.SECTIONS[state.step];
+    view.appendChild(el('h1', { text: sec.title }));
+    view.appendChild(el('p', { class: 'sdesc', text: sec.desc }));
+    Q.QUESTIONS.filter(function (q) { return q.section === sid; }).forEach(function (q) { view.appendChild(qCard(q)); });
+  }
+
+  function fmt(q, v) {
+    if (v == null || v === '' || (Array.isArray(v) && !v.length)) return null;
+    var lab = function (x) { var o = (q.options || []).filter(function (p) { return p.value === x; })[0]; return o ? o.label : x; };
+    switch (q.type) {
+      case 'bool': return v ? '是' : '否';
+      case 'select': return lab(v);
+      case 'multi': return v.map(lab).join('、');
+      case 'list': return v.join('\n');
+      case 'number': return v + (q.unit ? ' ' + q.unit : '');
+      case 'roles':
+        return Q.ROLES.map(function (r) {
+          var x = v[r.code] || {};
+          var s2 = x.has === 'yes' ? '有' + (x.count ? ' ' + x.count + ' 位' : '') + (x.title ? '（' + x.title + '）' : '')
+            : x.has === 'merge' ? '由' + ((Q.ROLES.filter(function (o) { return o.code === x.with; })[0] || {}).name || '?') + '兼' : x.has === 'no' ? '沒有' : '（沒選）';
+          return r.name + '：' + s2;
+        }).join('\n');
+      case 'flow': {
+        var c0 = (Q.FLOW_CHOICES.filter(function (o) { return o.value === v.v; })[0] || {}).label || '（沒選）';
+        return c0 + (v.note && String(v.note).trim() ? '\n' + String(v.note).trim() : '');
+      }
+      case 'time-table':
+        return [1, 2, 3, 4, 5, 6, 0].map(function (d) { var x = v[d] !== undefined ? v[d] : v[String(d)]; return Q.WEEKDAYS[d] + '　' + (x ? x.start + '–' + x.end : '公休'); }).join('\n');
+      default: return String(v);
+    }
+  }
+
+  function renderReview() {
+    var res = Q.validate(state.answers);
+    var bad = {}; res.errors.forEach(function (e) { bad[e.id] = e.msg; });
+    view.appendChild(el('h1', { text: '檢查答案' }));
+    view.appendChild(el('p', { class: 'sdesc', text: res.errors.length ? '還有 ' + res.errors.length + ' 題沒填完或要修正（紅字）。可以先下載目前的進度傳給我們，之後再補。' : '都填好了。確認沒問題就下載答案檔，用 email 或 LINE 傳給我們。' }));
+    Q.SECTIONS.forEach(function (sec, i) {
+      var box = el('section', { class: 'rv-sec' });
+      var h = el('h2'); h.appendChild(document.createTextNode(sec.title));
+      var eb = el('button', { type: 'button', text: '修改' }); eb.addEventListener('click', function () { go(i); });
+      h.appendChild(eb); box.appendChild(h);
+      Q.QUESTIONS.filter(function (q) { return q.section === sec.id && Q.visible(q, state.answers); }).forEach(function (q) {
+        var r = el('div', { class: 'rv-row' + (bad[q.id] ? ' bad' : '') });
+        r.appendChild(el('div', { class: 'k', text: q.label }));
+        var s = bad[q.id] ? '⚠ ' + bad[q.id] : fmt(q, state.answers[q.id]);
+        r.appendChild(el('div', { class: 'v' + (s == null ? ' empty' : ''), text: s == null ? '（沒填）' : s }));
+        box.appendChild(r);
+      });
+      view.appendChild(box);
+    });
+    var act = el('div', { class: 'rv-actions' });
+    var dl = el('button', { type: 'button', class: 'btn primary', text: '下載答案檔' });
+    dl.disabled = !!res.errors.length;
+    dl.addEventListener('click', function () { download(false); });
+    if (res.errors.length) {
+      var dd = el('button', { type: 'button', class: 'btn', text: '先下載目前的進度（還沒填完）' });
+      dd.addEventListener('click', function () { download(true); });
+      act.appendChild(dd);
+    }
+    var pr = el('button', { type: 'button', class: 'btn', text: '列印／存 PDF' });
+    pr.addEventListener('click', function () {
+      document.getElementById('printMeta').textContent = (state.answers.clinic_name || '') + '　' + new Date().toLocaleString('zh-TW');
+      window.print();
+    });
+    act.appendChild(dl); act.appendChild(pr);
+    view.appendChild(act);
+    view.appendChild(el('div', { class: 'rv-note', text: '下載的檔案是 .json，請直接當附件傳給我們（不用打開）。答案也會留在這台電腦，之後可以回來改，再下載一次；換電腦填，可以用下面的「載入之前下載的答案檔」接著填。' }));
+  }
+
+  function download(partial) {
+    var res = Q.validate(state.answers);
+    if (res.errors.length && !partial) { render(); return; }
+    var out = { form: Q.FORM, version: Q.VERSION, filled_at: new Date().toISOString(), answers: res.values,
+      filled_by: { mode: state.mode, sales: state.mode === 'sales' ? String(state.sales || '').trim().slice(0, 20) : '' } };
+    if (res.errors.length) out.incomplete = res.errors.map(function (e) { return e.id; });
+    var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    var name = String(res.values.clinic_short || res.values.clinic_name || '診所').replace(/[\\/:*?"<>|\s]/g, '');
+    a.href = URL.createObjectURL(blob);
+    a.download = '需求對焦表_' + name + (res.errors.length ? '_未完成' : '') + '_' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    setSaved('已下載答案檔（' + a.download + '）');
+  }
+
+  function go(i) {
+    state.step = Math.max(0, Math.min(steps.length - 1, i));
+    save(); render();
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('btnPrev').addEventListener('click', function () { go(state.step - 1); });
+  document.getElementById('btnNext').addEventListener('click', function () {
+    var sid = steps[state.step];
+    var errs = sectionErrors(sid);
+    if (errs.length) {
+      var first = null;
+      errs.forEach(function (e) { state.touched[e.id] = true; var q = Q.byId[e.id]; showErr(q, true); if (!first) first = document.getElementById('q_' + e.id); });
+      var eb = document.getElementById('errbox');
+      eb.textContent = '這一頁還有 ' + errs.length + ' 題要修正（紅框）。';
+      eb.style.display = 'block';
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    go(state.step + 1);
+  });
+  document.getElementById('btnReset').addEventListener('click', function () {
+    if (!window.confirm('確定清除這台電腦上的所有答案，從頭填？')) return;
+    try { localStorage.removeItem(STORE); } catch (_e) {}
+    state = { step: 0, answers: Q.defaults(), touched: {}, savedAt: null };
+    setSaved('已清除，從頭填');
+    render(); window.scrollTo(0, 0);
+  });
+  // 載入之前下載的答案檔（只在這台電腦讀檔，不上傳）
+  var fileIn = document.getElementById('fileIn');
+  document.getElementById('btnLoad').addEventListener('click', function () { fileIn.click(); });
+  fileIn.addEventListener('change', function () {
+    var f = fileIn.files && fileIn.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var o = JSON.parse(String(rd.result));
+        if (!o || o.form !== Q.FORM || typeof o.answers !== 'object') throw new Error('不是這份問卷的答案檔');
+        state.answers = Object.assign(Q.defaults(), o.answers);
+        state.touched = {};
+        save(); go(0);
+        setSaved('已載入答案檔（' + f.name + '）');
+      } catch (e) { window.alert('讀不到這個檔案：' + e.message); }
+      fileIn.value = '';
+    };
+    rd.readAsText(f);
+  });
+
+  // 誰在填：客戶自己填／業務陪同（陪同時顯示每題的「業務問法」和業務姓名）
+  var mSelf = document.getElementById('modeSelf'), mSales = document.getElementById('modeSales'), sName = document.getElementById('salesName');
+  function paintMode() {
+    document.body.classList.toggle('interview', state.mode === 'sales');
+    mSelf.classList.toggle('on', state.mode !== 'sales'); mSales.classList.toggle('on', state.mode === 'sales');
+    mSelf.setAttribute('aria-pressed', String(state.mode !== 'sales')); mSales.setAttribute('aria-pressed', String(state.mode === 'sales'));
+    sName.value = state.sales || '';
+  }
+  mSelf.addEventListener('click', function () { state.mode = 'self'; save(); paintMode(); });
+  mSales.addEventListener('click', function () { state.mode = 'sales'; save(); paintMode(); });
+  sName.addEventListener('input', function () { state.sales = sName.value.slice(0, 20); save(); });
+
+  load();
+  try { if (/[?&]mode=sales\b/.test(location.search)) state.mode = 'sales'; } catch (_e) {}
+  paintMode();
+  render();
+})();
+</script>
+</body>
+</html>
