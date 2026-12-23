@@ -34,7 +34,7 @@ export const nav = [
   { href: '/interior', label: '場域裝修' },
   { href: '/marketing', label: '行銷整合' },
   // 2026-12-14 Kelly：併入原霖境數位媒體網站（LED 廣告）並新增 LED 螢幕安裝，名稱「數位看板」
-  // 2026-12-15：數位看板改連到獨立網站 led.goodlife-clinic.tw（/signage 頁仍保留，只是站內不再連過去）
+  // 2026-12-15：數位看板改連到獨立網站 led.goodlife-clinic.tw（12/23 起 /signage 在 vercel.json 永久轉到該站，網站地圖也不列）
   { href: signageSite, label: '數位看板' },
   { href: '/about', label: '關於我們' },
 ];

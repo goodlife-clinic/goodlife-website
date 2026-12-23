@@ -16,7 +16,8 @@
     { "source": "/learn", "destination": "/system", "permanent": true },
     { "source": "/learn/:path*", "destination": "/system", "permanent": true },
     { "source": "/demo", "destination": "/contact", "permanent": true },
-    { "source": "/process", "destination": "/#process", "permanent": true }
+    { "source": "/process", "destination": "/#process", "permanent": true },
+    { "source": "/signage", "destination": "https://led.goodlife-clinic.tw/", "permanent": true }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [
