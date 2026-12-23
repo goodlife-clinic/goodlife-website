@@ -22,6 +22,8 @@ export const brand = {
 // 2026-12-01 Kelly：首推系統，營運系統放導覽第一項（頁尾、手機選單同一份）；
 // 同日再改：「顧問流程」放最前面，點了回首頁最上方（原 /process 頁移除；首頁流程區的錨點是 /#process）
 // 2026-12-15：數位看板的按鈕與連結一律連到獨立網站
+// Google Analytics 評估 ID（2026-12-23）：跟 LED 網站共用同一個，報表用「主機名稱」分開看。不是密碼
+export const gaId = 'G-YJML32PRHE';
 export const signageSite = 'https://led.goodlife-clinic.tw/';
 // 服務的連結：有 link（外部網站）就用 link，否則用站內 href。href 仍是各服務的識別（頁面用 href 找資料）
 export const svcLink = (s: { href: string; link?: string }) => s.link ?? s.href;

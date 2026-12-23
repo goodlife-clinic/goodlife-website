@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { brand, nav, services, svcLink, svcUrl } from '../data/site';
+import { brand, gaId, nav, services, svcLink, svcUrl } from '../data/site';
 import ChannelLogo from '../components/ChannelLogo.astro';
 
 interface Props {
@@ -217,6 +217,24 @@ const schemas = [org, site, ...jsonld];
       }, { rootMargin: '0px 0px -10% 0px' });
       nums.forEach(function (el) { io.observe(el); });
     })();
+  </script>
+  {/* 2026-12-23 流量統計：只在正式網址載入（本機、預覽網址不算）；只做統計、不做廣告追蹤，隱私權政策第七點就是這樣寫的 */}
+  <script is:inline define:vars={{ gaId }}>
+    if (location.hostname === 'goodlife-clinic.tw') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+      document.head.appendChild(ga);
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a'), href = (a && a.getAttribute('href')) || '';
+        if (href.indexOf('tel:') === 0) gtag('event', 'phone_click');
+        else if (href.indexOf('mailto:') === 0) gtag('event', 'email_click');
+      });
+    }
   </script>
 </body>
 </html>

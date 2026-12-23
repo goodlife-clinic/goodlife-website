@@ -160,6 +160,8 @@ const plans = pricing.plans.map((p) => ({ name: p.name, price: p.price, from: p.
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error(String(res.status));
+      // 送出成功記一次到 GA：只記是哪張表單，不送客人填的內容
+      (window as any).gtag?.('event', 'generate_lead', { form_name: 'consult' });
       form.reset();
       syncPlan();
       msg.className = 'msg ok';
