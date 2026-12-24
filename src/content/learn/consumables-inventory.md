@@ -2,8 +2,9 @@
 title: 醫美耗材怎麼管？批號、效期、療程扣庫存
 slug: consumables-inventory
 description: 醫美耗材要管數量、批號、效期；為每個療程設定標準用量，執行時扣庫存並記錄批號，效期近的先用。
-link: /features/inventory
-updated: 2026-11-02
+link: /system#features
+updated: 2026-12-25
+topic: 耗材與庫存
 sources:
   - 醫療器材管理法 第19條（來源及流向資料） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030106&flno=19
   - 藥事法 第6-1條（藥品追溯或追蹤系統） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030001&flno=6-1
@@ -48,8 +49,8 @@ sources:
 
 這些規則越早定好，越不會靠個人記憶在管庫存。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
-在 GoodLife，每個療程可以設定配方，結帳時依配方自動扣耗材庫存，並記錄批號和效期。扣庫存和收款、業績、會計傳票在同一次結帳完成，不用另外再登記一次。
+在好境，每個療程可以設定配方。打開「療程耗材扣庫存」後，開執行單會帶出該用的耗材和用量，確認後扣庫存，先扣快到期的批號，並記下用的是哪一批。用量和配方不同時，可以當場調整。
 
-[了解 GoodLife 庫存管理](/features/inventory)
+[了解好境庫存管理](/system#features)

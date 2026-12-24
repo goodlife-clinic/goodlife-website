@@ -2,8 +2,10 @@
 // 2026-11-30 架構調整：改成好境品牌顧問一條龍；系統細節集中在 /system
 import type { APIRoute } from 'astro';
 import { brand, services, svcUrl, processSteps, companyFaqs, faqs, custom } from '../data/site';
+import { articles, learnTitle } from '../data/learn';
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const learn = await articles();
   const u = (p: string) => brand.url + p;
   const body = `# ${brand.name}（${brand.nameZh}）
 
@@ -46,6 +48,10 @@ ${brand.systemDescription}
 ## 常見問答
 
 ${[...companyFaqs, ...faqs].map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+
+## ${learnTitle}
+
+${learn.map((a) => `- [${a.data.title}](${u('/learn/' + a.data.slug)})：${a.data.description}`).join('\n')}
 
 ## Optional
 

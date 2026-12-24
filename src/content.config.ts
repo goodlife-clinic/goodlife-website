@@ -10,6 +10,8 @@ const learn = defineCollection({
     description: z.string(),
     link: z.string(),
     updated: z.union([z.string(), z.date()]).transform((d) => (typeof d === 'string' ? d : d.toISOString().slice(0, 10))),
+    topic: z.string(),   // 列表頁的分組（順序見 src/data/learn.ts）
+    draft: z.boolean().default(false),   // true＝不公開
     sources: z.array(z.string()).default([]),
   }),
 });

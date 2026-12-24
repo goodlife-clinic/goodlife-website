@@ -2,8 +2,9 @@
 title: 診所病患個資要怎麼保護？個資法重點
 slug: patient-data-protection
 description: 病患的醫療與健康資料屬個資法的特種個資，診所要做到權限控管、留下紀錄、傳輸加密，並備好外洩應變流程。
-link: /security
-updated: 2026-11-02
+link: /system#security
+updated: 2026-12-25
+topic: 管理與業績
 sources:
   - 個人資料保護法（全國法規資料庫） | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021
   - 個人資料保護委員會籌備處：個資法部分條文修正案於114年11月11日公布 | https://www.pdpc.gov.tw/News_Content/20/1010/
@@ -52,8 +53,8 @@ sources:
 
 病歷依醫療法第 70 條至少保存七年，逾期銷毀時也要確保內容不會外洩。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
-GoodLife 每間診所使用獨立的資料庫，角色權限可以依功能設定，存取控管做在資料庫層，不只是畫面上隱藏。退費、改價、改金額和作廢都有稽核紀錄，連線全程使用 HTTPS。這些是系統端的措施，診所內部的帳號管理和員工規範仍需要搭配。
+好境每間診所使用獨立的資料庫，角色權限可以依功能設定，存取控管做在資料庫層，不只是畫面上隱藏。退費、改價、改金額和作廢都有稽核紀錄，連線全程使用 HTTPS。這些是系統端的措施，診所內部的帳號管理和員工規範仍需要搭配。
 
-[了解 GoodLife 資料安全](/security)
+[了解好境資料安全](/system#security)

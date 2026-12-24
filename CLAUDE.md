@@ -24,7 +24,10 @@ GoodLife 好境品牌顧問的官網 https://goodlife-clinic.tw 。Astro 靜態�
 - **`src/data/site.ts` 是唯一來源**：品牌、導覽、四大服務、一條龍流程、公司問答，以及營運系統的價格、功能、角色、常見問答、客製化導入。
   頁面、`/llms.txt`、`/llms-full.txt`、`/pricing.md`、結構化標記都讀它，改一處全站跟著變。
 - 營運系統原本的功能、角色、診所類型、價格、資安、換系統、客戶故事、知識庫頁，2026-11-30 濃縮成 `/system` 一頁；
-  舊網址在 `vercel.json` 的 redirects 轉過去。`src/data/details.ts`、`src/content/learn/*.md` 暫時保留沒用到（知識庫要不要恢復待業主決定）。
+  舊網址在 `vercel.json` 的 redirects 轉過去。`src/data/details.ts` 暫時保留沒用到。
+- **診所經營知識 `/learn`**（2026-12-25 業主同意放回）：文章在 `src/content/learn/*.md`，分組與排序在 `src/data/learn.ts`，`draft: true` 不公開（物理治療那篇不在醫美範圍，先收著）。寫系統功能前先對 `E:\診所系統_通用版\docs\操作手冊`；耗材是「開執行單時扣、要打開設定」，不是結帳扣；文章裡不提琢藝。
+- **官方社群**：`site.ts` 的 `brand.social`（頁尾圖示＋sameAs）、`brand.tutorialsUrl`（營運系統頁的教學影片）。
+- 品牌規劃、行銷整合的「案例」區 2026-12-25 拿掉（原本是空白框），有真實案例再放回。
 - 圖片素材還沒到的地方用 `ImgSlot`（灰色虛線框），文案待業主提供的用 `Todo`（湖水藍虛線框）。**正式上線前要全部換掉**。
 - 圖片到了用 `Photo`（`src/components/Photo.astro`），圖檔放 `src/assets/photos/`。2026-12-01 Kelly 決定示意圖**不加**「示意圖」標籤（`note` 預設關）。但「案例」區（診所空間案例、品牌／行銷案例、琢藝）和工廠、展間只能放**真實照片**，不能拿示意圖冒充。圖片清單與規格見 `docs/圖片需求.md`。
 - 系統截圖：`src/assets/shots/`。**只能用示範診所的虛構資料**，不能放任何真實診所的畫面或病患資料。

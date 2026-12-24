@@ -2,8 +2,9 @@
 title: 植髮手術分次收款：頭款、尾款，業績和醫師費怎麼算？
 slug: surgery-installments
 description: 手術前先收頭款可能被認定為預收醫療費用，要先向衛生局確認；業績照實際收到錢的日子算，醫師費照手術實際執行的日子算。
-link: /clinics/hair-transplant
-updated: 2026-11-06
+link: /system#features
+updated: 2026-12-25
+topic: 收款與帳務
 sources:
   - 醫療法 第22條（不得違反收費標準、擅立收費項目） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020021&flno=22
   - 中央社：診所預收除毛費用分次服務挨罰釋憲 憲法法庭判合憲（2024-10-28） | https://www.cna.com.tw/news/asoc/202410280236.aspx
@@ -43,12 +44,12 @@ sources:
 2. 退費要留下紀錄：誰退的、哪一天、退多少、原因。
 3. 已經算過的業績和抽成，要跟著退費扣回來。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
 - 一筆單可以分次收款：現金、刷卡、轉帳、分期可以混合付款。
-- 先做後付的單，沒收齊的金額列在「未收款」，收到才算業績。
+- 手術做完才開始算業績；先做後付的單，沒收齊的金額列在「未收款」，收到才算。
 - 醫師費照執行單（手術實際做的那天）計算；諮詢師業績照實際收款日分配。
 - 退費、改價都會留下稽核紀錄。
 - 能不能在手術前收頭款，請先向衛生局確認；退費金額請依診所與律師確認過的條款計算。
 
-[了解 GoodLife 用在植髮診所](/clinics/hair-transplant)
+[了解好境收款與業績](/system#features)

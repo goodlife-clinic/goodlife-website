@@ -2,8 +2,9 @@
 title: 醫美診所需要哪些系統？一張表看完
 slug: clinic-systems-checklist
 description: 從預約、結帳、發票收據、套票、抽成到庫存與會計，用一張表檢查醫美診所需要的系統功能。
-link: /features
-updated: 2026-11-02
+link: /system#features
+updated: 2026-12-25
+topic: 選系統與換系統
 sources:
   - 醫療法 第22條（收費與收據） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020021&flno=22
   - 醫療法 第70條（病歷保存） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020021&flno=70
@@ -45,8 +46,8 @@ sources:
 2. 再看人：業績抽成和薪資，影響員工信任。
 3. 最後看貨和帳：耗材庫存、會計傳票和報表。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
-GoodLife 把結帳當成起點：一次結帳會同時更新醫療收據或電子發票、套票儲值餘額、人員業績抽成、耗材庫存和複式會計傳票，老闆再從報表看結果。健保申報不在 GoodLife 的範圍內。
+好境把結帳當成起點：一次結帳會同時更新醫療收據或電子發票、套票儲值餘額、人員業績抽成和複式會計傳票，老闆再從報表看結果。療程耗材可以設定成開執行單時扣庫存。健保申報不在好境的範圍內。
 
-[看 GoodLife 全部功能](/features)
+[看好境全部功能](/system#features)

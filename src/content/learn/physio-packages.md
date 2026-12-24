@@ -2,8 +2,10 @@
 title: 物理治療所的堂數方案怎麼管？預收、扣堂與退費
 slug: physio-packages
 description: 物理治療所收費要照縣市核定的收費標準，一次收多堂前先向衛生局確認；收了就要逐堂扣、留紀錄，退費照契約算。
-link: /clinics/physical-therapy
-updated: 2026-11-06
+link: /system
+updated: 2026-12-25
+topic: 收款與帳務
+draft: true
 sources:
   - 物理治療師法 第26、27條（收費標準由縣市核定、收據、不得超額收費） | https://www.rootlaw.com.tw/LawArticle.aspx?LawID=A040170030004800-1120208&LawNO=3000&LawNO1=19000&LawNoOrder=2&ShowType=SectionArticle
   - 臺北市政府衛生局處理違反物理治療師法事件統一裁罰基準 | https://laws.gov.taipei/law/LawSearch/LawExport/FL077168?type=0
@@ -48,11 +50,11 @@ sources:
 
 每做完一次治療，就記一筆「誰、哪一天、做了哪個項目」。月底把這些紀錄加總，跟底薪一起結算。重點是做完當下就記，不要月底憑記憶補，才不會漏算或重複算。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
 - 賣出方案時記成預收款，開執行單扣一堂，同時轉成收入；剩幾堂在客戶清單一眼看到。
 - 沒做完的方案可以退費，也可以經客人同意換成別的項目（殘值轉換）；退費、改價都會留下稽核紀錄。
 - 治療師做完登記，月底在薪資中心一起結算。
 - 退費金額請依診所與律師確認過的條款計算；方案能不能預收，請先向衛生局確認。
 
-[了解 GoodLife 用在物理治療所](/clinics/physical-therapy)
+[了解好境用在物理治療所](/system)

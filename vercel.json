@@ -13,8 +13,7 @@
     { "source": "/clinics", "destination": "/system", "permanent": true },
     { "source": "/clinics/:path*", "destination": "/system", "permanent": true },
     { "source": "/aesthetic-clinic", "destination": "/system", "permanent": true },
-    { "source": "/learn", "destination": "/system", "permanent": true },
-    { "source": "/learn/:path*", "destination": "/system", "permanent": true },
+    { "source": "/learn/physio-packages", "destination": "/learn", "permanent": false },
     { "source": "/demo", "destination": "/contact", "permanent": true },
     { "source": "/process", "destination": "/#process", "permanent": true },
     { "source": "/signage", "destination": "https://led.goodlife-clinic.tw/", "permanent": true }

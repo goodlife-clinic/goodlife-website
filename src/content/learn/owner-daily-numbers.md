@@ -2,8 +2,9 @@
 title: 醫美診所老闆每天該看哪幾個數字
 slug: owner-daily-numbers
 description: 醫美診所老闆每天看實收、療程消耗、預收餘額、預約與異常操作，每週和每月再看人員業績與耗材。
-link: /features/reports
-updated: 2026-11-02
+link: /system#features
+updated: 2026-12-25
+topic: 管理與業績
 sources:
   - IFRS 15 Revenue from Contracts with Customers（IFRS 基金會） | https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/
   - 醫療法 第22條（收費與收據） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020021&flno=22
@@ -43,8 +44,8 @@ sources:
 
 退費、改價、改金額、作廢，本身都可能是正常操作。重點是看次數有沒有突然變多、集中在誰身上、理由是否合理。有紀錄可以查，才看得出問題。建議每天花幾分鐘看當天清單，等到月底才一起看，很多細節已經想不起來。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
-GoodLife 每一次結帳都同時更新收款、套票儲值餘額、業績和耗材庫存，老闆報表直接從這些資料產生，不用等會計整理。退費、改價、改金額和作廢都有稽核紀錄，可以查到是誰、何時操作。
+好境每一次結帳都同時更新收款、套票儲值餘額和業績，老闆報表直接從這些資料產生，不用等會計整理。退費、改價、改金額和作廢都有稽核紀錄，可以查到是誰、何時操作。
 
-[了解 GoodLife 老闆報表](/features/reports)
+[了解好境老闆報表](/system#features)

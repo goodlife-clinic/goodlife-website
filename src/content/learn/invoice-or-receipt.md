@@ -2,8 +2,9 @@
 title: 醫美診所要開電子發票還是醫療收據
 slug: invoice-or-receipt
 description: 醫師提供的美容醫學服務開醫療收據；保養品等非醫療商品屬銷售貨物，要辦稅籍登記並依規定開統一發票。
-link: /features/checkout
-updated: 2026-11-02
+link: /system#features
+updated: 2026-12-25
+topic: 收款與帳務
 sources:
   - 加值型及非加值型營業稅法 第8條（免徵營業稅項目） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340080&flno=8
   - 醫療法 第22條（收費應開給收據） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020021&flno=22
@@ -40,8 +41,8 @@ sources:
 
 如果商品是由另一個統編（例如另設的公司）銷售，發票要用那個統編開，帳也要分開記。客人如果要在發票上打公司統編，結帳前先問清楚，開立後再更正會多一道作廢重開的手續。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
-GoodLife 結帳時，一次就能開出醫療收據或電子發票，電子發票串接藍新、綠界。診所若有兩個統編，每個品項有預設的開立主體，結帳時可以調整，營業稅、傳票和 401 申報資料依統編分開。
+好境結帳時，一次就能開出醫療收據或電子發票，電子發票串接藍新、綠界。診所若有兩個統編，每個品項有預設的開立主體，結帳時可以調整，營業稅、傳票和 401 申報資料依統編分開。
 
-[了解 GoodLife 結帳流程](/features/checkout)
+[了解好境結帳流程](/system#features)

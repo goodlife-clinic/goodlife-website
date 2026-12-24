@@ -2,8 +2,9 @@
 title: 儲值金、預收款在會計上怎麼入帳
 slug: prepaid-accounting
 description: 客人先付錢、服務還沒做，會計上先記為預收（合約負債），提供療程或商品後再轉成收入。
-link: /features/packages
-updated: 2026-11-02
+link: /system#features
+updated: 2026-12-25
+topic: 收款與帳務
 sources:
   - IFRS 15 Revenue from Contracts with Customers（IFRS 基金會） | https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/
   - 司法院釋字第722號（執行業務者計算所得方式） | https://cons.judicial.gov.tw/docdata.aspx?fid=100&id=310903
@@ -37,8 +38,8 @@ sources:
 
 IFRS 15 對客戶未行使的權利有專門規定，大致上是依客戶實際使用的型態估計，或在客戶行使權利可能性很低時才認列。什麼時候可以轉收入、要不要退還，牽涉會計判斷和契約條款，建議向會計師與律師確認，不要自行沖銷。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
-在 GoodLife，一次結帳會同時更新客人的套票與儲值餘額，以及借貸平衡的複式會計傳票，不用另外手動記帳。月底可以拿客人名下的餘額，和帳上的預收餘額互相對照。科目設定與認列原則，建議由診所的會計師確認後使用。
+在好境，一次結帳會同時更新客人的套票與儲值餘額，以及借貸平衡的複式會計傳票，不用另外手動記帳。月底可以拿客人名下的餘額，和帳上的預收餘額互相對照。科目設定與認列原則，建議由診所的會計師確認後使用。
 
-[了解 GoodLife 套票與儲值管理](/features/packages)
+[了解好境套票與儲值管理](/system#features)

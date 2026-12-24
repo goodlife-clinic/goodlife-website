@@ -2,8 +2,9 @@
 title: 從 Excel 換到系統要多久、資料怎麼搬
 slug: switch-from-excel
 description: 從 Excel 換系統，時間主要花在整理資料；先搬客戶、套票儲值餘額和庫存，選月初切換並對帳。
-link: /switch
-updated: 2026-11-02
+link: /system#onboarding
+updated: 2026-12-25
+topic: 選系統與換系統
 sources:
   - 個人資料保護法 第4條（受委託者視同委託機關） | https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=4
   - 個人資料保護法 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021
@@ -50,8 +51,8 @@ sources:
 
 建議選月初，帳和業績比較好切。切換後第一個月，月底要對三件事：收款總額、套票儲值餘額、庫存數量。對得起來，就可以停用舊檔。
 
-## GoodLife 怎麼處理
+## 好境怎麼處理
 
-GoodLife 各方案都有導入費（NT$19,800／39,800／59,800 起，未稅），實際導入範圍在報價時確認。每間診所使用獨立的資料庫，搬進來的資料不會和其他診所混在一起；角色權限也能依功能設定，整理期間可以控制誰看得到什麼。
+好境各方案都有導入費（NT$19,800／39,800／59,800 起，未稅），實際導入範圍在報價時確認。每間診所使用獨立的資料庫，搬進來的資料不會和其他診所混在一起；角色權限也能依功能設定，整理期間可以控制誰看得到什麼。
 
-[了解如何換到 GoodLife](/switch)
+[了解如何換到好境](/system#onboarding)
