@@ -59,7 +59,8 @@ const sources = a.data.sources.map((s) => { const [name, url] = s.split('|').map
   .prose h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
   .prose :global(h2) { font-size: 1.45rem; margin-top: 2em; }
   .prose :global(p), .prose :global(li) { color: var(--ink-2); }
-  .prose :global(table) { display: block; overflow-x: auto; margin: 1.2em 0; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .prose :global(table) { display: block; overflow-x: auto; margin: 1.2em 0; border: 1px solid var(--line); border-radius: var(--radius-sm); min-width: 0; }  /* 全站表格最小 560px，手機要歸零，不然整頁被撐寬 */
+  @media (max-width: 600px) { .prose :global(th), .prose :global(td) { padding: 10px 7px; font-size: .88rem; } .prose :global(th:first-child), .prose :global(td:first-child) { padding-left: 12px; min-width: 3.6em; } }
   /* 第一段是整篇的答案，框起來 */
   .prose :global(h1 + p) { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--radius-sm); padding: 18px 22px; color: var(--ink); }
   .prose .note { margin-top: 3em; font-size: .9rem; color: var(--ink-3); }
