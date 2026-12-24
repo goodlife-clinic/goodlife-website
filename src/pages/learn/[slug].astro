@@ -90,6 +90,7 @@ const sources = a.data.sources.map((s) => { const [name, url] = s.split('|').map
 
   .art-body :global(.tbl) { margin: 1.2em 0 1.6em; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow-x: auto; }
   .art-body :global(table) { min-width: 0; }
+  .art-body :global(.nb) { display: inline-block; white-space: nowrap; }
   .art-body :global(td) { color: var(--ink-2); line-height: 1.7; }
   .art-body :global(td:first-child) { color: var(--ink); font-weight: 600; }
   .art-body :global(tbody tr:last-child td) { border-bottom: 0; }
@@ -121,8 +122,9 @@ const sources = a.data.sources.map((s) => { const [name, url] = s.split('|').map
     .ours { margin-top: 40px; padding: 22px 18px; }
     .art-body :global(th), .art-body :global(td) { padding: 11px 8px; font-size: .92rem; }
     .art-body :global(th:first-child), .art-body :global(td:first-child) { padding-left: 14px; min-width: 5em; }
-    .art-body :global(.tbl:not(.tbl-wide) tr:has(> :nth-child(4)) > *) { padding-left: 6px; padding-right: 4px; font-size: .88rem; }
-    .art-body :global(.tbl:not(.tbl-wide) tr:has(> :nth-child(4)) > :first-child) { padding-left: 12px; min-width: 3.4em; }
+    .art-body :global(.tbl:not(.tbl-wide) tr:has(> :nth-child(4)) > *) { padding-left: 4px; padding-right: 4px; font-size: .86rem; letter-spacing: 0; }
+    .art-body :global(.tbl:not(.tbl-wide) tr:has(> :nth-child(4)) > :first-child) { padding-left: 12px; min-width: 0; white-space: nowrap; }
+    .art-body :global(th .nb) { display: block; margin-left: -.5em; }
     /* 四欄以上的表：一列變一張卡 */
     .art-body :global(.tbl-wide) { border: 0; background: none; overflow: visible; }
     .art-body :global(.tbl-wide table), .art-body :global(.tbl-wide tbody) { display: block; }
@@ -134,4 +136,5 @@ const sources = a.data.sources.map((s) => { const [name, url] = s.split('|').map
     .art-body :global(.tbl-wide td:first-child::before) { content: none; }
     .art-body :global(.tbl-wide td:last-child) { padding-bottom: 13px; }
   }
+  @media (max-width: 379px) { .art-body :global(.tbl:not(.tbl-wide) tr:has(> :nth-child(4)) > *) { font-size: .78rem; } }
 </style>

@@ -33,6 +33,8 @@ export function layoutArticle(html: string) {
     const rows = t.replace(/<tr>([\s\S]*?)<\/tr>/g, (r) => { let i = 0; return r.replace(/<td/g, () => `<td data-th="${ths[i++]}"`); });
     return `<div class="tbl${ths.length > 3 && [...t.matchAll(/<td[^>]*>([^<]*)/g)].some((m) => m[1].length > 12) ? ' tbl-wide' : ''}">${rows}</div>`;
   });
+  // 金額和「起」綁在一起不換行；表頭的（兩年約）整組換行（業主 2026-12-25「起 不要造成換行」）
+  s = s.replace(/<(td[^>]*)>(NT\$[^<]*)<\/td>/g, '<$1><span class="nb">$2</span></td>').replace(/<(th[^>]*)>([^<（]+)(（[^<]+）)<\/th>/g, '<$1>$2<span class="nb">$3</span></th>');
   s.replace(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g, (_, id, text) => { heads.push({ id, text }); return ''; });
   const cut = s.search(/<h2 id="[^"]+">好境怎麼處理<\/h2>/);
   if (cut < 0) return { answer, body: s, ours: '', heads };
