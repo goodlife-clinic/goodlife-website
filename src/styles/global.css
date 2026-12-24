@@ -114,16 +114,44 @@ p { margin: 0 0 1em; }
 .float-dock { position: fixed; z-index: 45; left: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
 .dock-btn { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 .dock-btn:hover { transform: translateY(-2px); }
-.dock-line { box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--c-line) 75%, transparent); }
+/* 2026-12-25 業主：LINE 按鈕做成會笑的對話泡泡（三個點 → 眼睛和嘴巴）。尾巴在左下，貼著畫面左邊 */
+.dock-line { border-radius: 50% 50% 50% 6px; background: linear-gradient(135deg, color-mix(in srgb, var(--c-line) 72%, var(--surface)), var(--c-line) 62%); box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--c-line) 75%, transparent); }
+.line-face { position: absolute; inset: 0; }
+.line-face i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 4px; background: var(--surface); transition: transform .32s cubic-bezier(.34, 1.7, .5, 1), width .32s cubic-bezier(.34, 1.7, .5, 1), height .32s cubic-bezier(.34, 1.7, .5, 1), margin .32s cubic-bezier(.34, 1.7, .5, 1), border-radius .2s ease; }
+.line-face i:nth-child(1) { transform: translateX(-14px); }
+.line-face i:nth-child(3) { transform: translateX(14px); }
+.dock-line:hover .line-face i:nth-child(1), .dock-line:focus-visible .line-face i:nth-child(1) { transform: translate(-10px, -7px) scale(.8); }
+.dock-line:hover .line-face i:nth-child(3), .dock-line:focus-visible .line-face i:nth-child(3) { transform: translate(10px, -7px) scale(.8); }
+.dock-line:hover .line-face i:nth-child(2), .dock-line:focus-visible .line-face i:nth-child(2) { width: 18px; height: 9px; margin: 1px 0 0 -9px; border-radius: 1px 1px 9px 9px; }
+.line-tag { position: absolute; right: -8px; top: -5px; padding: 2px 6px; border-radius: 999px; font-size: 10px; line-height: 1.3; letter-spacing: .03em; color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .line-face i:nth-child(1) { animation: line-eye-l 7s infinite; }
+  .line-face i:nth-child(2) { animation: line-mouth 7s infinite; }
+  .line-face i:nth-child(3) { animation: line-eye-r 7s infinite; }
+}
+@keyframes line-eye-l { 0%, 60%, 88%, 100% { transform: translateX(-14px); } 64%, 84% { transform: translate(-10px, -7px) scale(.8); } }
+@keyframes line-eye-r { 0%, 60%, 88%, 100% { transform: translateX(14px); } 64%, 84% { transform: translate(10px, -7px) scale(.8); } }
+@keyframes line-mouth { 0%, 60%, 88%, 100% { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 4px; } 64%, 84% { width: 18px; height: 9px; margin: 1px 0 0 -9px; border-radius: 1px 1px 9px 9px; } }
 .dock-form { color: var(--surface); background: linear-gradient(135deg, var(--brand-deep), var(--brand) 50%, var(--brand-bright)); box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--brand) 75%, transparent); }
-.star4 { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }  /* 平面四芒星，滑過時轉 45 度 */
-.dock-form:hover .star4 { transform: rotate(45deg) scale(1.08); }
+/* 平面四芒星；2026-12-25 業主：滑過變表情（星星縮成左眼、右眼眨一下、彎嘴），跟 LINE 的開口笑不同 */
+.star-face { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sf-star { fill: currentColor; }
+.sf-wink, .sf-smile { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; opacity: 0; transform: scale(.3); }
+.star-face path { transform-box: fill-box; transform-origin: center; transition: transform .36s cubic-bezier(.34, 1.6, .5, 1), opacity .16s ease; }
+.dock-form:hover .sf-star, .dock-form:focus-visible .sf-star { transform: translate(-9.5px, -5.5px) rotate(90deg) scale(.5); }
+.dock-form:hover .sf-wink, .dock-form:focus-visible .sf-wink, .dock-form:hover .sf-smile, .dock-form:focus-visible .sf-smile { opacity: 1; transform: none; }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  /* 跟 LINE 錯開 3.5 秒，兩顆輪流笑 */
+  .sf-star { animation: sf-star 7s -3.5s infinite; }
+  .sf-wink, .sf-smile { animation: sf-show 7s -3.5s infinite; }
+}
+@keyframes sf-star { 0%, 60%, 88%, 100% { transform: none; } 64%, 84% { transform: translate(-9.5px, -5.5px) rotate(90deg) scale(.5); } }
+@keyframes sf-show { 0%, 60%, 88%, 100% { opacity: 0; transform: scale(.3); } 64%, 84% { opacity: 1; transform: none; } }
 .dock-tip { position: absolute; left: calc(100% + 10px); top: 50%; translate: -6px -50%; padding: 6px 12px; border-radius: 999px; white-space: nowrap; font-size: .88rem; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; }
 .dock-btn:hover .dock-tip, .dock-btn:focus-visible .dock-tip { opacity: 1; translate: 0 -50%; }
 @media (max-width: 719px) {
   .float-dock { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); gap: 8px; }
   .dock-btn { width: 50px; height: 50px; }
-  .dock-line .ch { width: 50px !important; height: 50px !important; }
   body:has(.float-dock) { padding-bottom: 76px; }
 }
 @keyframes nav-drop {

@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { brand, gaId, nav, services, svcLink, svcUrl } from '../data/site';
-import ChannelLogo from '../components/ChannelLogo.astro';
 
 interface Props {
   title: string;
@@ -95,14 +94,17 @@ const schemas = [org, site, ...jsonld];
     <div class="float-dock">
       {brand.lineUrl && (
         <a class="dock-btn dock-line" href={brand.lineUrl} target="_blank" rel="noopener" aria-label="加入好境官方 LINE">
-          <ChannelLogo name="line" size={56} /><span class="dock-tip">官方 LINE</span>
+          {/* 2026-12-25 業主提供參考影片：平常是三個點的對話泡泡，滑過變笑臉；手機沒有滑鼠，每隔幾秒自己笑一下 */}
+          <span class="line-face" aria-hidden="true"><i></i><i></i><i></i></span><b class="line-tag" aria-hidden="true">LINE</b><span class="dock-tip">官方 LINE</span>
         </a>
       )}
       {path !== '/contact' && (
         <a class="dock-btn dock-form" href="/contact" aria-label="預約諮詢表單">
-          {/* 2026-12-14 Kelly：表單圖示改成平面四芒星（不要立體） */}
-          <svg class="star4" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-            <path fill="currentColor" d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z" />
+          {/* 2026-12-14 Kelly：平面四芒星；2026-12-25 業主：滑過也要有表情，跟綠色的不一樣 → 星星變成左眼、右眼眨眼、彎嘴 */}
+          <svg class="star-face" viewBox="0 0 56 56" aria-hidden="true">
+            <path class="sf-star" d="M28 16.5c.7 6 5.5 10.8 11.5 11.5-6 .7-10.8 5.5-11.5 11.5-.7-6-5.5-10.8-11.5-11.5 6-.7 10.8-5.5 11.5-11.5Z" />
+            <path class="sf-wink" d="M33.5 24q4.2-4.6 8.4 0" />
+            <path class="sf-smile" d="M20.5 33.5q7.5 7.5 15 0" />
           </svg>
           <span class="dock-tip">預約諮詢</span>
         </a>
