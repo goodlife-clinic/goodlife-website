@@ -2,7 +2,6 @@
 // 2026-11-30 架構調整：行銷。內容參考樂衍的開業整合模式先寫抽象版，細項在 site.ts 的 services；醫療廣告不寫療效、不保證效果
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
-import ImgSlot from '../components/ImgSlot.astro';
 import Photo from '../components/Photo.astro';
 import heroMarketing from '../assets/photos/hero-marketing.jpg';
 import ServiceItems from '../components/ServiceItems.astro';
@@ -28,18 +27,7 @@ const description = '好境的行銷整合接在品牌規劃與場域裝修之�
 
   <ServiceItems href="/marketing" />
 
-  {/* 2026-12-14 Kelly：「廣告界線」區塊刪除；案例區改淺藍底，維持深淺交錯 */}
-  <section class="section alt">
-    <div class="wrap">
-      <h2>行銷整合案例</h2>
-      <p class="lead">案例經客戶同意後公開</p>
-      <div class="grid c3">
-        <ImgSlot label="行銷整合案例一" ratio="4 / 3" />
-        <ImgSlot label="行銷整合案例二" ratio="4 / 3" />
-        <ImgSlot label="行銷整合案例三" ratio="4 / 3" />
-      </div>
-    </div>
-  </section>
+  {/* 案例區 2026-12-25 業主同意先拿掉（原本是三個空白占位框），有真實案例再放回 */}
 
   <Cta />
 </Base>

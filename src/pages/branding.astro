@@ -2,7 +2,6 @@
 // 2026-11-30 架構調整：品牌規劃。內容參考樂衍的開業整合模式先寫抽象版，細項在 site.ts 的 services
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
-import ImgSlot from '../components/ImgSlot.astro';
 import Photo from '../components/Photo.astro';
 import heroBranding from '../assets/photos/hero-branding.jpg';
 import ServiceItems from '../components/ServiceItems.astro';
@@ -69,17 +68,7 @@ const description = '品牌規劃是好境一條龍的第一步：釐清醫美�
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <h2>品牌規劃案例</h2>
-      <p class="lead">案例經客戶同意後公開</p>
-      <div class="grid c3">
-        <ImgSlot label="品牌規劃案例一" ratio="4 / 3" />
-        <ImgSlot label="品牌規劃案例二" ratio="4 / 3" />
-        <ImgSlot label="品牌規劃案例三" ratio="4 / 3" />
-      </div>
-    </div>
-  </section>
+  {/* 案例區 2026-12-25 業主同意先拿掉（原本是三個空白占位框），有真實案例再放回 */}
 
   <Cta />
 </Base>
