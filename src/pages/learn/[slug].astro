@@ -1,10 +1,10 @@
 ---
-import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import { brand } from '../../data/site';
 import { breadcrumb } from '../../data/schema';
-import { articles, learnTitle } from '../../data/learn';
+import LearnList from '../../components/LearnList.astro';
+import { articles, learnTitle, titleParts, layoutArticle } from '../../data/learn';
 
 export async function getStaticPaths() {
   const all = await articles();
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
   }));
 }
 const { a, more } = Astro.props;
-const { Content } = await render(a);
+const { answer, body, ours, heads } = layoutArticle(a.rendered!.html);
 const path = `/learn/${a.data.slug}`;
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
@@ -28,46 +28,110 @@ const sources = a.data.sources.map((s) => { const [name, url] = s.split('|').map
 ---
 <Base title={a.data.title} description={a.data.description} jsonld={[article, breadcrumb([{ name: learnTitle, path: '/learn' }, { name: a.data.title, path }])]}>
   {/* 更新日期不顯示（2026-12-01 Kelly 要求全站刪除），只寫在結構化標記 */}
-  <article class="section">
-    <div class="wrap prose">
-      <nav class="crumb" aria-label="麵包屑"><a href="/">首頁</a> / <a href="/learn">{learnTitle}</a></nav>
-      <h1>{a.data.title}</h1>
-      <Content />
-      <p class="note">本文為一般資訊，不是法律或稅務意見。法規與各縣市的做法可能不同，實際適用請向主管機關、會計師或律師確認。</p>
+  <article class="wrap art">
+    <header class="art-head">
+      <nav class="crumb" aria-label="麵包屑"><a href="/learn">{learnTitle}</a><span aria-hidden="true">／</span><span>{a.data.topic}</span></nav>
+      <h1>{titleParts(a.data.title).map((t) => <span>{t}</span>)}</h1>
+      <p class="art-answer" set:html={answer} />
+    </header>
+    <details class="toc" open>
+      <summary>本篇內容</summary>
+      <ol>{heads.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+    </details>
+    <div class="art-main">
+      <div class="art-body" set:html={body} />
+      {ours && <section class="ours art-body" set:html={ours} />}
       {sources.length > 0 && (
-        <aside class="sources">
-          <h2>參考資料</h2>
+        <details class="sources">
+          <summary>參考資料</summary>
           <ul>{sources.map((s) => <li>{s.url ? <a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a> : s.name}</li>)}</ul>
-        </aside>
+        </details>
       )}
+      <p class="note">本文為一般資訊，不是法律或稅務意見。法規與各縣市的做法可能不同，實際適用請向主管機關、會計師或律師確認。</p>
     </div>
   </article>
   <section class="section tight alt">
     <div class="wrap">
       <h2 class="more-t">延伸閱讀</h2>
-      <div class="grid c3">
-        {more.map((m) => <a class="card learn-card" href={`/learn/${m.data.slug}`}><h3>{m.data.title}</h3></a>)}
-      </div>
+      <LearnList items={more} />
     </div>
   </section>
   <Cta />
 </Base>
+<script>
+  // 手機：目錄預設收起
+  const mq = matchMedia('(max-width: 979px)');
+  const toc = document.querySelector<HTMLDetailsElement>('.toc');
+  const sync = () => { if (toc) toc.open = !mq.matches; };
+  sync(); mq.addEventListener('change', sync);
+</script>
 <style>
-  .prose { max-width: 960px; }
-  .crumb { font-size: .88rem; color: var(--ink-3); margin-bottom: 20px; }
-  .crumb a { color: var(--ink-3); }
-  .prose h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
-  .prose :global(h2) { font-size: 1.45rem; margin-top: 2em; }
-  .prose :global(p), .prose :global(li) { color: var(--ink-2); }
-  .prose :global(table) { display: block; overflow-x: auto; margin: 1.2em 0; border: 1px solid var(--line); border-radius: var(--radius-sm); min-width: 0; }  /* 全站表格最小 560px，手機要歸零，不然整頁被撐寬 */
-  @media (max-width: 600px) { .prose :global(th), .prose :global(td) { padding: 10px 7px; font-size: .88rem; } .prose :global(th:first-child), .prose :global(td:first-child) { padding-left: 12px; min-width: 3.6em; } }
-  /* 第一段是整篇的答案，框起來 */
-  .prose :global(h1 + p) { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--radius-sm); padding: 18px 22px; color: var(--ink); }
-  .prose .note { margin-top: 3em; font-size: .9rem; color: var(--ink-3); }
-  .sources { margin-top: 1.5em; padding-top: 1.5em; border-top: 1px solid var(--line); font-size: .9rem; overflow-wrap: anywhere; }
-  .sources h2 { font-size: 1.1rem; margin-top: 0; }
-  .more-t { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-  .learn-card { text-decoration: none; }
-  .learn-card h3 { color: var(--heading); margin: 0; }
-  .learn-card:hover { border-color: var(--brand); }
+  .art { padding-top: 40px; padding-bottom: 72px; }
+  .crumb { display: flex; gap: 4px; font-size: .9rem; color: var(--ink-3); margin-bottom: 14px; }
+  .crumb a { color: var(--brand-deep); text-decoration: none; }
+  .crumb a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(1.65rem, 3.6vw, 2.5rem); line-height: 1.4; margin-bottom: 18px; }
+  h1 span { display: inline-block; }
+  /* 第一段是整篇的答案：字放大，左邊一條線 */
+  .art-answer { max-width: 44rem; margin: 0; padding-left: 18px; border-left: 4px solid var(--brand); font-size: 1.14rem; line-height: 1.85; color: var(--ink); }
+
+  .toc { margin: 28px 0 0; }
+  .toc summary { font-weight: 700; color: var(--heading); cursor: pointer; }
+  .toc ol { list-style: none; margin: 10px 0 0; padding: 0; }
+  .toc li a { display: block; padding: 7px 0; font-size: .95rem; line-height: 1.55; color: var(--ink-2); text-decoration: none; }
+  .toc li a:hover { color: var(--brand-deep); }
+
+  .art-body :global(h2) { font-size: 1.45rem; line-height: 1.45; margin: 2.2em 0 .6em; scroll-margin-top: 96px; }
+  .art-body :global(p), .art-body :global(li) { color: var(--ink-2); line-height: 1.9; }
+  .art-body :global(strong) { color: var(--ink); }
+  .art-body :global(ol), .art-body :global(ul) { margin: 0 0 1.2em; padding-left: 1.5em; }
+  .art-body :global(li) { margin-bottom: .55em; padding-left: .2em; }
+  .art-body :global(li::marker) { color: var(--brand); font-weight: 700; }
+
+  .art-body :global(.tbl) { margin: 1.2em 0 1.6em; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow-x: auto; }
+  .art-body :global(table) { min-width: 0; }
+  .art-body :global(td) { color: var(--ink-2); line-height: 1.7; }
+  .art-body :global(td:first-child) { color: var(--ink); font-weight: 600; }
+  .art-body :global(tbody tr:last-child td) { border-bottom: 0; }
+
+  .ours { margin-top: 56px; padding: 28px 32px; border-radius: var(--radius); background: var(--brand-soft); }
+  .ours :global(h2) { margin-top: 0; }
+  .ours :global(.ours-go) { margin: 20px 0 0; }
+
+  .sources { margin-top: 32px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .92rem; overflow-wrap: anywhere; }
+  .sources summary { font-weight: 600; color: var(--ink-2); cursor: pointer; }
+  .sources ul { margin: 10px 0 0; padding-left: 1.3em; }
+  .note { margin: 16px 0 0; font-size: .88rem; color: var(--ink-3); }
+  .more-t { font-size: 1.45rem; }
+
+  @media (min-width: 980px) {
+    .art { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: 72px; padding-top: 56px; }
+    .art-head { grid-column: 1 / -1; margin-bottom: 12px; }
+    .art-main { grid-column: 1; grid-row: 2; }
+    .art-main > .art-body:first-child :global(h2:first-child) { margin-top: 1.4em; }
+    .toc { grid-column: 2; grid-row: 2; align-self: start; position: sticky; top: 104px; margin-top: 36px; padding-left: 20px; border-left: 1px solid var(--line); }
+    .toc summary { list-style: none; pointer-events: none; }
+    .toc summary::-webkit-details-marker { display: none; }
+  }
+  @media (max-width: 979px) { .toc { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); } }
+  @media (max-width: 600px) {
+    .art { padding-top: 24px; padding-bottom: 48px; }
+    .art-answer { font-size: 1.06rem; padding-left: 14px; }
+    .art-body :global(h2) { font-size: 1.3rem; }
+    .ours { margin-top: 40px; padding: 22px 18px; }
+    .art-body :global(th), .art-body :global(td) { padding: 11px 8px; font-size: .92rem; }
+    .art-body :global(th:first-child), .art-body :global(td:first-child) { padding-left: 14px; min-width: 5em; }
+    .art-body :global(.tbl:not(.tbl-wide) tr:has(> :nth-child(4)) > *) { padding-left: 6px; padding-right: 4px; font-size: .88rem; }
+    .art-body :global(.tbl:not(.tbl-wide) tr:has(> :nth-child(4)) > :first-child) { padding-left: 12px; min-width: 3.4em; }
+    /* 四欄以上的表：一列變一張卡 */
+    .art-body :global(.tbl-wide) { border: 0; background: none; overflow: visible; }
+    .art-body :global(.tbl-wide table), .art-body :global(.tbl-wide tbody) { display: block; }
+    .art-body :global(.tbl-wide thead) { display: none; }
+    .art-body :global(.tbl-wide tr) { display: block; margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; }
+    .art-body :global(.tbl-wide td) { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; padding: 9px 16px; border: 0; color: var(--ink); }
+    .art-body :global(.tbl-wide td::before) { content: attr(data-th); color: var(--ink-3); }
+    .art-body :global(.tbl-wide td:first-child) { display: block; padding: 10px 16px; margin-bottom: 4px; background: var(--bg-2); color: var(--heading); font-weight: 700; font-size: 1rem; }
+    .art-body :global(.tbl-wide td:first-child::before) { content: none; }
+    .art-body :global(.tbl-wide td:last-child) { padding-bottom: 13px; }
+  }
 </style>

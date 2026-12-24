@@ -1,0 +1,41 @@
+---
+// 文章清單（/learn 列表、文章頁的延伸閱讀共用）：一張白卡、一列一篇
+import { titleParts } from '../data/learn';
+interface Props { items: { data: { slug: string; title: string; description: string } }[] }
+const { items } = Astro.props;
+---
+<ul class="learn-list">
+  {items.map((a) => (
+    <li><a href={`/learn/${a.data.slug}`}>
+      <span class="ll-main"><b>{titleParts(a.data.title).map((t) => <span>{t}</span>)}</b><small>{a.data.description}</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a></li>
+  ))}
+</ul>
+<script>
+  // 手機往下讀時把左下角兩顆按鈕收起來，往上滑或到頁尾再出現，不蓋住文字（列表頁、文章頁都有放這個元件）
+  const mq = matchMedia('(max-width: 979px)');
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - last) < 8) return;
+    const end = innerHeight + y > document.documentElement.scrollHeight - 600;
+    document.body.classList.toggle('dock-away', mq.matches && y > last && y > 120 && !end);
+    last = y;
+  }, { passive: true });
+</script>
+<style>
+  .learn-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  li + li { border-top: 1px solid var(--line); }
+  a { display: flex; align-items: center; gap: 16px; padding: 18px 24px; text-decoration: none; color: var(--ink-2); transition: background .2s ease; }
+  a:hover { background: var(--brand-soft); }
+  .ll-main { flex: 1; min-width: 0; }
+  b { display: block; font-size: 1.08rem; line-height: 1.5; color: var(--heading); }
+  b span { display: inline-block; }
+  small { display: block; margin-top: 4px; font-size: .94rem; line-height: 1.65; }
+  svg { flex: none; width: 20px; height: 20px; color: var(--brand); }
+  /* 手機只留標題，14 篇一眼掃得完 */
+  @media (max-width: 719px) { a { padding: 15px 16px; gap: 10px; } small { display: none; } b { font-size: 1.02rem; } }
+  :global(.float-dock) { transition: transform .3s ease, opacity .3s ease; }
+  :global(body.dock-away .float-dock) { transform: translateX(-90px); opacity: 0; pointer-events: none; }
+</style>

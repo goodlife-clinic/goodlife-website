@@ -1,7 +1,8 @@
 ---
-// 診所經營知識列表（2026-12-25 業主同意放回官網）。文章在 src/content/learn/*.md
+// 診所經營知識列表（2026-12-25 業主同意放回官網；同日優化排版：分類在左、文章一列一篇）。文章在 src/content/learn/*.md
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
+import LearnList from '../../components/LearnList.astro';
 import { breadcrumb } from '../../data/schema';
 import { articleGroups, learnTitle } from '../../data/learn';
 const groups = await articleGroups();
@@ -11,24 +12,36 @@ const groups = await articleGroups();
   <header class="page-head">
     <div class="wrap">
       <h1>{learnTitle}</h1>
-      <p class="answer">診所老闆與會計最常問的問題，一篇回答一件事</p>
+      <p class="answer">診所老闆與會計常問的問題<span class="d-c">，</span><br class="m-br" />一篇回答一件事</p>
+      <nav class="topics" aria-label="文章分類">{groups.map((g, i) => <a href={`#t${i + 1}`}>{g.topic}</a>)}</nav>
     </div>
   </header>
-  {groups.map((g, i) => (
-    <section class={`section tight${i % 2 ? ' alt' : ''}`}>
-      <div class="wrap">
-        <h2 class="topic">{g.topic}</h2>
-        <div class="grid c2">
-          {g.items.map((a) => <a class="card learn-card" href={`/learn/${a.data.slug}`}><h3>{a.data.title}</h3><p>{a.data.description}</p></a>)}
-        </div>
-      </div>
-    </section>
-  ))}
+  <div class="wrap groups">
+    {groups.map((g, i) => (
+      <section class="group" id={`t${i + 1}`}>
+        <h2>{g.topic}</h2>
+        <LearnList items={g.items} />
+      </section>
+    ))}
+  </div>
   <Cta />
 </Base>
 <style>
-  .topic { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-  .learn-card { text-decoration: none; }
-  .learn-card h3 { color: var(--heading); }
-  .learn-card:hover { border-color: var(--brand); }
+  .m-br { display: none; }
+  .topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+  .topics a { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--brand-deep); font-weight: 600; font-size: .95rem; text-decoration: none; }
+  .topics a:hover { border-color: var(--brand); }
+  .groups { padding-top: 32px; padding-bottom: 24px; }
+  .group { scroll-margin-top: 96px; padding: 28px 0; }
+  .group h2 { font-size: 1.45rem; margin: 0 0 14px; }
+  @media (min-width: 900px) { .group { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; } .group h2 { margin-top: 18px; } }
+  @media (max-width: 719px) {
+    .m-br { display: inline; }
+    .d-c { display: none; }
+    .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .topics a { padding: 10px 8px; }
+    .groups { padding-top: 8px; }
+    .group { padding: 16px 0; }
+    .group h2 { font-size: 1.25rem; margin-bottom: 10px; }
+  }
 </style>
