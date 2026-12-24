@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ChannelLogo from '../components/ChannelLogo.astro';
 import { brand, gaId, nav, services, svcLink, svcUrl } from '../data/site';
 
 interface Props {
@@ -22,6 +23,7 @@ const org = {
   legalName: brand.company,
   alternateName: [brand.nameZh, brand.systemName, 'GoodLife', '好境'],
   url: brand.url,
+  sameAs: brand.social.map((s) => s.url),
   logo: brand.url + '/brand/logo-square.png',
   description: brand.description,
   makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.body, url: svcUrl(s) } })),
@@ -117,6 +119,9 @@ const schemas = [org, site, ...jsonld];
       <div>
         <a class="logo" href="/" style="display:inline-flex"><img src="/brand/icon.png" alt="" width="30" height="30" /><b>GoodLife</b><small>好境</small></a>
         <p style="margin-top:10px;max-width:28em">{brand.nameZh}。醫美診所一條龍：品牌規劃、場域裝修、營運系統、行銷整合。本業為系統櫃工廠。</p>
+        <div class="footer-social">
+          {brand.social.map((s) => <a href={s.url} target="_blank" rel="noopener" aria-label={`好境 ${s.label}`}><ChannelLogo name={s.name} size={36} /></a>)}
+        </div>
       </div>
       <div>
         {services.map((s) => <a href={svcLink(s)}>{s.title}</a>)}

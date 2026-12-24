@@ -11,6 +11,13 @@ export const brand = {
   url: 'https://goodlife-clinic.tw',
   // 官方 LINE「好境 GoodLife」的加好友連結（業主 2026-12-25 同意放上官網）。清成空白時左下角的 LINE 泡泡不顯示
   lineUrl: 'https://line.me/R/ti/p/@660nclxq',
+  // 官方社群（2026-12-25 業主同意放上官網）：頁尾圖示、結構化標記 sameAs、營運系統頁的教學影片按鈕共用
+  social: [
+    { name: 'fb', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61596203983038' },
+    { name: 'ig', label: 'Instagram', url: 'https://www.instagram.com/goodlife.clinic_/' },
+    { name: 'yt', label: 'YouTube', url: 'https://www.youtube.com/channel/UCaH4_7GGEmTickh5gQ7mBUw' },
+  ] as const,
+  tutorialsUrl: 'https://www.youtube.com/playlist?list=PLAgJ0bp4ma8A',
   tagline: '從品牌、裝修、系統到行銷，一條龍開一間醫美診所',
   description:
     'GoodLife 好境品牌顧問為台灣自費醫美診所提供一條龍服務：品牌規劃、場域裝修、營運與會計系統、行銷整合。本業是格霖永續科技的系統櫃工廠，桃園龜山工廠自營，裝修從設計、加工到安裝一條龍。',

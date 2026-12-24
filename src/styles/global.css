@@ -7,7 +7,7 @@
   --line: #DDE8F2;
   --brand: #0F6FD6; --brand-deep: #0B57B0; --brand-bright: #168BFF;
   /* 訊息管道平台色（只用在 ChannelLogo，2026-12-01） */
-  --c-line: #06C755; --c-fb: #1877F2; --c-ig-1: #FEDA75; --c-ig-2: #D62976; --c-ig-3: #4F5BD5; --brand-soft: #E9F4FF; --brand-glow: rgba(22, 139, 255, .22);
+  --c-line: #06C755; --c-fb: #1877F2; --c-yt: #FF0000; --c-ig-1: #FEDA75; --c-ig-2: #D62976; --c-ig-3: #4F5BD5; --brand-soft: #E9F4FF; --brand-glow: rgba(22, 139, 255, .22);
   --teal: #19C7BE; --teal-ink: #0B8C86; --teal-soft: #E4F9F7; --green: #76D54E;
   --shadow: 0 1px 2px rgba(11, 43, 87, .05), 0 12px 32px -12px rgba(11, 43, 87, .18);
   --grad: linear-gradient(90deg, #168BFF, #19C7BE 60%, #76D54E);
@@ -184,6 +184,9 @@ p { margin: 0 0 1em; }
 @media (min-width: 720px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
 .footer a { color: var(--ink-2); text-decoration: none; display: block; padding: 3px 0; }
 .footer a:hover { color: var(--brand-deep); }
+.footer-social { display: flex; gap: 12px; margin-top: 14px; }  /* 2026-12-25 業主：頁尾接上官方社群 */
+.footer-social a { padding: 4px; border-radius: 50%; transition: transform .2s ease; }
+.footer-social a:hover { transform: translateY(-2px); }
 
 /* 頁面標題區 */
 .page-head { padding: 64px 0 16px; }
